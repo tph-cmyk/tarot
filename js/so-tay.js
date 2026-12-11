@@ -107,7 +107,7 @@ function khoiDongSoTay(){
   $("xuat").onclick = () => {
     const a = the("a");
     a.href = URL.createObjectURL(new Blob([JSON.stringify(docKho(), null, 1)], {type:"application/json"}));
-    a.download = "tarot-sao-luu-" + maNgay(new Date()) + ".json";
+    a.download = "tarote-sao-luu-" + maNgay(new Date()) + ".json";
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };

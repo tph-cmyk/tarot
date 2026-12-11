@@ -6,7 +6,7 @@ const boDau = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").repl
 
 function nutYeuThich(loai, id){
   const b = the("button", "nut-phu");
-  const ve = co => { b.textContent = co ? "★ Đã yêu thích" : "☆ Yêu thích"; b.setAttribute("aria-pressed", co); };
+  const ve = co => { b.textContent = co ? "✦ Đã yêu thích" : "✧ Yêu thích"; b.setAttribute("aria-pressed", co); };
   b.type = "button";
   b.onclick = () => ve(doiYeuThich(loai, id));
   ve(dsYeuThich(loai).includes(id));
@@ -95,9 +95,39 @@ function hienLa(id){
   ve("xuoi");
 }
 
+const anhCommons = l => "https://commons.wikimedia.org/wiki/Special:FilePath/" + l.anh + "?width=500";
+
+// Đổi tranh trong một khung. Mất mạng thì khung còn tên lá.
+function datAnh(khung, l, nguoc){
+  khung.classList.toggle("nguoc", nguoc);
+  khung.querySelector("b").textContent = l.ten;
+  const anh = khung.querySelector("img");
+  anh.hidden = false;
+  anh.onerror = () => anh.hidden = true;
+  anh.src = anhCommons(l);
+}
+
+// Ô lá riêng chỉ hiện lá khi người xem đã rút. Ô nổi bật chỉ để đọc, không tạo lượt rút.
 function hienTrangChu(){
   const luot = luotHomNay(khoaNgay);
-  $("tinHomNay").textContent = luot
-    ? "Lá hôm nay của bạn là " + BAI.find(l => l.id === luot.la[0].id).ten + "."
-    : "Bạn chưa rút lá hôm nay.";
+  const d = luot?.la[0], rieng = d && BAI.find(b => b.id === d.id);
+  $("oCaNhan").classList.toggle("da-rut", !!rieng);
+  $("anhRieng").hidden = !rieng;
+  $("tinHomNay").textContent = rieng ? rieng.ten + (d.nguoc ? " · ngược" : "") : "Bạn chưa rút lá";
+  $("loiRieng").textContent = rieng
+    ? rieng.tongQuan[d.nguoc ? "nguoc" : "xuoi"].split(/(?<=[.?])\s+/)[0]
+    : "Hít một hơi, nghĩ về ngày hôm nay rồi lật lá của bạn.";
+  $("nutNgay").textContent = rieng ? "Xem lời đọc của bạn" : "Rút lá của bạn";
+  if(rieng) datAnh($("anhRieng"), rieng, d.nguoc);
+
+  // Bỏ ba lá đã nằm trên tranh đầu trang và lá bạn vừa rút để không lặp.
+  const tranh = ["major-02", "major-17", "major-18"];
+  const chon = BAI.filter(l => l.arcana === "major" && !tranh.includes(l.id) && l.id !== d?.id);
+  const so = [...khoaNgay].reduce((a,c) => (a * 31 + c.charCodeAt(0)) % 9973, 0);
+  const noi = chon[so % chon.length];
+  $("tenNoiBat").textContent = noi.ten;
+  $("enNoiBat").textContent = noi.en;
+  $("loiNoiBat").textContent = noi.tongQuan.xuoi.split(/(?<=[.?])\s+/)[0];
+  $("nutNoiBat").href = "#la/" + noi.id;
+  datAnh($("khungNoiBat"), noi, false);
 }

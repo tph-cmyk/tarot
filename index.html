@@ -3,17 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tarot mỗi ngày cùng Thảo</title>
+<title>TAROTÉ – A little universe within you</title>
+<meta name="description" content="Rút bài, trải bài và học Tarot với 78 lá Rider-Waite-Smith. Một góc yên để bạn soi lại mình.">
+<meta name="application-name" content="TAROTÉ">
+<meta name="apple-mobile-web-app-title" content="TAROTÉ">
+<meta name="theme-color" content="#f4f1fb">
+<link rel="canonical" href="https://tph-cmyk.github.io/tarot/">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="TAROTÉ">
+<meta property="og:title" content="TAROTÉ – A little universe within you">
+<meta property="og:description" content="Rút bài, trải bài và học Tarot với 78 lá Rider-Waite-Smith. Một góc yên để bạn soi lại mình.">
+<meta property="og:url" content="https://tph-cmyk.github.io/tarot/">
+<meta property="og:image" content="https://tph-cmyk.github.io/tarot/img/chia-se.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Be+Vietnam+Pro:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Be+Vietnam+Pro:wght@400;600&display=swap">
 <link rel="stylesheet" href="css/giao-dien.css">
 </head>
 <body>
-<main>
-  <header>
-    <time id="ngay"></time>
-    <h1>Tarot mỗi ngày cùng Thảo</h1>
-    <nav>
+<header class="dau-trang">
+  <div class="khung">
+    <a class="logo" href="#"><svg class="dau-hieu" viewBox="0 0 64 64" aria-hidden="true"><path d="M36 10a22 22 0 1 0 18 31A18 18 0 0 1 36 10z"/><path class="sao" d="M45 13c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9z"/></svg><span class="an">TAROTÉ</span><span class="chu-hieu" aria-hidden="true">TAROT<span class="chu-e">E<svg viewBox="0 0 24 24"><path d="M12 1c1 7 4 10 11 11-7 1-10 4-11 11-1-7-4-10-11-11 7-1 10-4 11-11z"/></svg></span></span></a>
+    <button type="button" class="nut-menu" id="nutMenu" aria-controls="menu" aria-expanded="false" aria-label="Mở menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 12h11M4 17h16"/></svg>
+    </button>
+    <nav id="menu">
       <a href="#" data-trang="trangChu">Trang chủ</a>
       <a href="#hom-nay" data-trang="trangNgay">Hôm nay</a>
       <a href="#trai-bai" data-trang="trangTrai">Trải bài</a>
@@ -22,18 +41,68 @@
       <a href="#lich-su" data-trang="trangLichSu">Lịch sử</a>
       <a href="#nhat-ky" data-trang="trangNhatKy">Nhật ký</a>
     </nav>
-  </header>
+  </div>
+</header>
+<main>
 
   <div id="trangChu">
-    <p class="giua-trang" id="tinHomNay"></p>
-    <div class="the-chu">
-      <a href="#hom-nay"><strong>Lá hôm nay</strong><span>Mỗi ngày rút một lá để nghĩ thêm.</span></a>
-      <a href="#trai-bai"><strong>Trải bài</strong><span>Trải 1, 3, 5 hoặc 10 lá theo chủ đề.</span></a>
-      <a href="#thu-vien"><strong>Thư viện 78 lá</strong><span>Đọc ý nghĩa xuôi và ngược của từng lá.</span></a>
-      <a href="#hoc"><strong>Học Tarot</strong><span>Lịch sử, bốn chất, các số và cách trải bài.</span></a>
-      <a href="#lich-su"><strong>Lịch sử và yêu thích</strong><span>Xem lại lượt đã rút và lá bạn thích.</span></a>
-      <a href="#nhat-ky"><strong>Nhật ký</strong><span>Ghi lại điều bạn nghĩ sau mỗi lần đọc.</span></a>
-    </div>
+    <section class="mo-dau">
+      <p class="tren-de" lang="en">Discover your inner universe</p>
+      <h1 lang="en">The universe has a message for you.</h1>
+      <p class="dan-mo">Một khoảng lặng để lắng nghe bản thân và khám phá những điều đang chờ đợi bạn.</p>
+      <div class="tranh-lon">
+        <picture><source media="(max-width:40rem)" srcset="img/hero-doc.svg"><img class="nen-tranh" src="img/hero.svg" alt="Minh họa bầu trời có trăng khuyết, mây, hoa và pha lê quanh ba lá Tarot" width="1000" height="560"></picture>
+        <div class="ba-la" aria-hidden="true">
+          <img class="trai" src="https://commons.wikimedia.org/wiki/Special:FilePath/RWS_Tarot_02_High_Priestess.jpg?width=330" alt="" width="330" height="572" onerror="this.remove()">
+          <img class="giua" src="https://commons.wikimedia.org/wiki/Special:FilePath/RWS_Tarot_17_Star.jpg?width=330" alt="" width="330" height="572" onerror="this.remove()">
+          <img class="phai" src="https://commons.wikimedia.org/wiki/Special:FilePath/RWS_Tarot_18_Moon.jpg?width=330" alt="" width="330" height="572" onerror="this.remove()">
+        </div>
+      </div>
+      <p class="nhan-ngay" lang="en">Your daily tarot</p>
+      <a class="nut cta" href="#hom-nay">Khám phá thông điệp <span aria-hidden="true">✦</span></a>
+    </section>
+
+    <section class="hom-nay" aria-label="Lá bài hôm nay">
+      <div class="la-ca-nhan" id="oCaNhan">
+        <a class="khung-la" id="khungRieng" href="#hom-nay" tabindex="-1" aria-hidden="true">
+          <span class="lung-nho"><svg class="dau-hieu" viewBox="0 0 64 64" aria-hidden="true"><path d="M36 10a22 22 0 1 0 18 31A18 18 0 0 1 36 10z"/><path class="sao" d="M45 13c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9z"/></svg></span>
+          <span class="anh-la" id="anhRieng" hidden><b></b><img alt="" width="330" height="572"></span>
+        </a>
+        <div>
+          <p class="nhan-o">Lá của riêng bạn</p>
+          <p class="phu"><time id="ngay"></time></p>
+          <h2 id="tinHomNay"></h2>
+          <p class="mo-ta" id="loiRieng"></p>
+          <a class="nut" id="nutNgay" href="#hom-nay"></a>
+        </div>
+      </div>
+      <aside class="la-noi-bat" aria-labelledby="tenNoiBat">
+        <p class="nhan-o">Lá nổi bật để tìm hiểu</p>
+        <p class="phu">Ai vào trang hôm nay cũng thấy lá này. Đây không phải kết quả rút của bạn.</p>
+        <div class="noi-bat-than">
+          <span class="anh-la" id="khungNoiBat"><b></b><img id="anhNoiBat" alt="" width="330" height="572" loading="lazy"></span>
+          <div>
+            <h3 id="tenNoiBat"></h3>
+            <p class="phu" id="enNoiBat" lang="en"></p>
+            <p id="loiNoiBat"></p>
+            <a id="nutNoiBat" href="#thu-vien">Đọc về lá này</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="kham-pha">
+      <h2 lang="en">Your journey begins here</h2>
+      <p>Khám phá thế giới Tarot theo cách của riêng bạn.</p>
+      <div class="the-chu">
+        <a href="#hom-nay"><svg class="bieu" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4c.8 5 3 7.200 8 8-5 .8-7.200 3-8 8-.8-5-3-7.200-8-8 5-.8 7.200-3 8-8z"/><circle cx="19" cy="5" r="1.6"/></svg><strong>Tarot hôm nay</strong><span>Thông điệp mỗi ngày</span></a>
+        <a href="#trai-bai"><svg class="bieu" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="4" width="7" height="14" rx="1.5"/><path d="M6 6.5 2.8 7.600l3.4 10.2M18 6.500l3.2 1.1-3.4 10.2"/></svg><strong>Trải bài Tarot</strong><span>Khám phá câu hỏi</span></a>
+        <a href="#thu-vien"><svg class="bieu" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 4.8 7 4.500 3 5v13.500c4-.5 7-.2 9 1.500 2-1.700 5-2 9-1.500V5c-4-.5-7-.2-9 1.500zM12 6.500V20"/></svg><strong>Thư viện 78 lá</strong><span>Tìm hiểu từng lá bài</span></a>
+        <a href="#hoc"><svg class="bieu" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 10.500A7 7 0 0 1 12 3z"/><path d="M18 3v6M15 6h6"/></svg><strong>Học Tarot</strong><span>Bắt đầu hành trình</span></a>
+        <a href="#lich-su"><svg class="bieu" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3.500 2"/></svg><strong>Lịch sử</strong><span>Xem lại lượt đã rút</span></a>
+        <a href="#nhat-ky"><svg class="bieu" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C6 11 11 5 20 4c0 8-5 13-12 13M4 21l9-10"/></svg><strong>Nhật ký</strong><span>Ghi lại điều bạn nghĩ</span></a>
+      </div>
+    </section>
   </div>
 
   <div id="trangNgay" hidden>
@@ -42,7 +111,7 @@
   <div id="ban">
     <button class="la" id="la" aria-label="Lật lá bài">
       <span class="xoay">
-        <span class="mat lung"><span>✶</span></span>
+        <span class="mat lung"><span><svg class="dau-hieu" viewBox="0 0 64 64" aria-hidden="true"><path d="M36 10a22 22 0 1 0 18 31A18 18 0 0 1 36 10z"/><path class="sao" d="M45 13c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9z"/></svg></span></span>
         <span class="mat truoc"><b id="tenAnh"></b><img id="anh" alt=""></span>
       </span>
     </button>
@@ -62,6 +131,13 @@
 
   <div id="trangTrai" hidden>
     <form id="formTrai">
+      <fieldset id="dsCauHoi">
+        <legend>Bạn đang bận tâm chuyện gì?</legend>
+        <p class="phu">Chọn một câu để điền sẵn, hoặc tự viết ở bên dưới.</p>
+        <div class="hang giua-hang" id="dsNhomHoi"></div>
+        <div id="dsGoiY"></div>
+        <p class="phu" id="daChon" aria-live="polite"></p>
+      </fieldset>
       <fieldset id="dsKieu"><legend>Chọn kiểu trải</legend></fieldset>
       <label for="chuDe">Chủ đề</label>
       <select id="chuDe"></select>
@@ -71,6 +147,19 @@
       <p class="luu-y" id="nhacNghi" hidden>Hôm nay bạn đã trải vài lần. Nghỉ một lúc rồi nghĩ về điều đã đọc nhé.</p>
       <button class="nut" type="submit">Xáo bài và rút</button>
     </form>
+    <section id="chonLa" aria-labelledby="chonTieuDe" hidden>
+      <h2 id="chonTieuDe" tabindex="-1"></h2>
+      <p class="phu">Bộ bài đã xáo. Nghĩ về câu hỏi rồi chạm vào lá bạn thấy muốn chọn. Chạm lần nữa để bỏ.<span class="vuot"> Vuốt ngang để xem cả cung bài.</span></p>
+      <div id="boUp"></div>
+      <div class="thanh-chon">
+        <p id="chonNhac" aria-live="polite"></p>
+        <div class="hang giua-hang">
+          <button type="button" class="nut-phu" id="quayLai">Quay lại</button>
+          <button type="button" class="nut-phu" id="xaoLai">Xáo lại</button>
+          <button type="button" class="nut" id="latBai" disabled>Lật bài</button>
+        </div>
+      </div>
+    </section>
     <p id="traiMoi" hidden><a href="#trai-bai">Trải lượt mới</a></p>
     <div id="ketQua" hidden></div>
     <section id="ganDay" hidden><h2>Lượt gần đây</h2><ul id="dsGanDay"></ul></section>
@@ -111,10 +200,11 @@
   </div>
 </main>
 <footer>
-  Lời đọc chỉ để bạn tự suy ngẫm.<br>
-  Lá bài không thay cho lời khuyên y tế, tài chính hay pháp lý.<br>
-  Tranh Rider-Waite-Smith 1909 của Pamela Colman Smith, lấy từ
-  <a href="https://commons.wikimedia.org/wiki/Category:Rider-Waite_tarot_deck">Wikimedia Commons</a>.
+  <a class="logo logo-chan" href="#"><svg class="dau-hieu" viewBox="0 0 64 64" aria-hidden="true"><path d="M36 10a22 22 0 1 0 18 31A18 18 0 0 1 36 10z"/><path class="sao" d="M45 13c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9z"/></svg><span class="an">TAROTÉ</span><span class="chu-hieu" aria-hidden="true">TAROT<span class="chu-e">E<svg viewBox="0 0 24 24"><path d="M12 1c1 7 4 10 11 11-7 1-10 4-11 11-1-7-4-10-11-11 7-1 10-4 11-11z"/></svg></span></span></a>
+  <p class="khau-hieu" lang="en">A little universe within you.</p>
+  <p class="hanh-trinh" lang="en">TAROTÉ · A journey of self-discovery</p>
+  <p class="mien-tru">Lời đọc chỉ để bạn tự suy ngẫm. Lá bài không thay cho lời khuyên y tế, tài chính hay pháp lý.</p>
+  <p class="ban-quyen">© 2026 TAROTÉ. Tranh lá bài Rider-Waite-Smith 1909 của Pamela Colman Smith, lấy từ <a href="https://commons.wikimedia.org/wiki/Category:Rider-Waite_tarot_deck">Wikimedia Commons</a>.</p>
 </footer>
 
 <script src="data/chung.js"></script>
@@ -124,6 +214,7 @@
 <script src="data/kiem.js"></script>
 <script src="data/tien.js"></script>
 <script src="data/trai-bai.js"></script>
+<script src="data/cau-hoi.js"></script>
 <script src="data/hoc.js"></script>
 <script src="js/luu-tru.js"></script>
 <script src="js/tong-hop.js"></script>
@@ -156,6 +247,8 @@ function hien(luot){
   $("tenAnh").textContent = l.ten;
   const anh = $("anh");
   anh.onerror = () => anh.hidden = true;   // mất mạng thì vẫn thấy tên lá
+  anh.classList.add("cho");
+  anh.onload = () => anh.classList.remove("cho");
   anh.src = "https://commons.wikimedia.org/wiki/Special:FilePath/" + l.anh + "?width=500";
   anh.alt = "Lá " + l.ten;
   $("la").classList.add("da-lat");

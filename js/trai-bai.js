@@ -17,13 +17,60 @@ function xaoBai(){
   for(let i = bo.length - 1; i > 0; i--){ const j = ngauNhien(i+1); [bo[i], bo[j]] = [bo[j], bo[i]]; }
   return bo;
 }
-function traiBai(kieu, chuDe, cauHoi){
+function traiBai(kieu, chuDe, cauHoi, la){
   const luc = new Date();
-  const la = xaoBai().slice(0, KIEU[kieu].viTri.length).map(id => ({id, nguoc:ngauNhien(2) === 1}));
   const luot = {id:luc.getTime().toString(36) + "-" + ngauNhien(1e6).toString(36), ngay:maNgay(luc), luc:luc.toISOString(),
     kieu, chuDe, cauHoi, la};
   luot.tongHop = tongHop(kieu, la);   // lưu kèm để kết quả cũ không đổi khi quy tắc đổi
   return luot;
+}
+
+// Bày cả bộ úp cho người xem tự chọn. Thứ tự và chiều xuôi ngược đã định ngay lúc xáo.
+let dangChon = null;
+function moChonLa(yeuCau){
+  const bo = xaoBai().map(id => ({id, nguoc:ngauNhien(2) === 1}));
+  dangChon = {...yeuCau, bo, chon:[]};
+  const nutBai = bo.map((d,i) => {
+    const b = the("button", "la-up");
+    b.type = "button";
+    b.onclick = () => {
+      const {chon} = dangChon, vt = chon.indexOf(i);
+      if(vt >= 0) chon.splice(vt, 1);
+      else if(chon.length < KIEU[dangChon.kieu].viTri.length) chon.push(i);
+      veDaChon();
+    };
+    b.style.setProperty("--t", (i % 26) / 12.5 - 1);   // vị trí trên cung: -1 trái, 1 phải
+    return b;
+  });
+  $("boUp").replaceChildren(...[0,26,52].map(dau => {
+    const hang = the("div", "cung");
+    hang.append(...nutBai.slice(dau, dau + 26));
+    return hang;
+  }));
+  $("formTrai").hidden = true;
+  $("ganDay").hidden = true;
+  $("chonLa").hidden = false;
+  veDaChon();
+  $("chonTieuDe").focus({preventScroll:true});
+  $("chonLa").scrollIntoView({block:"start"});
+  $("boUp").scrollLeft = ($("boUp").scrollWidth - $("boUp").clientWidth) / 2;   // màn hẹp: mở ở giữa cung
+}
+function veDaChon(){
+  const {kieu, chon} = dangChon, viTri = KIEU[kieu].viTri, du = chon.length === viTri.length;
+  $("boUp").querySelectorAll(".la-up").forEach((b,i) => {
+    const thu = chon.indexOf(i) + 1;
+    b.textContent = thu || "";
+    b.setAttribute("aria-pressed", thu > 0);
+    b.setAttribute("aria-label", "Lá úp số " + (i+1) + (thu ? ", đã chọn làm lá thứ " + thu : ""));
+  });
+  $("chonTieuDe").textContent = "Chọn " + viTri.length + " lá của bạn";
+  $("chonNhac").textContent = du ? "Đã đủ " + viTri.length + " lá. Bấm Lật bài để xem."
+    : "Đã chọn " + chon.length + "/" + viTri.length + ". Lá tiếp theo: " + viTri[chon.length].ten + ".";
+  $("latBai").disabled = !du;
+}
+function dongChonLa(){
+  dangChon = null;
+  $("chonLa").hidden = true;
 }
 
 function the(ten, lop, chu){
@@ -105,6 +152,7 @@ let luotChuaLuu = null;   // dùng khi trình duyệt chặn lưu trữ
 function hienTrai(id){
   let luot = id && (docKho().luot.find(l => l.id === id) || (luotChuaLuu?.id === id ? luotChuaLuu : null));
   if(luot && luot.kieu !== "ngay" && !KIEU[luot.kieu]) luot = null;
+  dongChonLa();
   $("formTrai").hidden = !!luot;
   $("ketQua").hidden = !luot;
   $("traiMoi").hidden = !luot;
@@ -118,7 +166,45 @@ function hienTrai(id){
   veLuotGanDay();
 }
 
+// Bấm câu gợi ý chỉ điền sẵn ô chọn. Người xem vẫn tự bấm rút.
+function veCauHoi(){
+  const xoaChon = () => {
+    $("daChon").textContent = "";
+    $("dsGoiY").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", "false"));
+  };
+  for(const [ma,nhom] of Object.entries(CAU_HOI)){
+    const nut = the("button", "nut-phu", nhom.ten);
+    nut.type = "button";
+    nut.setAttribute("aria-expanded", "false");
+    nut.onclick = () => {
+      const mo = nut.getAttribute("aria-expanded") !== "true";
+      $("dsNhomHoi").querySelectorAll("button").forEach(b => b.setAttribute("aria-expanded", "false"));
+      nut.setAttribute("aria-expanded", mo);
+      $("daChon").textContent = "";
+      $("dsGoiY").replaceChildren(...(mo ? nhom.ds : []).map(([cau,kieu]) => {
+        const b = the("button", "goi-y");
+        b.type = "button";
+        b.setAttribute("aria-pressed", $("cauHoi").value === cau);
+        b.append(the("span", "", cau), the("small", "", KIEU[kieu].ten));
+        b.onclick = () => {
+          xoaChon();
+          b.setAttribute("aria-pressed", "true");
+          $("cauHoi").value = cau;
+          $("chuDe").value = ma;
+          $("formTrai").elements.kieu.value = kieu;
+          $("daChon").textContent = "Đã chọn sẵn kiểu " + KIEU[kieu].ten + " cho câu này. Bạn vẫn đổi được bên dưới.";
+          $("formTrai").querySelector("[type=submit]").scrollIntoView({block:"nearest", behavior:"smooth"});
+        };
+        return b;
+      }));
+    };
+    $("dsNhomHoi").append(nut);
+  }
+  $("cauHoi").oninput = xoaChon;
+}
+
 function khoiDongTraiBai(){
+  veCauHoi();
   for(const [ma,k] of Object.entries(KIEU)){
     const nhan = the("label", "chon-kieu"), o = the("input");
     o.type = "radio"; o.name = "kieu"; o.value = ma; o.checked = ma === "ba";
@@ -130,9 +216,16 @@ function khoiDongTraiBai(){
     if(BAI.every(l => yCuaLa(l,ma).xuoi && yCuaLa(l,ma).nguoc)) $("chuDe").append(new Option(ten, ma));
   $("formTrai").onsubmit = e => {
     e.preventDefault();
-    const luot = traiBai(new FormData(e.target).get("kieu"), $("chuDe").value, $("cauHoi").value.trim());
+    moChonLa({kieu:new FormData(e.target).get("kieu"), chuDe:$("chuDe").value, cauHoi:$("cauHoi").value.trim()});
+  };
+  $("quayLai").onclick = () => { hienTrai(); $("formTrai").querySelector("[type=submit]").focus(); };
+  $("xaoLai").onclick = () => moChonLa(dangChon);
+  $("latBai").onclick = () => {
+    const {kieu, chuDe, cauHoi, bo, chon} = dangChon;
+    const luot = traiBai(kieu, chuDe, cauHoi, chon.map(i => bo[i]));
     themLuot(luot);
     if(!docKho().luot.some(l => l.id === luot.id)) luotChuaLuu = luot;
     location.hash = "luot/" + luot.id;
+    scrollTo(0, 0);
   };
 }
