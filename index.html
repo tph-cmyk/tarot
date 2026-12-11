@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarot mỗi ngày cùng Thảo</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Be+Vietnam+Pro:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/giao-dien.css">
+</head>
+<body>
+<main>
+  <header>
+    <time id="ngay"></time>
+    <h1>Tarot mỗi ngày cùng Thảo</h1>
+    <nav>
+      <a href="#" data-trang="trangChu">Trang chủ</a>
+      <a href="#hom-nay" data-trang="trangNgay">Hôm nay</a>
+      <a href="#trai-bai" data-trang="trangTrai">Trải bài</a>
+      <a href="#thu-vien" data-trang="trangThuVien trangLa">Thư viện</a>
+      <a href="#hoc" data-trang="trangHoc">Học</a>
+      <a href="#lich-su" data-trang="trangLichSu">Lịch sử</a>
+      <a href="#nhat-ky" data-trang="trangNhatKy">Nhật ký</a>
+    </nav>
+  </header>
+
+  <div id="trangChu">
+    <p class="giua-trang" id="tinHomNay"></p>
+    <div class="the-chu">
+      <a href="#hom-nay"><strong>Lá hôm nay</strong><span>Mỗi ngày rút một lá để nghĩ thêm.</span></a>
+      <a href="#trai-bai"><strong>Trải bài</strong><span>Trải 1, 3, 5 hoặc 10 lá theo chủ đề.</span></a>
+      <a href="#thu-vien"><strong>Thư viện 78 lá</strong><span>Đọc ý nghĩa xuôi và ngược của từng lá.</span></a>
+      <a href="#hoc"><strong>Học Tarot</strong><span>Lịch sử, bốn chất, các số và cách trải bài.</span></a>
+      <a href="#lich-su"><strong>Lịch sử và yêu thích</strong><span>Xem lại lượt đã rút và lá bạn thích.</span></a>
+      <a href="#nhat-ky"><strong>Nhật ký</strong><span>Ghi lại điều bạn nghĩ sau mỗi lần đọc.</span></a>
+    </div>
+  </div>
+
+  <div id="trangNgay" hidden>
+    <p id="dan">Thả lỏng, hít một hơi và nghĩ về ngày hôm nay. Khi sẵn sàng, bạn chạm vào lá bài.</p>
+
+  <div id="ban">
+    <button class="la" id="la" aria-label="Lật lá bài">
+      <span class="xoay">
+        <span class="mat lung"><span>✶</span></span>
+        <span class="mat truoc"><b id="tenAnh"></b><img id="anh" alt=""></span>
+      </span>
+    </button>
+    <button class="nut" id="lat">Lật lá bài</button>
+
+    <section id="loi" hidden aria-live="polite">
+      <h2 id="ten"></h2>
+      <p class="phu" id="phu"></p>
+      <p id="tu"></p>
+      <div role="tablist" id="muc" aria-label="Chủ đề"></div>
+      <p id="noidung" role="tabpanel"></p>
+      <div class="hop"><strong>Một việc có thể làm hôm nay</strong><span id="viec"></span></div>
+      <div class="hop"><strong>Câu hỏi để nghĩ thêm</strong><span id="hoi"></span></div>
+    </section>
+  </div>
+  </div>
+
+  <div id="trangTrai" hidden>
+    <form id="formTrai">
+      <fieldset id="dsKieu"><legend>Chọn kiểu trải</legend></fieldset>
+      <label for="chuDe">Chủ đề</label>
+      <select id="chuDe"></select>
+      <label for="cauHoi">Câu hỏi của bạn, có thể để trống</label>
+      <input id="cauHoi" maxlength="200" autocomplete="off" placeholder="Mình nên chú ý gì trong công việc tuần này?">
+      <p class="phu">Câu hỏi chỉ được lưu trên máy này.</p>
+      <p class="luu-y" id="nhacNghi" hidden>Hôm nay bạn đã trải vài lần. Nghỉ một lúc rồi nghĩ về điều đã đọc nhé.</p>
+      <button class="nut" type="submit">Xáo bài và rút</button>
+    </form>
+    <p id="traiMoi" hidden><a href="#trai-bai">Trải lượt mới</a></p>
+    <div id="ketQua" hidden></div>
+    <section id="ganDay" hidden><h2>Lượt gần đây</h2><ul id="dsGanDay"></ul></section>
+  </div>
+
+  <div id="trangThuVien" hidden>
+    <input id="timLa" type="search" autocomplete="off" placeholder="Tìm theo tên lá" aria-label="Tìm theo tên lá">
+    <div class="hang giua-hang" id="locNhom"></div>
+    <p class="phu giua-trang" id="soLa" aria-live="polite"></p>
+    <div class="luoi-la" id="luoiLa"></div>
+  </div>
+
+  <article id="trangLa" hidden></article>
+
+  <div id="trangHoc" hidden></div>
+
+  <div id="trangLichSu" hidden>
+    <div class="hang giua-hang">
+      <button type="button" class="nut-phu" id="locTatCa">Tất cả</button>
+      <button type="button" class="nut-phu" id="locYeuThich">Yêu thích</button>
+    </div>
+    <ul class="ds-muc" id="dsLichSu"></ul>
+    <h2>Lá yêu thích</h2>
+    <div class="luoi-la" id="laYeuThich"></div>
+    <h2>Sao lưu</h2>
+    <p class="phu">Dữ liệu chỉ nằm trên trình duyệt này. Tải tệp sao lưu để không bị mất.</p>
+    <div class="hang">
+      <button type="button" class="nut-phu" id="xuat">Tải tệp sao lưu</button>
+      <label class="nut-phu">Nhập tệp sao lưu <input type="file" id="nhap" accept=".json,application/json" class="an"></label>
+    </div>
+    <p class="phu" id="baoNhap" aria-live="polite"></p>
+  </div>
+
+  <div id="trangNhatKy" hidden>
+    <div id="vietMoi"></div>
+    <p class="phu">Nhật ký chỉ được lưu trên máy này.</p>
+    <ul class="ds-muc" id="dsNhatKy"></ul>
+  </div>
+</main>
+<footer>
+  Lời đọc chỉ để bạn tự suy ngẫm.<br>
+  Lá bài không thay cho lời khuyên y tế, tài chính hay pháp lý.<br>
+  Tranh Rider-Waite-Smith 1909 của Pamela Colman Smith, lấy từ
+  <a href="https://commons.wikimedia.org/wiki/Category:Rider-Waite_tarot_deck">Wikimedia Commons</a>.
+</footer>
+
+<script src="data/chung.js"></script>
+<script src="data/an-chinh.js"></script>
+<script src="data/gay.js"></script>
+<script src="data/coc.js"></script>
+<script src="data/kiem.js"></script>
+<script src="data/tien.js"></script>
+<script src="data/trai-bai.js"></script>
+<script src="data/hoc.js"></script>
+<script src="js/luu-tru.js"></script>
+<script src="js/tong-hop.js"></script>
+<script src="js/trai-bai.js"></script>
+<script src="js/thu-vien.js"></script>
+<script src="js/so-tay.js"></script>
+<script src="js/hoc.js"></script>
+<script src="js/dieu-huong.js"></script>
+<script>
+// Mục nào lá bài chưa có lời thì không hiện.
+const MUC = [["Tổng quan", l => l.tongQuan], ["Tình yêu", l => l.linhVuc.tinhYeu], ["Công việc", l => l.linhVuc.congViec],
+  ["Tài chính", l => l.linhVuc.taiChinh], ["Sức khỏe", l => l.linhVuc.sucKhoe], ["Phát triển bản thân", l => l.linhVuc.banThan]];
+const $ = id => document.getElementById(id);
+const nay = new Date();
+const khoaNgay = maNgay(nay);
+$("ngay").textContent = nay.toLocaleDateString("vi-VN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+
+function rut(){
+  const so = crypto.getRandomValues(new Uint32Array(2));
+  const luot = {id:crypto.randomUUID?.() || String(Date.now()), ngay:khoaNgay, luc:new Date().toISOString(), kieu:"ngay",
+    la:[{id:BAI[so[0] % BAI.length].id, nguoc:so[1] % 2 === 1}]};
+  themLuot(luot);
+  return luot;
+}
+
+function hien(luot){
+  const d = luot.la[0];
+  const l = BAI.find(b => b.id === d.id);
+  const chieu = d.nguoc ? "nguoc" : "xuoi";
+  $("tenAnh").textContent = l.ten;
+  const anh = $("anh");
+  anh.onerror = () => anh.hidden = true;   // mất mạng thì vẫn thấy tên lá
+  anh.src = "https://commons.wikimedia.org/wiki/Special:FilePath/" + l.anh + "?width=500";
+  anh.alt = "Lá " + l.ten;
+  $("la").classList.add("da-lat");
+  $("la").classList.toggle("nguoc", d.nguoc);
+  $("la").disabled = true;
+  $("lat").hidden = true;
+  $("dan").textContent = "Đây là lá bài của bạn hôm nay.";
+  $("ten").textContent = l.ten;
+  $("phu").textContent = l.en + " · " + (d.nguoc ? "Lá ngược" : "Lá xuôi");
+  $("tu").textContent = l.tuKhoa[chieu];
+  $("viec").textContent = l.viec[chieu];
+  $("hoi").textContent = l.hoi;
+
+  const muc = MUC.map(([ten,lay]) => [ten, lay(l)[chieu]]).filter(m => m[1]);
+  const tabs = muc.map(([ten],i) => {
+    const b = document.createElement("button");
+    b.role = "tab"; b.textContent = ten;
+    b.onclick = () => chon(i);
+    return b;
+  });
+  function chon(i){
+    tabs.forEach((b,j) => { b.setAttribute("aria-selected", i===j); b.tabIndex = i===j ? 0 : -1; });
+    $("noidung").textContent = muc[i][1];
+  }
+  $("muc").replaceChildren(...tabs);
+  $("muc").onkeydown = e => {
+    const buoc = {ArrowRight:1, ArrowLeft:-1}[e.key];
+    if(!buoc) return;
+    const i = (tabs.indexOf(document.activeElement) + buoc + tabs.length) % tabs.length;
+    chon(i); tabs[i].focus();
+  };
+  chon(0);
+  $("loi").hidden = false;
+  $("ban").classList.add("mo");
+}
+
+$("la").onclick = $("lat").onclick = () => hien(luotHomNay(khoaNgay) || rut());
+const daCo = luotHomNay(khoaNgay);
+if(daCo) hien(daCo);
+
+// Trang mở qua nửa đêm thì tải lại để sang ngày mới.
+function kiemNgay(){ if(maNgay(new Date()) !== khoaNgay) location.reload(); }
+document.addEventListener("visibilitychange", kiemNgay);
+setInterval(kiemNgay, 60000);
+khoiDong();
+</script>
+</body>
+</html>

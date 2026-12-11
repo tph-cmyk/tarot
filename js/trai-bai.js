@@ -1,0 +1,138 @@
+// Trang trải bài: xáo, rút, lưu và hiện lại kết quả.
+const CHU_DE = {tongQuan:"Tổng quan", tinhYeu:"Tình yêu", congViec:"Công việc", taiChinh:"Tài chính", sucKhoe:"Sức khỏe", banThan:"Phát triển bản thân"};
+const LUU_Y = {sucKhoe:"Lá bài không chẩn đoán bệnh. Thấy bất thường thì đi khám.",
+  taiChinh:"Đừng quyết khoản lớn hay việc pháp lý chỉ dựa vào lá bài. Hãy hỏi người có chuyên môn."};
+
+const yCuaLa = (l, chuDe) => chuDe === "tongQuan" ? l.tongQuan : l.linhVuc[chuDe];
+
+// Số ngẫu nhiên từ 0 đến n-1, chia đều.
+function ngauNhien(n){
+  const gioiHan = Math.floor(4294967296 / n) * n, o = new Uint32Array(1);
+  do crypto.getRandomValues(o); while(o[0] >= gioiHan);
+  return o[0] % n;
+}
+// Xáo cả bộ rồi lấy từ trên xuống nên không trùng lá.
+function xaoBai(){
+  const bo = BAI.map(l => l.id);
+  for(let i = bo.length - 1; i > 0; i--){ const j = ngauNhien(i+1); [bo[i], bo[j]] = [bo[j], bo[i]]; }
+  return bo;
+}
+function traiBai(kieu, chuDe, cauHoi){
+  const luc = new Date();
+  const la = xaoBai().slice(0, KIEU[kieu].viTri.length).map(id => ({id, nguoc:ngauNhien(2) === 1}));
+  const luot = {id:luc.getTime().toString(36) + "-" + ngauNhien(1e6).toString(36), ngay:maNgay(luc), luc:luc.toISOString(),
+    kieu, chuDe, cauHoi, la};
+  luot.tongHop = tongHop(kieu, la);   // lưu kèm để kết quả cũ không đổi khi quy tắc đổi
+  return luot;
+}
+
+function the(ten, lop, chu){
+  const e = document.createElement(ten);
+  if(lop) e.className = lop;
+  if(chu) e.textContent = chu;
+  return e;
+}
+function anhLa(l, nguoc){
+  const khung = the("span", "anh-la" + (nguoc ? " nguoc" : ""));
+  khung.append(the("b", "", l.ten));
+  const img = the("img");
+  img.src = "https://commons.wikimedia.org/wiki/Special:FilePath/" + l.anh + "?width=330";
+  img.alt = "Lá " + l.ten + (nguoc ? " ngược" : " xuôi");
+  img.onerror = () => img.remove();
+  khung.append(img);
+  return khung;
+}
+
+function hienKetQua(luot, daLuu){
+  const kieu = KIEU[luot.kieu], hop = $("ketQua");
+  const dau = the("div", "dau");
+  dau.append(the("h2", "", kieu.ten + " · " + CHU_DE[luot.chuDe]),
+    the("p", "phu", new Date(luot.luc).toLocaleString("vi-VN", {dateStyle:"long", timeStyle:"short"})));
+  if(luot.cauHoi) dau.append(the("p", "cau-hoi", luot.cauHoi));
+  if(LUU_Y[luot.chuDe]) dau.append(the("p", "luu-y", LUU_Y[luot.chuDe]));
+  if(!daLuu) dau.append(the("p", "luu-y", "Trình duyệt không cho lưu. Tải lại trang là mất kết quả này."));
+
+  const ban = the("div", "ban-trai");
+  ban.style.setProperty("--cot", kieu.cot);
+  const doc = the("ol", "vi-tri");
+  luot.la.forEach((d,i) => {
+    const l = BAI.find(b => b.id === d.id), v = kieu.viTri[i], chieu = d.nguoc ? "nguoc" : "xuoi";
+    const o = the("button", "o-la");
+    o.style.gridColumn = v.o[0]; o.style.gridRow = v.o[1];
+    if(typeof v.o[0] === "string") o.classList.add("giua");   // lá đứng giữa hai cột
+    o.append(anhLa(l, d.nguoc), the("small", "", (i+1) + ". " + v.ten));
+    const muc = the("li", "hop");
+    muc.tabIndex = -1;
+    muc.append(the("strong", "", (i+1) + ". " + v.ten + ": " + v.hoi), the("p", "phu", v.y),
+      the("h3", "", l.ten + (d.nguoc ? " · ngược" : " · xuôi")),
+      the("p", "phu", l.tuKhoa[chieu]), the("p", "", yCuaLa(l, luot.chuDe)[chieu]));
+    o.onclick = () => { muc.scrollIntoView({block:"center"}); muc.focus({preventScroll:true}); };
+    ban.append(o); doc.append(muc);
+  });
+
+  const chung = the("div", "tong-hop");
+  chung.append(the("h2", "", luot.la.length > 1 ? "Thông điệp chung" : "Gợi ý"));
+  const t = luot.tongHop;
+  for(const [ten, cau] of [["Toàn cảnh", t.chung], ["Điểm liên kết", t.lienKet], ["Điểm kéo ngược nhau", t.mauThuan], ["Bạn có thể làm", t.goiY]]){
+    if(!cau.length) continue;
+    chung.append(the("h3", "", ten));
+    const ul = the("ul");
+    ul.append(...cau.map(c => the("li", "", c)));
+    chung.append(ul);
+  }
+  if(luot.la.length > 1 && !t.mauThuan.length) chung.append(the("p", "phu", "Lượt này không có cặp lá nào kéo ngược nhau rõ rệt."));
+  chung.append(the("p", "phu", "Đây là gợi ý để suy ngẫm. Quyết định vẫn là của bạn."));
+
+  hop.replaceChildren(dau, ban, doc, chung);
+}
+
+function veLuotGanDay(){
+  const ds = docKho().luot.filter(l => l.kieu !== "ngay" && KIEU[l.kieu]).slice(-5).reverse();
+  $("ganDay").hidden = !ds.length;
+  $("dsGanDay").replaceChildren(...ds.map(l => {
+    const li = the("li"), a = the("a", "", `${new Date(l.luc).toLocaleString("vi-VN",{dateStyle:"short",timeStyle:"short"})} · ${KIEU[l.kieu].ten} · ${CHU_DE[l.chuDe]}${l.cauHoi ? " · " + l.cauHoi : ""}`);
+    a.href = "#luot/" + l.id;
+    li.append(a);
+    return li;
+  }));
+  const homNay = docKho().luot.filter(l => l.kieu !== "ngay" && l.ngay === maNgay(new Date())).length;
+  $("nhacNghi").hidden = homNay < 3;
+}
+
+let luotChuaLuu = null;   // dùng khi trình duyệt chặn lưu trữ
+
+// id rỗng thì hiện ô chọn, có id thì hiện kết quả đã lưu.
+function hienTrai(id){
+  let luot = id && (docKho().luot.find(l => l.id === id) || (luotChuaLuu?.id === id ? luotChuaLuu : null));
+  if(luot && luot.kieu !== "ngay" && !KIEU[luot.kieu]) luot = null;
+  $("formTrai").hidden = !!luot;
+  $("ketQua").hidden = !luot;
+  $("traiMoi").hidden = !luot;
+  if(luot){
+    // Lá hôm nay được xem lại như một lượt một lá.
+    const xem = luot.kieu === "ngay"
+      ? {...luot, kieu:"mot", chuDe:"tongQuan", luc:thoiDiem(luot), tongHop:tongHop("mot", luot.la)} : luot;
+    hienKetQua(xem, luot !== luotChuaLuu);
+    if(luot !== luotChuaLuu) $("ketQua").append(ghiKemLuot(luot.id));
+  }
+  veLuotGanDay();
+}
+
+function khoiDongTraiBai(){
+  for(const [ma,k] of Object.entries(KIEU)){
+    const nhan = the("label", "chon-kieu"), o = the("input");
+    o.type = "radio"; o.name = "kieu"; o.value = ma; o.checked = ma === "ba";
+    nhan.append(o, the("strong", "", k.ten), the("span", "phu", k.moTa));
+    $("dsKieu").append(nhan);
+  }
+  // Chỉ cho chọn chủ đề đã có lời đọc cho đủ cả bộ.
+  for(const [ma,ten] of Object.entries(CHU_DE))
+    if(BAI.every(l => yCuaLa(l,ma).xuoi && yCuaLa(l,ma).nguoc)) $("chuDe").append(new Option(ten, ma));
+  $("formTrai").onsubmit = e => {
+    e.preventDefault();
+    const luot = traiBai(new FormData(e.target).get("kieu"), $("chuDe").value, $("cauHoi").value.trim());
+    themLuot(luot);
+    if(!docKho().luot.some(l => l.id === luot.id)) luotChuaLuu = luot;
+    location.hash = "luot/" + luot.id;
+  };
+}

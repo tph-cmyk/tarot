@@ -1,0 +1,103 @@
+// Trang chủ, thư viện 78 lá và trang chi tiết từng lá.
+const NHOM_LA = [["", "Tất cả"], ["major", "Ẩn chính"], ["wands", "Gậy"], ["cups", "Cốc"], ["swords", "Kiếm"], ["pents", "Tiền"]];
+let nhomDangChon = "";
+
+const boDau = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d");
+
+function nutYeuThich(loai, id){
+  const b = the("button", "nut-phu");
+  const ve = co => { b.textContent = co ? "★ Đã yêu thích" : "☆ Yêu thích"; b.setAttribute("aria-pressed", co); };
+  b.type = "button";
+  b.onclick = () => ve(doiYeuThich(loai, id));
+  ve(dsYeuThich(loai).includes(id));
+  return b;
+}
+
+function lienKet(href, chu, lop){
+  const a = the("a", lop, chu);
+  a.href = href;
+  return a;
+}
+
+function oThuVien(l){
+  const a = lienKet("#la/" + l.id, "", "o-thu-vien");
+  const anh = anhLa(l, false);
+  anh.querySelector("img").loading = "lazy";
+  a.append(anh, the("span", "", l.ten), the("small", "phu", l.en));
+  return a;
+}
+
+function locThuVien(){
+  const tu = boDau($("timLa").value.trim());
+  const ds = BAI.filter(l => (!nhomDangChon || l.id.startsWith(nhomDangChon + "-")) && (!tu || boDau(l.ten + " " + l.en).includes(tu)));
+  $("luoiLa").replaceChildren(...ds.map(oThuVien));
+  $("soLa").textContent = ds.length ? ds.length + " lá" : "Không tìm thấy lá nào.";
+}
+
+function khoiDongThuVien(){
+  $("locNhom").append(...NHOM_LA.map(([ma,ten]) => {
+    const b = the("button", "nut-phu", ten);
+    b.type = "button";
+    b.setAttribute("aria-pressed", ma === nhomDangChon);
+    b.onclick = () => {
+      nhomDangChon = ma;
+      [...$("locNhom").children].forEach(x => x.setAttribute("aria-pressed", x === b));
+      locThuVien();
+    };
+    return b;
+  }));
+  $("timLa").oninput = locThuVien;
+}
+
+function hienLa(id){
+  const i = BAI.findIndex(l => l.id === id);
+  const hop = $("trangLa");
+  if(i < 0){ hop.replaceChildren(the("p", "", "Không có lá này."), lienKet("#thu-vien", "Về thư viện")); return; }
+  const l = BAI[i];
+  const anh = anhLa(l, false), loiDoc = the("div");
+  anh.classList.add("anh-lon");
+
+  const chon = the("div", "hang");
+  const ve = chieu => {
+    [...chon.children].forEach(b => b.setAttribute("aria-pressed", b.dataset.chieu === chieu));
+    anh.classList.toggle("nguoc", chieu === "nguoc");
+    loiDoc.replaceChildren(the("p", "phu", l.tuKhoa[chieu]));
+    for(const [ma,ten] of Object.entries(CHU_DE)){
+      const chu = yCuaLa(l, ma)[chieu];
+      if(chu) loiDoc.append(the("h3", "", ten), the("p", "", chu));
+    }
+    const viec = the("div", "hop");
+    viec.append(the("strong", "", "Một việc có thể làm"), the("span", "", l.viec[chieu]));
+    loiDoc.append(viec);
+  };
+  for(const [chieu,ten] of [["xuoi","Lá xuôi"], ["nguoc","Lá ngược"]]){
+    const b = the("button", "nut-phu", ten);
+    b.type = "button"; b.dataset.chieu = chieu;
+    b.onclick = () => ve(chieu);
+    chon.append(b);
+  }
+
+  const dau = the("div", "dau");
+  const nhom = l.chat ? "Ẩn phụ · chất " + l.chat + " · nguyên tố " + l.nguyenTo : "Ẩn chính · số " + (l.so);
+  dau.append(the("h2", "", l.ten), the("p", "phu", l.en + " · " + nhom), nutYeuThich("la", l.id));
+
+  const hoi = the("div", "hop");
+  hoi.append(the("strong", "", "Câu hỏi để nghĩ thêm"), the("span", "", l.hoi));
+
+  const qua = the("div", "hang cach-deu");
+  const truoc = BAI[(i + BAI.length - 1) % BAI.length], sau = BAI[(i + 1) % BAI.length];
+  qua.append(lienKet("#la/" + truoc.id, "← " + truoc.ten), lienKet("#thu-vien", "Thư viện"), lienKet("#la/" + sau.id, sau.ten + " →"));
+
+  // Lá nào chưa viết phần biểu tượng thì bỏ qua mục này.
+  const bieuTuong = the("div");
+  if(l.bieuTuong) bieuTuong.append(the("h3", "", "Biểu tượng trong tranh"), the("p", "", l.bieuTuong));
+  hop.replaceChildren(dau, anh, bieuTuong, chon, loiDoc, hoi, qua);
+  ve("xuoi");
+}
+
+function hienTrangChu(){
+  const luot = luotHomNay(khoaNgay);
+  $("tinHomNay").textContent = luot
+    ? "Lá hôm nay của bạn là " + BAI.find(l => l.id === luot.la[0].id).ten + "."
+    : "Bạn chưa rút lá hôm nay.";
+}
