@@ -81,21 +81,23 @@ function themHaiCheDo(muc, d, i, kieu, chuDe, t){
    }
 
     const nhom = (ten, ...con) => sau.append(the("h4", "", ten), ...con.filter(Boolean));
+    // Lượt mới gộp nguồn vào ngay chi tiết trong tranh. Lượt lưu trước đó giữ cách bày cũ.
+    const gon = !!t?.tomLa, chiXacNhan = h => /^Waite tả (đúng|cả hai)/.test(h[1] || "");
     const thay = the("ul");
-    thay.append(...S.hinh.map(h => the("li", "", h[0] + ".")));
+    thay.append(...S.hinh.map(h => the("li", "", h[0] + "." + (gon && chiXacNhan(h) ? " Waite cũng tả chi tiết này." : ""))));
     const coSo = the("ul");
-    S.hinh.filter(h => h[1]).forEach(h => coSo.append(the("li", "", /^Waite/.test(h[1])
+    S.hinh.filter(h => h[1] && !(gon && chiXacNhan(h))).forEach(h => coSo.append(the("li", "", /^Waite/.test(h[1])
       ? "Waite (1911): " + h[1].replace(/^Waite:?\s*/, "") + "."
       : "Truyền thống, chưa có nguồn đối chiếu: " + h[1] + ".")));
     nhom("1. Điều nhìn thấy trong tranh", thay);
-    nhom("2. Ý nghĩa có cơ sở từ nguồn", dongNhan("", "Waite tả tranh", S.waiteHinh), coSo,
+    nhom("2. Ý nghĩa có cơ sở từ nguồn", gon ? the("p", "", S.waiteHinh) : dongNhan("", "Waite tả tranh", S.waiteHinh), coSo,
       dongNhan("", "Lời bói của Waite", mau.waite[d.nguoc ? "n" : "x"]),
       dongNhan("", "Cách đọc hiện đại, nhận định của TAROTÉ, chưa đối chiếu sách cụ thể", S.hienDai[k]),
       the("p", "phu", mau.waite.ghi));
     const trang = the("ul");
     trang.append(...S.hinh.map(h => the("li", "", h[2] + ".")));
     nhom("3. Cách TAROTÉ đọc trong ô này",
-      dongNhan("", "Ý cốt lõi", COT_LOI[l.id][k]), dongNhan("", "Trong ô này", theoViTri(x)),
+      dongNhan("", "Ý cốt lõi", COT_LOI[l.id][k]), gon ? null : dongNhan("", "Trong ô này", theoViTri(x)),
       dongNhan("", "Từ hình đến nghĩa", mau.viSao), trang,
       dongNhan("", d.nguoc ? "Vì sao lá ngược đọc vậy" : "Phân tích", (d.nguoc ? c.loai + ". " : "") + c.sau),
       dongNhan("", "Vì sao chọn cách này", cach ? cach.sau : S.chon[k]),

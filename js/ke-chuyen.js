@@ -87,6 +87,9 @@ function timMach({ds, n, chuDe, cach, moiNoi, tim}){
   return {loai:"rieng"};
 }
 
+// Điểm chung rộng của một họ nét, nói bằng lời thường.
+const HO_NOI = {tai:"đều có phần nặng và thu vào", sang:"đều có phần sáng và mở ra", dong:"đều có phần chuyển động"};
+
 function keEasy(o){
   const {ds, n, chuDe, chon:laKhuyen, dap, ghi, moiNoi, cach, hat, truoc, tim, goiLa} = o;
   const c = taoChon(hat, truoc || []);
@@ -148,12 +151,12 @@ function keEasy(o){
     const g = m.ds.slice(0, 3), ho = m.loai === "ho", T = ho ? HO[m.ho].ten : NET[m.net].ten;
     g.forEach(x => nhac.add(x));
     them(c.chon(m.loai, ho
-      ? muc(`${lietKe(g.map(ten))} cùng nghiêng về một phía.`, `Ở ${lietKe(g.map(ten))}, lượt này nghiêng về một phía.`)
+      ? muc(`${lietKe(g.map(ten))} ${HO_NOI[m.ho]}.`)
       : muc(`${lietKe(g.map(ten))} cùng chạm tới một điều.`, `Có một sợi chung ở ${lietKe(g.map(ten))}.`)));
-    them(`Đó là ${T}.`);
+    if(!ho) them(`Đó là ${T}.`);
     if(!ho) g.slice(0, 2).forEach((x, i) => them(i ? `Còn ${ten(x)} nói về ${x.y}.` : `${ten(x)} nói về ${x.y}.`));
     them(noiHinh());
-    if(ho) them("Đó mới là điểm chung rộng, chưa đủ để nối thành chuyện.");
+    if(ho) them("Chuyện của mỗi lá vẫn khác nhau, bạn đọc riêng từng ô.");
     const k = ngoai(g)[0];
     if(k){ nhac.add(k); them(`Riêng ${ten(k)} đi hướng khác, về ${k.y}.`); }
     dang = ho ? "" : NET[m.net].ngam[chuDe] || NET[m.net].ngam.banThan;

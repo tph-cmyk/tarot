@@ -42,7 +42,7 @@ function hienLichSu(){
 function mucNhatKy(g, veLai){
   const li = the("li", "muc");
   const l = g.luotId && luotDocDuoc().find(x => x.id === g.luotId);
-  li.append(the("small", "phu", gioGhi(new Date(g.luc))));
+  li.append(the("small", "phu", "Ghi lúc " + gioGhi(new Date(g.luc))));
   if(l) li.append(the("br"), lienKet("#luot/" + l.id, tenLuot(l)));
   const chu = the("p", "ghi-chep", g.noiDung);
   const hang = the("div", "hang");
@@ -73,12 +73,18 @@ function oViet(luotId, veLai){
   o.setAttribute("aria-label", "Ghi chép mới");
   o.placeholder = "Lá bài gợi cho bạn điều gì?";
   const bao = the("p", "phu");
+  bao.setAttribute("role", "status");
   const nut = the("button", "nut", "Lưu ghi chép");
   form.append(o, nut, bao);
   form.onsubmit = e => {
     e.preventDefault();
     if(!o.value.trim()) return;
-    if(luuNhatKy(o.value.trim(), luotId)){ o.value = ""; veLai(); }
+    if(luuNhatKy(o.value.trim(), luotId)){
+      o.value = ""; veLai();
+      // Trang Nhật ký vẽ lại cả ô viết, trang kết quả thì giữ ô cũ.
+      const noi = form.isConnected ? bao : document.querySelector("#vietMoi [role=status]");
+      if(noi) noi.textContent = "Đã lưu ghi chép.";
+    }
     else bao.textContent = "Trình duyệt không cho lưu.";
   };
   return form;

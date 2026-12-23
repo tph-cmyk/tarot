@@ -1,6 +1,7 @@
 // Trang chủ, thư viện 78 lá và trang chi tiết từng lá.
 const NHOM_LA = [["", "Tất cả"], ["major", "Ẩn chính"], ["wands", "Gậy"], ["cups", "Cốc"], ["swords", "Kiếm"], ["pents", "Tiền"]];
 let nhomDangChon = "";
+const SO_CHU = {mot:"at", 1:"at", hai:2, ba:3, bon:4, nam:5, sau:6, bay:7, tam:8, chin:9, muoi:10};
 
 const boDau = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d");
 
@@ -29,7 +30,9 @@ function oThuVien(l){
 
 function locThuVien(){
   const tu = boDau($("timLa").value.trim());
-  const ds = BAI.filter(l => (!nhomDangChon || l.id.startsWith(nhomDangChon + "-")) && (!tu || boDau(l.ten + " " + l.en).includes(tu)));
+  // Gõ số bằng chữ cũng tìm được: "mười gậy" thành "10 gay", "một cốc" thành "at coc".
+  const tuSo = tu.replace(/^(mot|hai|ba|bon|nam|sau|bay|tam|chin|muoi|1)(?=\s+(gay|coc|kiem|tien))/, s => SO_CHU[s]);
+  const ds = BAI.filter(l => (!nhomDangChon || l.id.startsWith(nhomDangChon + "-")) && (!tu || [tu, tuSo].some(q => boDau(l.ten + " " + l.en).includes(q))));
   $("luoiLa").replaceChildren(...ds.map(oThuVien));
   $("soLa").textContent = ds.length ? ds.length + " lá" : "Không tìm thấy lá nào.";
 }

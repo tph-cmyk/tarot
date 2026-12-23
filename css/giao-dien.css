@@ -261,6 +261,8 @@ main>div:not([hidden]),#trangLa:not([hidden]),#loi:not([hidden]){animation:hien 
 .tom-tat{background:var(--the);border:1px solid var(--vien);border-radius:1rem;padding:1rem 1.2rem;max-width:34rem;margin:0 auto 1.5rem}
 .tom-tat h3{margin:0 0 .4rem}
 .tom-tat p{margin:0 0 .6rem}
+.tom-tat ul{margin:0 0 .8rem;padding:0;list-style:none}
+.tom-tat li{margin:0 0 .4rem}
 .tong-hop{scroll-margin-top:1rem}
 
 /* Lật lần lượt từng lá */

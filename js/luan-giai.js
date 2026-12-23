@@ -331,7 +331,7 @@ function tongHop(kieu, la, chuDeChon = "tongQuan", cauHoi = "", truoc = []){
 
   const tom = mach.tom ? [`Trọng tâm: ${mach.tom}.`] : [];
 
-  return {phienBan:3, ban:"D2", dung, ket, mach, chuDe, tom, easy, deep, truyen:easy, noi:moiNoi.map(m => m.kind), cach,
+  return {phienBan:3, ban:"D2", dung, ket, mach, chuDe, tom, tomLa:ds.map(x => [x.vi, goiLa(x), cach[x.i]?.ma === "chua" ? "còn nhiều hướng đọc" : x.y]), viecTom:chon.viec, easy, deep, truyen:easy, noi:moiNoi.map(m => m.kind), cach,
     cauHoi:{lech:hc.lech, mo:hc.mo, rong:hc.rong, gioiHan:hc.gioiHan, tt:tt ? tt[0] : ""},
     chung:[], lienKet:[], mauThuan:[], canCu:{}, goiY:[`Lấy gợi ý từ ${oVi(chon)}.`, chon.viec, chon.hoi].filter(Boolean)};
 }

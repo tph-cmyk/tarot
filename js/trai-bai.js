@@ -142,7 +142,11 @@ function hienKetQua(luot, daLuu){
     xem.type = "button";
     xem.onclick = () => { chung.scrollIntoView({block:"start"}); chung.focus({preventScroll:true}); };
     tom.append(the("h3", "", "Tóm tắt"));
-    if(t.tom) tom.append(...t.tom.map(c => the("p", "", c)), xem);
+    if(t.tomLa){
+      const ul = the("ul");
+      ul.append(...t.tomLa.map(([vi, ten, y]) => { const li = the("li"); li.append(the("strong", "", vi + ": "), `${ten}, ${y}.`); return li; }));
+      tom.append(ul, dongNhan("", "Việc có thể làm", t.viecTom), xem);
+    }else if(t.tom) tom.append(...t.tom.map(c => the("p", "", c)), xem);
     else{
       if(t.chung.length) tom.append(the("p", "", t.chung[0]));
       else if(t.phienBan === 2) tom.append(the("p", "", t.truyen[0]));
