@@ -80,6 +80,7 @@ legend{font-weight:600;margin-bottom:.5rem}
 .chon-kieu input{accent-color:var(--nhan)}
 select,#cauHoi{font:inherit;color:var(--chu);background:var(--the);border:1px solid var(--vien);border-radius:.6rem;padding:.55rem .8rem;width:100%}
 #traiMoi,.dau{text-align:center}
+#traiMoi a,#dsGanDay a,.muc>a,.khoi li a{display:inline-block;min-height:1.6rem}
 .dau h2,.tong-hop h2,#ganDay h2{color:var(--nhan)}
 .cau-hoi{font-style:italic;margin-top:.3rem;overflow-wrap:anywhere}
 .luu-y{background:var(--the);border:1px solid var(--nhan);border-radius:.6rem;padding:.5rem .8rem;margin-top:.5rem;font-size:.9rem}
@@ -150,7 +151,7 @@ h1{font-weight:600}
 .dau-trang .khung{width:min(100% - 2rem,72rem);margin:0 auto;min-height:4.25rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:1rem}
 .logo{display:inline-flex;align-items:center;gap:.55rem;text-decoration:none;color:var(--chu)}
 .logo .dau-hieu{width:1.9rem}
-.logo .chu-hieu{font-size:1.6rem}
+.logo .chu-hieu{font-size:min(1.6rem,8vw)}
 nav{display:flex;gap:.15rem}
 nav a{color:var(--chu);text-decoration:none;white-space:nowrap;border-radius:2rem;padding:.4rem .8rem;font-size:.9rem;font-weight:600}
 nav a:hover{background:#ffffffb3}
@@ -228,15 +229,17 @@ footer .khau-hieu{font-size:1.35rem;color:var(--nhan)}
 .lung-nho .dau-hieu{width:48%;background:#fbf9ffd9;border-radius:50%;padding:.5rem;box-sizing:content-box}
 .da-rut .lung-nho{display:none}
 .khung-la:hover .lung-nho{transform:translateY(-4px) rotate(-1.5deg)}
-.noi-bat-than{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:1rem;margin-top:1rem;align-items:start}
+.noi-bat-than{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1rem;align-items:flex-start}
+.noi-bat-than>.anh-la{flex:0 0 6.5rem}
+.noi-bat-than>div{flex:1 1 7rem;min-width:0}
 .la-noi-bat h3{font:700 1.4rem/1.2 "Cormorant Garamond",Georgia,serif;margin:0;color:var(--chu)}
 .la-noi-bat a{display:inline-block;margin-top:.5rem;font-weight:600;font-size:.9rem}
-@media (max-width:60rem){.hom-nay{grid-template-columns:1fr}}
+@media (max-width:60rem){.hom-nay{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:40rem){
   .la-ca-nhan,.la-noi-bat{padding:1.4rem}
-  .la-ca-nhan{grid-template-columns:1fr;text-align:center;gap:1.1rem}
+  .la-ca-nhan{grid-template-columns:minmax(0,1fr);text-align:center;gap:1.1rem}
   .khung-la{width:9.5rem;margin:0 auto}
-  .noi-bat-than{grid-template-columns:5.5rem minmax(0,1fr)}
+  .noi-bat-than>.anh-la{flex-basis:5.5rem}
 }
 
 /* Chuyển động nhẹ */
@@ -265,7 +268,7 @@ main>div:not([hidden]),#trangLa:not([hidden]),#loi:not([hidden]){animation:hien 
 
 /* Bàn bài úp để tự chọn */
 #chonLa{text-align:center;max-width:56rem;margin:0 auto;scroll-margin-top:5rem}
-#chonTieuDe:focus{outline:0}
+h1:focus,h2:focus{outline:0}
 #boUp{overflow-x:auto;margin:.5rem 0 1rem}
 .cung{--rong:3.6rem;--vong:3.5rem;position:relative;min-width:40rem;height:calc(var(--rong) * 1.74 + var(--vong) + 2rem)}
 .la-up{position:absolute;width:var(--rong);aspect-ratio:300/520;top:calc(1.2rem + var(--t) * var(--t) * var(--vong));left:calc((100% - var(--rong) - 1.5rem) * (var(--t) + 1) / 2 + .75rem);rotate:calc(var(--t) * 17deg);translate:0 0;padding:.15rem .3rem;display:flex;align-items:flex-start;justify-content:flex-start;border:2px solid #fff;outline:1px solid #8e7cc3;border-radius:.4rem;cursor:pointer;color:#fff;font:700 .9rem "Be Vietnam Pro",system-ui,sans-serif;background:radial-gradient(circle at 30% 20%,#f6d3e4,transparent 55%),radial-gradient(circle at 80% 85%,#c5d6fa,transparent 55%),#b9a8e8;box-shadow:-.15rem 0 .4rem #2e275526;transition:translate .2s}
@@ -274,6 +277,8 @@ main>div:not([hidden]),#trangLa:not([hidden]),#loi:not([hidden]){animation:hien 
 @media (max-width:40rem){.cung{--rong:3.2rem;--vong:2.8rem}}
 .thanh-chon{position:sticky;bottom:0;background:var(--nen);border-top:1px solid var(--vien);padding:.6rem 0;z-index:2}
 .thanh-chon .hang{justify-content:center;margin:.4rem 0 0}
+/* Điện thoại xoay ngang: gom thanh nút về một hàng để không che lá */
+@media (max-height:28rem){.thanh-chon{display:flex;align-items:center;justify-content:center;gap:1rem;padding:.25rem 0}.thanh-chon p,.thanh-chon .hang{margin:0}.thanh-chon .nut{padding-block:.35rem}}
 #latBai:disabled{opacity:.45;cursor:default;transform:none}
 .cung+.cung{margin-top:-1rem}
 .vuot{display:none}
@@ -409,7 +414,7 @@ main>div:not([hidden]),#trangLa:not([hidden]),#loi:not([hidden]){animation:hien 
     <button class="nut" id="lat">Lật lá bài</button>
 
     <section id="loi" hidden aria-live="polite">
-      <h2 id="ten"></h2>
+      <h2 id="ten" tabindex="-1"></h2>
       <p class="phu" id="phu"></p>
       <p id="tu"></p>
       <div role="tablist" id="muc" aria-label="Chủ đề"></div>
@@ -422,6 +427,7 @@ main>div:not([hidden]),#trangLa:not([hidden]),#loi:not([hidden]){animation:hien 
 
   <div id="trangTrai" hidden>
     <header class="dau-muc"><h1>Trải bài</h1><p>Chọn điều bạn muốn hỏi, rồi tự tay chọn lá.</p></header>
+    <p class="luu-y" id="matLuot" hidden>Không tìm thấy lượt này trên máy. Có thể lượt đã bị xóa hoặc nằm ở trình duyệt khác.</p>
     <form id="formTrai">
       <fieldset id="dsCauHoi">
         <legend>Bạn đang bận tâm chuyện gì?</legend>
@@ -520,12 +526,29 @@ function rut(){
   return luot;
 }
 
+// Lượt đang hiện ở trang Hôm nay. Để trống khi trình duyệt không cho lưu.
+let dangHien = null;
+// Lá hôm nay đã bị xóa trong Lịch sử thì úp lại để rút lá khác.
+function upLai(){
+  if(!dangHien || docKho().luot.some(x => x.id === dangHien)) return;
+  dangHien = null;
+  $("la").classList.remove("da-lat", "nguoc");
+  $("la").disabled = false;
+  $("lat").hidden = false;
+  $("loi").hidden = true;
+  $("ban").classList.remove("mo");
+  $("dan").textContent = LOI_DAN;
+}
+const LOI_DAN = $("dan").textContent;
+
 function hien(luot){
+  dangHien = docKho().luot.some(x => x.id === luot.id) ? luot.id : null;
   const d = luot.la[0];
   const l = BAI.find(b => b.id === d.id);
   const chieu = d.nguoc ? "nguoc" : "xuoi";
   $("tenAnh").textContent = l.ten;
   const anh = $("anh");
+  anh.hidden = false;
   anh.onerror = () => anh.hidden = true;   // mất mạng thì vẫn thấy tên lá
   anh.classList.add("cho");
   anh.onload = () => anh.classList.remove("cho");
@@ -535,7 +558,7 @@ function hien(luot){
   $("la").classList.toggle("nguoc", d.nguoc);
   $("la").disabled = true;
   $("lat").hidden = true;
-  $("dan").textContent = "Đây là lá bài của bạn hôm nay.";
+  $("dan").textContent = "Đây là lá bài của bạn hôm nay." + (dangHien ? "" : " Trình duyệt không cho lưu nên tải lại trang là mất lá này.");
   $("ten").textContent = l.ten;
   $("phu").textContent = l.en + " · " + (d.nguoc ? "Lá ngược" : "Lá xuôi");
   $("tu").textContent = l.tuKhoa[chieu];
@@ -545,7 +568,7 @@ function hien(luot){
   const muc = MUC.map(([ten,lay]) => [ten, lay(l)[chieu]]).filter(m => m[1]);
   const tabs = muc.map(([ten],i) => {
     const b = document.createElement("button");
-    b.role = "tab"; b.textContent = ten;
+    b.setAttribute("role", "tab"); b.textContent = ten;
     b.onclick = () => chon(i);
     return b;
   });
@@ -565,15 +588,18 @@ function hien(luot){
   $("ban").classList.add("mo");
 }
 
-$("la").onclick = $("lat").onclick = () => hien(luotHomNay(khoaNgay) || rut());
+$("la").onclick = $("lat").onclick = () => { hien(luotHomNay(khoaNgay) || rut()); $("ten").focus({preventScroll:true}); };
 const daCo = luotHomNay(khoaNgay);
 if(daCo) hien(daCo);
 
-// Trang mở qua nửa đêm thì tải lại để sang ngày mới.
-function kiemNgay(){ if(maNgay(new Date()) !== khoaNgay) location.reload(); }
+// Trang mở qua nửa đêm thì tải lại để sang ngày mới. Đang viết, đang chọn lá, hoặc có kết quả chưa lưu được thì chờ.
+const dangDo = () => !!luotChuaLuu || [...document.querySelectorAll("textarea")].some(o => o.value.trim())
+  || (!$("trangTrai").hidden && (!!dangChon || (!$("formTrai").hidden && !!$("cauHoi").value.trim())));
+function kiemNgay(){ if(maNgay(new Date()) !== khoaNgay && !dangDo()) location.reload(); }
 document.addEventListener("visibilitychange", kiemNgay);
 setInterval(kiemNgay, 60000);
 khoiDong();
+window.addEventListener("hashchange", () => { kiemNgay(); upLai(); });
 </script>
 <script>
 // Lấy từ jsDelivr trước. Sau 4 giây chưa xong, hoặc hỏng, thì lấy thêm từ GitHub Pages. Bên nào xong trước dùng bên đó.
@@ -604,7 +630,7 @@ khoiDong();
   };
   const cham = setTimeout(() => bao("Mạng đang chậm. Lời giải của các lá vẫn đang tải, bạn chờ thêm chút nhé."), BAO_CHAM);
   // Đủ cả hai tệp mới chạy, để trang không khởi động khi thiếu một phần.
-  Promise.all([["https://cdn.jsdelivr.net/gh/tph-cmyk/tarot@b93e7bc844a590bdf04675a56ceea8fec522b2d1/du-lieu.js","sha384-in56mYZRSqJD6G8jEMUOlJtsNL6xYDbyKzQkLPyazdtuOz0SXUgXQCKZW3E5jyK5","du-lieu.js?v=1d5fd7ae"],["https://cdn.jsdelivr.net/gh/tph-cmyk/tarot@b93e7bc844a590bdf04675a56ceea8fec522b2d1/ung-dung.js","sha384-umfsa3SKbSu2gs8TcwrciyCyBbQ2sKB9MDryAUxkwJhEedR+IckpEm3MkfCEHFqZ","ung-dung.js?v=972d0285"]].map(nap)).then(ds => {
+  Promise.all([["https://cdn.jsdelivr.net/gh/tph-cmyk/tarot@6710d6ebffe1d156552ed0a174612708fbe52937/du-lieu.js","sha384-l4DwZbS91HfYw2r7jRT1bQwjCuPOXvcGE+HgfUkBw9c7TGk1i5w99xgBaZoOzEUS","du-lieu.js?v=2feec726"],["https://cdn.jsdelivr.net/gh/tph-cmyk/tarot@6710d6ebffe1d156552ed0a174612708fbe52937/ung-dung.js","sha384-Tz4cYuD7S2rVvmfUWmCvKHk3TlZbvm8B5QDaw6bkTJBj+2DrEyyk+95WDPO7Xq7O","ung-dung.js?v=72f92a37"]].map(nap)).then(ds => {
     ds.forEach(chay);
     if(typeof BAI === "undefined" || typeof khoiDong !== "function") throw Error("Tệp mã không chạy được");
     chay(document.getElementById("maChinh").textContent);
