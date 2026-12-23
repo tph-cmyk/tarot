@@ -47,10 +47,12 @@ function themLuot(luot){
 }
 
 // Yêu thích và nhật ký nằm chung kho với các lượt rút.
-const dsYeuThich = loai => docKho().yeuThich?.[loai] || [];
+const mang = x => Array.isArray(x) ? x : [];
+const dsYeuThich = loai => mang(docKho().yeuThich?.[loai]);
 function doiYeuThich(loai, id){
   const kho = docKho();
   const yt = kho.yeuThich ||= {la:[], luot:[]};
+  yt[loai] = mang(yt[loai]);
   yt[loai] = yt[loai].includes(id) ? yt[loai].filter(x => x !== id) : [...yt[loai], id];
   ghiKho(kho);
   return dsYeuThich(loai).includes(id);
@@ -73,7 +75,7 @@ function xoaNhatKy(id){
 function xoaLuot(id){
   const kho = docKho();
   kho.luot = kho.luot.filter(l => l.id !== id);
-  if(kho.yeuThich) kho.yeuThich.luot = kho.yeuThich.luot.filter(x => x !== id);
+  if(kho.yeuThich) kho.yeuThich.luot = mang(kho.yeuThich.luot).filter(x => x !== id);
   (kho.nhatKy || []).forEach(g => { if(g.luotId === id) g.luotId = null; });   // ghi chép vẫn giữ
   ghiKho(kho);
 }
@@ -95,8 +97,8 @@ function nhapKho(vanBan){
     if(g && typeof g.id === "string" && typeof g.noiDung === "string" && !nk.some(x => x.id === g.id)){ nk.push(g); kq.nhatKy++; }
   const yt = kho.yeuThich ||= {la:[], luot:[]};
   for(const loai of ["la","luot"])
-    yt[loai] = [...new Set([...yt[loai], ...(moi.yeuThich?.[loai] || []).filter(x => typeof x === "string")])];
-  if(!ghiKho(kho)) throw new Error("không lưu được");
+    yt[loai] = [...new Set([...mang(yt[loai]), ...mang(moi.yeuThich?.[loai]).filter(x => typeof x === "string")])];
+  if(!ghiKho(kho)) throw new Error("hết chỗ");
   return kq;
 }
 
@@ -174,6 +176,7 @@ function timMach({ds, n, chuDe, cach, moiNoi, tim}){
   const cap = [];
   chac.forEach((a,i) => chac.slice(i+1).forEach(b => {
     if(!capNet(netCua(a), netCua(b))) return;
+    if([[a, b], [b, a]].some(([p, q]) => p.vai === "daQua" && q.vai === "hienTai" && NET_CHUYEN.includes(netCua(p) + ">" + netCua(q)))) return;   // đã qua rồi tới hiện tại, đúng chiều chuyển, thì không phải thế giằng
     const d = Math.min(...[a.vai + "|" + b.vai, b.vai + "|" + a.vai].map(k => uuTien.indexOf(k)).map(v => v < 0 ? 99 : v));
     cap.push({a, b, d});
   }));
@@ -220,6 +223,13 @@ function keEasy(o){
     return mau ? mau.replace("{0}", ten(ds[l.doi[0]])).replace("{1}", ten(ds[l.doi[1]])) : l.de;
   };
   const ngoai = dung => ds.filter(x => !dung.includes(x) && netCua(x) && cach[x.i]?.ma !== "chua");
+  // Quan hệ đã nêu ở Deep thì Easy nói cùng một loại quan hệ, không nói khác đi.
+  const manh = moiNoi.filter(q => q.cap && q.kind !== "tuongDong");
+  const noiCap = (x, y) => manh.find(q => q.cap === [x.i, y.i].sort().join());
+  const quanHe = q => ({doiLap:"có hai hướng nghĩa trái nhau", boSung:"có liên hệ về nghĩa"})[q.kind] || "giống nhau về hình hoặc chủ đề";
+  const haiLa = q => q.cap.split(",").map(i => ten(ds[+i])).join(" và ");
+  const capTrong = g => manh.find(q => q.cap.split(",").every(i => g.includes(ds[+i])));
+  const cauThem = (k, q) => `${haiLa(q)} ${quanHe(q)}. ${ten(k)} nói về ${k.y}.`;
   const ngamHo = (h, cd) => HO[h].ngam[cd] || HO[h].ngam.banThan;
 
   if(m.loai === "mot"){
@@ -254,8 +264,17 @@ function keEasy(o){
     them(c.chon("haiBen", muc(`${ten(a)} đứng ở phía ${a.y}. ${ten(b)} đứng ở phía ${b.y}.`, `Một bên là ${a.y}. Bên kia là ${b.y}.`)));
     them(DIEM_DOI[netCua(a) + "|" + netCua(b)] || DIEM_DOI[netCua(b) + "|" + netCua(a)]);
     dang = capNet(netCua(a), netCua(b))[chuDe] || capNet(netCua(a), netCua(b)).banThan;
+    if(noiCap(a, b)?.kind === "boSung") them("Hai lá này vẫn có liên hệ về nghĩa.");
     const k = ngoai([a, b])[0];
-    if(k){ nhac.add(k); them(c.chon("thu", muc(`${ten(k)} không đứng về bên nào. Lá này thêm ${k.y}.`, `Ngoài thế giằng ấy, ${ten(k)} thêm ${k.y}.`))); }
+    if(k){
+      nhac.add(k);
+      // Cùng nét với một bên, hoặc chỉ ngược với bên kia, thì lá này đứng về bên ấy.
+      const K = netCua(k), nguocA = !!capNet(K, netCua(a)), nguocB = !!capNet(K, netCua(b));
+      const phia = K === netCua(a) || (nguocB && !nguocA) ? a : K === netCua(b) || (nguocA && !nguocB) ? b : null;
+      const lech = phia ? [noiCap(k, phia)].find(q => q?.kind === "doiLap") : noiCap(k, a) || noiCap(k, b);
+      them(lech ? cauThem(k, lech) : phia ? `${ten(k)} cùng phía với ${ten(phia)}. Lá này nói về ${k.y}.`
+        : c.chon("thu", muc(`${ten(k)} không đứng về bên nào. Lá này thêm ${k.y}.`, `Ngoài thế giằng ấy, ${ten(k)} thêm ${k.y}.`)));
+    }
     tom = `thế giằng giữa ${net(a).ten} và ${net(b).ten}`;
     canCu.push(`Nét do TAROTÉ gán.`, `${ten(a)} là ${net(a).ten}.`, `${ten(b)} là ${net(b).ten}.`);
   }else if(m.loai === "chung" || m.loai === "ho"){
@@ -266,10 +285,21 @@ function keEasy(o){
       : muc(`${lietKe(g.map(ten))} cùng chạm tới một điều.`, `Có một sợi chung ở ${lietKe(g.map(ten))}.`)));
     if(!ho) them(`Đó là ${T}.`);
     if(!ho) g.slice(0, 2).forEach((x, i) => them(i ? `Còn ${ten(x)} nói về ${x.y}.` : `${ten(x)} nói về ${x.y}.`));
-    them(noiHinh());
+    const hinh = noiHinh(), qh = m.lienKet;
+    if(hinh && !qh.doi.every(v => hinh.includes(ds[v].l.ten))) them(`${haiLa(qh)} ${quanHe(qh)}.`);
+    them(hinh);
     if(ho) them("Chuyện của mỗi lá vẫn khác nhau, bạn đọc riêng từng ô.");
-    const k = ngoai(g)[0];
-    if(k){ nhac.add(k); them(`Riêng ${ten(k)} đi hướng khác, về ${k.y}.`); }
+    const nguoc = manh.filter(q => q.kind === "doiLap" && q !== qh && q.cap.split(",").every(i => g.includes(ds[+i])));
+    const giua = nguoc.length > 1 && g.find(x => nguoc.every(q => q.cap.split(",").includes(String(x.i))));   // một lá trái với nhiều lá còn lại
+    if(giua) them(`Dù vậy, ${ten(giua)} có hướng nghĩa trái với ${lietKe(g.filter(x => x !== giua && noiCap(x, giua)?.kind === "doiLap").map(ten))}.`);
+    else nguoc.forEach(q => them(g.length === 2 ? `Dù vậy, hai lá này ${quanHe(q)}.` : `Dù vậy, ${haiLa(q)} ${quanHe(q)}.`));
+    const k = ngoai(g).find(x => !m.ds.includes(x));
+    if(k){
+      nhac.add(k);
+      const q = g.map(x => noiCap(k, x)).find(q => q?.kind === "boSung");
+      // Mối nối đã nêu ở câu trên thì chỉ nói thêm về lá, không nhắc lại.
+      them(q && q === qh ? `${ten(k)} nói về ${k.y}.` : q ? cauThem(k, q) : `Riêng ${ten(k)} đi hướng khác, về ${k.y}.`);
+    }
     dang = ho ? "" : NET[m.net].ngam[chuDe] || NET[m.net].ngam.banThan;
     tom = T;
     canCu.push(ho ? `Nét do TAROTÉ gán, gom thành họ. Họ này là ${T}.` : `Nét do TAROTÉ gán. Nét chung là ${T}.`);
@@ -277,26 +307,42 @@ function keEasy(o){
     const [i, j] = m.lienKet.doi, mau = BO_SUNG[m.lienKet.de];
     nhac.add(ds[i]); nhac.add(ds[j]);
     if(mau) them(mau.replace("{0}", ten(ds[i])).replace("{1}", ten(ds[j])));
-    else them(noiHinh());
+    else{
+      const cau = noiHinh();
+      if(![i, j].every(v => cau.includes(ds[v].l.ten))) them(`${ten(ds[i])} và ${ten(ds[j])} có liên hệ về nghĩa.`);
+      them(cau);
+    }
     const k = ds.find(x => !nhac.has(x) && cach[x.i]?.ma !== "chua");
-    if(k){ nhac.add(k); them(`${ten(k)} nói chuyện riêng, về ${k.y}.`); }
+    if(k){
+      nhac.add(k);
+      const q = [ds[i], ds[j]].map(x => noiCap(k, x)).find(q => q?.kind === "boSung");
+      them(q ? cauThem(k, q) : `${ten(k)} nói chuyện riêng, về ${k.y}.`);
+    }
     tom = `${ten(m.a)} đi cùng ${ten(m.b)}`;
     canCu.push("Mối nối do TAROTÉ viết cho đúng cặp lá này, dựa trên tranh hoặc nghĩa.");
   }else if(m.loai === "chuDe"){
     const g = m.ds.slice(0, 3); g.forEach(x => nhac.add(x));
     const cau = `${lietKe(g.map(ten))} cùng chạm tới ${CHU_DE_NHAN[m.nhan]}.`;
-    them(...(cau.split(/\s+/).length > 20 ? [`${lietKe(g.map(ten))} cùng một chủ đề.`, `Đó là ${CHU_DE_NHAN[m.nhan]}.`] : [cau]), "Đó chỉ là trùng chủ đề, chưa phải mối liên hệ giữa các lá.");
+    them(...(cau.split(/\s+/).length > 20 ? [`${lietKe(g.map(ten))} cùng một chủ đề.`, `Đó là ${CHU_DE_NHAN[m.nhan]}.`] : [cau]));
+    const trong = capTrong(g), khac = manh[0];
+    if(trong) them(`${g.length === 2 ? "Hai lá này" : haiLa(trong)} còn ${quanHe(trong)}.`);
+    else if(khac) them("Đó chỉ là trùng chủ đề.", `Riêng ${haiLa(khac)} ${quanHe(khac)}.`);
+    else them("Đó chỉ là trùng chủ đề, chưa phải mối liên hệ giữa các lá.");
     tom = CHU_DE_NHAN[m.nhan];
     canCu.push("Trùng nhãn chủ đề do trang đặt cho từng lá.");
   }else{
     // Không kể lại nghĩa từng lá vì các ô phía trên đã nói.
-    them(c.chon("rieng", muc(
+    // Cả lượt không chung mạch nhưng có một cặp nối được ở Deep thì Easy cũng phải nhắc.
+    const q = manh[0] || moiNoi.find(q => q.cap);
+    if(q){
+      them("Cả lượt không chung một mạch.", `Riêng ${haiLa(q)} ${quanHe(q)}.`);
+    }else them(c.chon("rieng", muc(
       "Các lá này không chung một mạch, nên mình không ghép thành chuyện.",
       "Mình không thấy sợi chung đủ rõ giữa các lá.",
       "Lượt này là vài chuyện riêng đặt cạnh nhau.")));
     them(c.chon("rieng2", muc("Bạn cứ đọc mỗi ô như một ghi chú riêng.", "Ô nào chạm tới bạn nhất thì dừng lại ở đó.")));
     tom = "vài chuyện riêng, không chung mạch";
-    canCu.push("Không có cặp nét, họ nét, mối nối hay nhãn chung đủ căn cứ.");
+    canCu.push(q ? "Không có nét chung đủ căn cứ cho cả lượt. Căn cứ của cặp lá này nằm ở phần Các lá nói gì với nhau." : "Không có cặp nét, họ nét, mối nối hay nhãn chung đủ căn cứ.");
   }
 
   // Câu hỏi nhắm vào một ô: lá ở ô đó phải có mặt trong phần tổng hợp.
@@ -351,7 +397,7 @@ const mauLa = id => (typeof MAU_LA === "undefined" ? undefined : MAU_LA[id]);
 
 // Đổi cụm mở đầu lặp khung ở câu vị trí. Giữ ý có điều kiện, chọn theo nội dung câu nên mỗi câu luôn ra một kiểu.
 // $ là phần còn lại của câu. Kiểu có "không" ở cuối không dùng khi phần còn lại đã mang ý phủ định.
-const KHUNG = {bat:true};   // lượt lưu trước D2 tắt cờ này để hiện như cũ
+const KHUNG = {bat:true, gon:true};   // bat: lượt lưu trước D2 tắt để hiện như cũ. gon: lượt lưu trước đợt audit tắt, vì lý do đó
 const KIEU_DANG = ["Hình như bạn đang $.","Thử xem bạn có đang $ không.","Lúc này, có lẽ bạn đang $.","Bạn dường như đang $.","Có khi bạn đang $.","Nhiều khi chính bạn đang $ mà không nhận ra."];
 const KIEU_QUA = ["Trước đó, hình như $.","Nhìn lại, có lẽ $.","Hồi trước, có khi $.","Có lẽ $.","Thử nhớ xem có phải $ không.","Chuyện cũ có thể là $."];
 const KHUNG_MO = [
@@ -372,6 +418,7 @@ function doiKhung(cau){
       for(let j = 0; j < kieu.length; j++){
         const k = kieu[(h + j) % kieu.length];
         if(k.includes("$ không") && /(^| )(không|chưa)( |$)/.test(m[1])) continue;
+        if(KHUNG.gon && /có khi \$/.test(k) && /^có /.test(m[1])) continue;
         if(k.startsWith("Nhìn quanh") && !/^có /.test(m[1])) continue;
         const moi = k.replace("$", () => m[1]);
         if(moi.split(/\s+/).length <= 20) return moi;
@@ -656,8 +703,8 @@ function tongHop(kieu, la, chuDeChon = "tongQuan", cauHoi = "", truoc = []){
     {t:"Diễn biến chung", dong:[["Điều nhìn thấy", dien.nhin], ["Căn cứ", dien.sau], ["Lưu ý", "Thứ tự ô chỉ cho biết vị trí, không có nghĩa lá này sinh ra lá kia."]]}]);
   if(n > 1) muc("Các lá nói gì với nhau", moiNoi.length
     ? [...moiNoi.map(m => ({t:`${NHAN_LOAI[m.kind]}. ${m.sau}`, cc:m.canCu})), ...noiYeu.map(m => ({t:`Trùng chủ đề. ${m.sau}`, cc:m.canCu}))]
-    : [{t:"Không có mối nối đủ căn cứ. Mỗi lá phản ánh một khía cạnh riêng, và trang không ép chúng thành một chuỗi nhân quả."}, ...noiYeu.map(m => ({t:`Trùng chủ đề. ${m.sau}`, cc:m.canCu}))]);
-  if(cachList.length) muc("Chỗ trang chưa chọn được", ds.filter(x => cach[x.i]).map(x => ({t:goiLa(x), dong:[["Các hướng đọc", cach[x.i].sau], ["Giới hạn", GIOI_HAN[x.l.id][k(x)]]]})));
+    : [{t:["giang","chung","ho","chuyen"].includes(mach.loai) ? "Không có mối nối viết riêng cho cặp lá nào ở đây. Điều nêu ở Thông điệp xuyên suốt dựa trên nét do TAROTÉ gán." : "Không có mối nối đủ căn cứ. Mỗi lá phản ánh một khía cạnh riêng, và trang không ép chúng thành một chuỗi nhân quả."}, ...noiYeu.map(m => ({t:`Trùng chủ đề. ${m.sau}`, cc:m.canCu}))]);
+  if(cachList.length) muc("Lá còn nhiều hướng đọc", ds.filter(x => cach[x.i]).map(x => ({t:goiLa(x), dong:[["Các hướng đọc", cach[x.i].sau], ["Giới hạn", GIOI_HAN[x.l.id][k(x)]]]})));
   muc("Giới hạn của cách đọc này", [{t:"Nguồn Waite, cách đọc hiện đại và cách TAROTÉ đọc của từng lá nằm ở từng ô, ngay phía trên."},
     {t:"Đây là một cách đọc trong nhiều cách. Trang chỉ biết lá, ô và chủ đề bạn chọn, không biết hoàn cảnh thật của bạn."},
     {t:"Lá thuận không đồng nghĩa với kết quả tốt, lá ngược không đồng nghĩa với kết quả xấu. Trang không đưa kết luận chắc chắn về tương lai."}]);
@@ -667,7 +714,7 @@ function tongHop(kieu, la, chuDeChon = "tongQuan", cauHoi = "", truoc = []){
 
   const tom = mach.tom ? [`Trọng tâm: ${mach.tom}.`] : [];
 
-  return {phienBan:3, ban:"D2", dung, ket, mach, chuDe, tom, tomLa:ds.map(x => [x.vi, goiLa(x), cach[x.i]?.ma === "chua" ? "còn nhiều hướng đọc" : x.y]), viecTom:chon.viec, easy, deep, truyen:easy, noi:moiNoi.map(m => m.kind), cach,
+  return {phienBan:3, ban:"D2", khungGon:true, dung, ket, mach, chuDe, tom, tomLa:ds.map(x => [x.vi, goiLa(x), cach[x.i]?.ma === "chua" ? "còn nhiều hướng đọc" : x.y]), viecTom:chon.viec, easy, deep, truyen:easy, noi:moiNoi.map(m => m.kind), cach,
     cauHoi:{lech:hc.lech, mo:hc.mo, rong:hc.rong, gioiHan:hc.gioiHan, tt:tt ? tt[0] : ""},
     chung:[], lienKet:[], mauThuan:[], canCu:{}, goiY:[`Lấy gợi ý từ ${oVi(chon)}.`, chon.viec, chon.hoi].filter(Boolean)};
 }
@@ -709,7 +756,7 @@ const GHI_CHU_DA_HIEN = new WeakMap();   // ghi chú chung chỉ hiện một l�
 function themHaiCheDo(muc, d, i, kieu, chuDe, t){
   const l = BAI.find(b => b.id === d.id), chieu = d.nguoc ? "nguoc" : "xuoi", k = d.nguoc ? 1 : 0;
   // Lượt lưu trước D2 không dùng nội dung lá mới, để hiện như lúc lưu.
-  KHUNG.bat = t?.ban === "D2"; queueMicrotask(() => KHUNG.bat = true);
+  KHUNG.bat = t?.ban === "D2"; KHUNG.gon = !!t?.khungGon; queueMicrotask(() => KHUNG.bat = KHUNG.gon = true);
   const an = typeof MOI_THE !== "undefined" && MOI_THE.has(l.id) && t?.ban !== "D2";
   const mau = an ? undefined : MAU_LA[l.id], c = mau?.[d.nguoc ? "n" : "x"], S = an ? undefined : SAU_LA[l.id];
   const d13 = ["D1.3","D2"].includes(t?.ban), haiTang = d13 || t?.ban === "D1.2";
@@ -763,7 +810,7 @@ function themHaiCheDo(muc, d, i, kieu, chuDe, t){
     thay.append(...S.hinh.map(h => the("li", "", h[0] + "." + (gon && chiXacNhan(h) ? " Waite cũng tả chi tiết này." : ""))));
     const coSo = the("ul");
     S.hinh.filter(h => h[1] && !(gon && chiXacNhan(h))).forEach(h => coSo.append(the("li", "", /^Waite/.test(h[1])
-      ? "Waite (1911): " + h[1].replace(/^Waite:?\s*/, "") + "."
+      ? "Waite (1910): " + h[1].replace(/^Waite:?\s*/, "") + "."
       : "Truyền thống, chưa có nguồn đối chiếu: " + h[1] + ".")));
     nhom("1. Điều nhìn thấy trong tranh", thay);
     nhom("2. Ý nghĩa có cơ sở từ nguồn", gon ? the("p", "", S.waiteHinh) : dongNhan("", "Waite tả tranh", S.waiteHinh), coSo,
@@ -1003,6 +1050,9 @@ function veLuotGanDay(){
 let vuaLat = null;
 let luotChuaLuu = null;   // dùng khi trình duyệt chặn lưu trữ
 
+// Lượt nhập từ tệp có thể thiếu lời luận giải. Khi đó soạn lại từ các lá để xem, không ghi vào kho.
+const duLoi = t => !!t && ["chung","lienKet","mauThuan","goiY"].every(k => Array.isArray(t[k])) && (!(t.phienBan >= 2) || Array.isArray(t.truyen)) && (t.phienBan !== 3 || (Array.isArray(t.easy) && Array.isArray(t.deep)));
+
 // id rỗng thì hiện ô chọn, có id thì hiện kết quả đã lưu.
 function hienTrai(id){
   let luot = id && (docKho().luot.find(l => l.id === id) || (luotChuaLuu?.id === id ? luotChuaLuu : null));
@@ -1014,7 +1064,8 @@ function hienTrai(id){
   if(luot){
     // Lá hôm nay được xem lại như một lượt một lá.
     const xem = luot.kieu === "ngay"
-      ? {...luot, kieu:"mot", chuDe:"tongQuan", luc:thoiDiem(luot), tongHop:tongHop("mot", luot.la, "tongQuan", "")} : luot;
+      ? {...luot, kieu:"mot", chuDe:"tongQuan", luc:thoiDiem(luot), tongHop:tongHop("mot", luot.la, "tongQuan", "")}
+      : duLoi(luot.tongHop) ? luot : {...luot, tongHop:tongHop(luot.kieu, luot.la, luot.chuDe, luot.cauHoi || "")};
     hienKetQua(xem, luot !== luotChuaLuu);
     if(luot !== luotChuaLuu) $("ketQua").append(ghiKemLuot(luot.id));
     const moi = the("a", "nut", "Trải lượt mới");
@@ -1237,7 +1288,7 @@ function hienTrangChu(){
 // Lịch sử rút bài, yêu thích, nhật ký và sao lưu.
 let chiYeuThich = false;
 
-const gioGhi = d => d.toLocaleString("vi-VN", {dateStyle:"short", timeStyle:"short"});
+const gioGhi = d => isNaN(d) ? "không rõ giờ" : d.toLocaleString("vi-VN", {dateStyle:"short", timeStyle:"short"});
 
 function tenLuot(l){
   const ngay = l.luc ? gioGhi(thoiDiem(l)) : thoiDiem(l).toLocaleDateString("vi-VN");
@@ -1360,7 +1411,12 @@ function khoiDongSoTay(){
       const kq = nhapKho(await tep.text());
       $("baoNhap").textContent = `Đã thêm ${kq.luot} lượt rút và ${kq.nhatKy} ghi chép.`;
       hienLichSu();
-    }catch{ $("baoNhap").textContent = "Không đọc được tệp này. Hãy chọn tệp sao lưu của trang."; }
+    }catch(loi){
+      // Nhập lỗi thì kho cũ y nguyên. Báo đúng nguyên nhân để người dùng biết làm gì tiếp.
+      $("baoNhap").textContent = loi.message === "hết chỗ" ? "Trình duyệt không còn chỗ lưu nên chưa nhập được. Dữ liệu đang có vẫn nguyên."
+        : loi.name === "NotReadableError" ? "Tệp vừa bị thay đổi nên trình duyệt chưa đọc được. Bạn chọn lại tệp này một lần nữa."
+        : "Không đọc được tệp này. Hãy chọn tệp sao lưu của trang.";
+    }
     e.target.value = "";
   };
 }
