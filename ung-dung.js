@@ -1,9 +1,68 @@
+// js/chu-cu.js
+// Chữ đã sửa ngày 23/12/2026: [chữ mới, chữ cũ]. Lượt lưu trước lần sửa vẫn hiện đúng chữ lúc lưu, không đổi theo dữ liệu mới.
+// Nằm ở phần mã, không ở phần dữ liệu, để mã mới vẫn chạy khi trình duyệt còn giữ tệp dữ liệu cũ.
+const BAN_CHU = 1;
+const CHU_CU = [
+  ["lòng tin bị lung lay","lòng tin bị lung"],
+  ["lòng tin đã bị lung lay","lòng tin đã bị lung"],
+  ["một lời đồn đã làm lòng tin lung lay","một lời đồn đã làm lung"],
+  ["tiếng vỗ tay có thể làm bạn chông chênh","tiếng vỗ tay có thể chông"],
+  ["vào một người có thể làm bạn chông chênh","vào một người có thể chông"],
+  ["khi rời thì đỡ chông chênh","khi rời thì đỡ chông"],
+  ["để vui có thể làm bạn chông chênh","để vui có thể chông"],
+  ["cùng lúc có thể làm bạn chông chênh","cùng lúc có thể chênh"],
+  ["ấm lại hoặc còn chông chênh","ấm lại hoặc còn chênh"],
+  ["xét quá khắt khe","xét quá khắt"],
+  ["chọn lệch và khắt khe","chọn lệch và khắt"],
+  ["Khắt khe với mình quá","Khắt với mình quá"],
+  ["giọng khắt khe trong đầu","giọng khắt trong đầu"],
+  ["chọn khắt khe và cố chấp","chọn khắt và cố chấp"],
+  ["thành lạnh, khắt khe hoặc cố chấp","thành lạnh, khắt hoặc cố chấp"],
+  ["Khắt khe, cố chấp,","Khắt, cố chấp,"],
+  ["đang khắt khe hơn cần","đang khắt hơn cần"],
+  ["giọng khắt khe với mọi thứ","giọng khắt với mọi thứ"],
+  ["nhận một sự giúp đỡ và","nhận một sự giúp và"],
+  ["bắt đầu nhận sự giúp đỡ","bắt đầu nhận sự giúp"],
+  ["Nhận lại một sự giúp đỡ thay","Nhận lại một sự giúp thay"],
+  ["chặn luôn sự giúp đỡ","chặn luôn sự giúp"],
+  ["đi kèm sự giúp đỡ","đi kèm sự giúp"],
+  ["bạn đã được ai đó giúp","một sự giúp đã đỡ bạn"],
+  ["Sự giúp đỡ này kèm","Sự giúp này kèm"],
+  ["nhiều hướng nghề cùng mở ra","nhiều hướng nghề đang lượn"],
+  ["hoặc tin làm chùn lại","hoặc tin làm chùn"],
+  ["sự nghi ngờ và ngại nói","sự nghi và ngại nói"],
+  ["đang khép lòng và nghi ngờ","đang khép và nghi"],
+  ["sự nghi ngờ và ôm đồm trong tình cảm","sự nghi và ôm trong tình"],
+  ["nóng ruột và dễ nghi ngờ","nóng ruột và dễ nghi"],
+  ["được kể thật hay mà","được kể rất hay mà"],
+  ["nghe một đề nghị có vẻ quá đẹp","nghe một đề nghị nghe rất đẹp"],
+  ["còn mới đang gõ cửa","còn rất mới đang gõ cửa"],
+  ["đang soi thật kỹ,","đang soi rất kỹ,"],
+  ["nên hỏi thẳng một câu.","một câu hỏi thẳng rất đáng."],
+  ["lá ngược nặng nề. Ngày nay","lá ngược rất nặng. Ngày nay"]
+];
+const traChuCu = s => CHU_CU.reduce((a, [moi, cu]) => a.split(moi).join(cu), s);
+
+;
 // js/luu-tru.js
 // Lưu lượt rút trên trình duyệt. Lượt đã lưu không bao giờ bị rút lại.
 // Dạng lưu: {phienBan:2, luot:[{id, ngay, luc, kieu, la:[{id, nguoc}]}]}
 const KHO = "tarot.v2";
 
 function maNgay(d){ return [d.getFullYear(), d.getMonth()+1, d.getDate()].join("-"); }
+
+// Một mục hỏng không được làm cả trang ngừng chạy: bỏ mục đó khi đọc, và giữ bản gốc ở tarot.v2.loi.
+const luotDung = l => !!l && typeof l.id === "string" && Array.isArray(l.la) && l.la.length > 0 && l.la.every(d => !!d && typeof d.id === "string");
+const ghiDung = g => !!g && typeof g.id === "string" && typeof g.noiDung === "string";
+function locKho(k, raw){
+  const luot = k.luot.filter(luotDung), nhatKy = mang(k.nhatKy).filter(ghiDung);
+  if(luot.length !== k.luot.length || (k.nhatKy && nhatKy.length !== k.nhatKy.length)){
+    try{ localStorage.setItem(KHO + ".loi", raw); }catch{}
+    k.luot = luot;
+    if(k.nhatKy) k.nhatKy = nhatKy;
+  }
+  return k;
+}
 
 function docKho(){
   const trong = {phienBan:2, luot:[]};
@@ -12,7 +71,7 @@ function docKho(){
     if(raw){
       try{
         const k = JSON.parse(raw);
-        if(Array.isArray(k.luot)) return k;
+        if(Array.isArray(k.luot)) return locKho(k, raw);
       }catch{}
       localStorage.setItem(KHO + ".loi", raw);   // dữ liệu hỏng thì giữ một bản trước khi ghi đè
       return trong;
@@ -47,7 +106,7 @@ function themLuot(luot){
 }
 
 // Yêu thích và nhật ký nằm chung kho với các lượt rút.
-const mang = x => Array.isArray(x) ? x : [];
+function mang(x){ return Array.isArray(x) ? x : []; }
 const dsYeuThich = loai => mang(docKho().yeuThich?.[loai]);
 function doiYeuThich(loai, id){
   const kho = docKho();
@@ -67,6 +126,14 @@ function luuNhatKy(noiDung, luotId, id){
   else ds.push({id:Date.now().toString(36) + Math.random().toString(36).slice(2,6), luc:new Date().toISOString(), luotId:luotId || null, noiDung});
   return ghiKho(kho);
 }
+// Chữ đang viết dở, giữ tới khi lưu xong. Sang trang khác hay tải lại trang vẫn còn.
+const KHO_NHAP = "tarote.vietDo";
+let chuNhap = {};
+try{ chuNhap = JSON.parse(sessionStorage.getItem(KHO_NHAP)) || {}; }catch{}
+function giuNhap(khoa, chu){
+  if(chu) chuNhap[khoa] = chu; else delete chuNhap[khoa];
+  try{ sessionStorage.setItem(KHO_NHAP, JSON.stringify(chuNhap)); }catch{}
+}
 function xoaNhatKy(id){
   const kho = docKho();
   kho.nhatKy = (kho.nhatKy || []).filter(g => g.id !== id);
@@ -80,6 +147,7 @@ function xoaLuot(id){
   ghiKho(kho);
 }
 
+const co = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 // Gộp tệp sao lưu vào dữ liệu đang có. Mục trùng id giữ bản đang có, không ghi đè.
 function nhapKho(vanBan){
   const moi = JSON.parse(vanBan);
@@ -88,13 +156,16 @@ function nhapKho(vanBan){
   const kq = {luot:0, nhatKy:0};
   for(const l of moi.luot){
     const hopLe = l && typeof l.id === "string" && typeof l.ngay === "string" && Array.isArray(l.la) && l.la.every(d => coLa(d?.id))
-      && (l.kieu === "ngay" ? l.la.length === 1 : KIEU[l.kieu]?.viTri.length === l.la.length && CHU_DE[l.chuDe]);
-    if(hopLe && !kho.luot.some(x => x.id === l.id)){ kho.luot.push(l); kq.luot++; }
+      && (l.kieu === "ngay" ? l.la.length === 1 : co(KIEU, l.kieu) && KIEU[l.kieu].viTri.length === l.la.length && co(CHU_DE, l.chuDe));
+    if(!hopLe || kho.luot.some(x => x.id === l.id)) continue;
+    if(l.cauHoi && typeof l.cauHoi !== "string") l.cauHoi = "";   // tệp bị sửa tay
+    kho.luot.push(l); kq.luot++;
   }
-  kho.luot.sort((a,b) => thoiDiem(a) - thoiDiem(b));
+  kho.luot.sort((a,b) => (+thoiDiem(a) || 0) - (+thoiDiem(b) || 0));   // ngày hỏng xếp cuối lịch sử
   const nk = kho.nhatKy ||= [];
   for(const g of Array.isArray(moi.nhatKy) ? moi.nhatKy : [])
     if(g && typeof g.id === "string" && typeof g.noiDung === "string" && !nk.some(x => x.id === g.id)){ nk.push(g); kq.nhatKy++; }
+  nk.sort((a,b) => (Date.parse(a.luc) || 0) - (Date.parse(b.luc) || 0));   // ghi chép cũ nhập vào không nhảy lên đầu
   const yt = kho.yeuThich ||= {la:[], luot:[]};
   for(const loai of ["la","luot"])
     yt[loai] = [...new Set([...mang(yt[loai]), ...mang(moi.yeuThich?.[loai]).filter(x => typeof x === "string")])];
@@ -102,10 +173,16 @@ function nhapKho(vanBan){
   return kq;
 }
 
-// Lượt chuyển từ bản cũ không có giờ rút, chỉ có ngày.
+// Lượt chuyển từ bản cũ, hoặc nhập từ tệp có giờ hỏng, thì chỉ có ngày.
+const coGio = l => !!l.luc && !isNaN(new Date(l.luc));
+function chuLuc(l, dai){
+  const d = thoiDiem(l), kieu = dai ? "long" : "short";
+  if(isNaN(d)) return "không rõ giờ";
+  return coGio(l) ? d.toLocaleString("vi-VN", {dateStyle:kieu, timeStyle:"short"}) : d.toLocaleDateString("vi-VN", dai ? {dateStyle:"long"} : undefined);
+}
 function thoiDiem(l){
-  if(l.luc) return new Date(l.luc);
-  const [n,t,g] = l.ngay.split("-").map(Number);
+  if(coGio(l)) return new Date(l.luc);
+  const [n,t,g] = String(l.ngay).split("-").map(Number);
   return new Date(n, t-1, g);
 }
 
@@ -208,7 +285,7 @@ function keEasy(o){
   const {ds, n, chuDe, chon:laKhuyen, dap, ghi, moiNoi, cach, hat, truoc, tim, goiLa} = o;
   const c = taoChon(hat, truoc || []);
   const ten = goiLa;
-  const lietKe = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " và " + a.at(-1);
+  const lietKe = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " và " + a[a.length - 1];
   const m = timMach(o);
   const net = x => NET[netCua(x)];
   const ngamCua = x => net(x)?.ngam[chuDe] || net(x)?.ngam.banThan || "";
@@ -228,8 +305,26 @@ function keEasy(o){
   const noiCap = (x, y) => manh.find(q => q.cap === [x.i, y.i].sort().join());
   const quanHe = q => ({doiLap:"có hai hướng nghĩa trái nhau", boSung:"có liên hệ về nghĩa"})[q.kind] || "giống nhau về hình hoặc chủ đề";
   const haiLa = q => q.cap.split(",").map(i => ten(ds[+i])).join(" và ");
+  // Đã nói hai lá trái nhau hay liên hệ thì phải nói rõ ở điểm nào. Mỗi cặp chỉ nói một lần.
+  const daRo = new Set();
+  const roHon = q => {
+    if(daRo.has(q.cap)) return "";
+    daRo.add(q.cap);
+    if(q.keo){
+      const [[i, X], [j, Y]] = q.keo, gop = `${ten(ds[i])} nghiêng về ${X}, còn ${ten(ds[j])} nghiêng về ${Y}.`;
+      return gop.split(/\s+/).length > 20 ? `${ten(ds[i])} nghiêng về ${X}. ${ten(ds[j])} nghiêng về ${Y}.` : gop;
+    }
+    const mau = (typeof NOI_GON === "undefined" ? undefined : NOI_GON[q.de]) || BO_SUNG[q.de];
+    if(mau && q.doi) return mau.replace("{0}", ten(ds[q.doi[0]])).replace("{1}", ten(ds[q.doi[1]]));
+    return /hai mặt gần nhau/.test(q.de) ? "" : q.de;   // câu này không thêm điều gì mới
+  };
+  // Câu giải thích đã gọi tên cả hai lá thì không cần câu dẫn nữa.
+  const noiRo = (dau, q) => {
+    const ro = roHon(q), duTen = !q.keo && !/^(Hai lá này vẫn|Riêng )/.test(dau) && q.cap.split(",").every(i => ro.includes(ten(ds[+i])));
+    return duTen ? ro : [dau, ro].filter(Boolean).join(" ");
+  };
   const capTrong = g => manh.find(q => q.cap.split(",").every(i => g.includes(ds[+i])));
-  const cauThem = (k, q) => `${haiLa(q)} ${quanHe(q)}. ${ten(k)} nói về ${k.y}.`;
+  const cauThem = (k, q) => `${noiRo(`${haiLa(q)} ${quanHe(q)}.`, q)} ${ten(k)} nói về ${k.y}.`;
   const ngamHo = (h, cd) => HO[h].ngam[cd] || HO[h].ngam.banThan;
 
   if(m.loai === "mot"){
@@ -248,7 +343,7 @@ function keEasy(o){
       `Ở phía đã qua, ${ten(a)} nói về ${a.y}.`,
       `Phía đã qua là ${ten(a)}, với ${a.y}.`,
       `Lượt này bắt đầu từ ${ten(a)}, nói về ${a.y}.`)));
-    if(g) them(c.chon("giua", muc(`Đến hiện tại, ${ten(g)} đưa ${g.y} ra trước mắt.`, `Ở giữa là ${ten(g)}, nói về ${g.y}.`)));
+    if(g) them(c.chon("giua", muc(`Đến hiện tại, ${ten(g)} cho thấy ${g.y}.`, `Ở giữa là ${ten(g)}, nói về ${g.y}.`)));
     them(c.chon("cuoi", muc(`Phía trước, ${ten(b)} chuyển sang ${b.y}.`, `Phía trước là ${ten(b)}, với ${b.y}.`)));
     them(noiHinh(a, b));
     dang = capNet(netCua(a), netCua(b))?.[chuDe] || ngamCua(b);
@@ -261,10 +356,10 @@ function keEasy(o){
       `${ten(a)} và ${ten(b)} đang kéo về hai phía.`,
       `Có một thế giằng giữa ${ten(a)} và ${ten(b)}.`,
       `Điều đáng nhìn nhất là ${ten(a)} và ${ten(b)} không cùng hướng.`)));
-    them(c.chon("haiBen", muc(`${ten(a)} đứng ở phía ${a.y}. ${ten(b)} đứng ở phía ${b.y}.`, `Một bên là ${a.y}. Bên kia là ${b.y}.`)));
+    them(c.chon("haiBen", muc(`${ten(a)} nói về ${a.y}. Còn ${ten(b)} nói về ${b.y}.`, `Một bên là ${a.y}. Bên kia là ${b.y}.`)));
     them(DIEM_DOI[netCua(a) + "|" + netCua(b)] || DIEM_DOI[netCua(b) + "|" + netCua(a)]);
     dang = capNet(netCua(a), netCua(b))[chuDe] || capNet(netCua(a), netCua(b)).banThan;
-    if(noiCap(a, b)?.kind === "boSung") them("Hai lá này vẫn có liên hệ về nghĩa.");
+    if(noiCap(a, b)?.kind === "boSung") them(noiRo("Hai lá này vẫn có liên hệ về nghĩa.", noiCap(a, b)));
     const k = ngoai([a, b])[0];
     if(k){
       nhac.add(k);
@@ -291,8 +386,8 @@ function keEasy(o){
     if(ho) them("Chuyện của mỗi lá vẫn khác nhau, bạn đọc riêng từng ô.");
     const nguoc = manh.filter(q => q.kind === "doiLap" && q !== qh && q.cap.split(",").every(i => g.includes(ds[+i])));
     const giua = nguoc.length > 1 && g.find(x => nguoc.every(q => q.cap.split(",").includes(String(x.i))));   // một lá trái với nhiều lá còn lại
-    if(giua) them(`Dù vậy, ${ten(giua)} có hướng nghĩa trái với ${lietKe(g.filter(x => x !== giua && noiCap(x, giua)?.kind === "doiLap").map(ten))}.`);
-    else nguoc.forEach(q => them(g.length === 2 ? `Dù vậy, hai lá này ${quanHe(q)}.` : `Dù vậy, ${haiLa(q)} ${quanHe(q)}.`));
+    if(giua) them(`Dù vậy, ${ten(giua)} có hướng nghĩa trái với ${lietKe(g.filter(x => x !== giua && noiCap(x, giua)?.kind === "doiLap").map(ten))}.`, ...nguoc.slice(0, 1).map(roHon));
+    else nguoc.forEach(q => them(noiRo(g.length === 2 ? `Dù vậy, hai lá này ${quanHe(q)}.` : `Dù vậy, ${haiLa(q)} ${quanHe(q)}.`, q)));
     const k = ngoai(g).find(x => !m.ds.includes(x));
     if(k){
       nhac.add(k);
@@ -325,8 +420,8 @@ function keEasy(o){
     const cau = `${lietKe(g.map(ten))} cùng chạm tới ${CHU_DE_NHAN[m.nhan]}.`;
     them(...(cau.split(/\s+/).length > 20 ? [`${lietKe(g.map(ten))} cùng một chủ đề.`, `Đó là ${CHU_DE_NHAN[m.nhan]}.`] : [cau]));
     const trong = capTrong(g), khac = manh[0];
-    if(trong) them(`${g.length === 2 ? "Hai lá này" : haiLa(trong)} còn ${quanHe(trong)}.`);
-    else if(khac) them("Đó chỉ là trùng chủ đề.", `Riêng ${haiLa(khac)} ${quanHe(khac)}.`);
+    if(trong) them(noiRo(`${g.length === 2 ? "Hai lá này" : haiLa(trong)} còn ${quanHe(trong)}.`, trong));
+    else if(khac) them("Đó chỉ là trùng chủ đề.", noiRo(`Riêng ${haiLa(khac)} ${quanHe(khac)}.`, khac));
     else them("Đó chỉ là trùng chủ đề, chưa phải mối liên hệ giữa các lá.");
     tom = CHU_DE_NHAN[m.nhan];
     canCu.push("Trùng nhãn chủ đề do trang đặt cho từng lá.");
@@ -335,7 +430,7 @@ function keEasy(o){
     // Cả lượt không chung mạch nhưng có một cặp nối được ở Deep thì Easy cũng phải nhắc.
     const q = manh[0] || moiNoi.find(q => q.cap);
     if(q){
-      them("Cả lượt không chung một mạch.", `Riêng ${haiLa(q)} ${quanHe(q)}.`);
+      them("Cả lượt không chung một mạch.", noiRo(`Riêng ${haiLa(q)} ${quanHe(q)}.`, q));
     }else them(c.chon("rieng", muc(
       "Các lá này không chung một mạch, nên mình không ghép thành chuyện.",
       "Mình không thấy sợi chung đủ rõ giữa các lá.",
@@ -392,7 +487,9 @@ const CHAT_CHU = {"Gậy":"hành động và nhiệt huyết", "Cốc":"cảm x�
 const chieuCua = x => x.nguoc ? "nguoc" : "xuoi";
 const tuKhoaChu = x => x.l.tuKhoa[chieuCua(x)].split(" · ").join(" và ").toLowerCase();
 const goiLa = x => x.l.ten + (x.nguoc ? " ngược" : "");
-const cauDau = t => t.split(/(?<=[.?])\s+/)[0];
+// Tách câu mà không dùng cú pháp nhìn lùi: iPhone trước iOS 16.4 gặp nó là hỏng cả tệp mã.
+const tachCau = t => t.replace(/([.?])\s+/g, "$1\n").split("\n");
+const cauDau = t => tachCau(t)[0];
 const mauLa = id => (typeof MAU_LA === "undefined" ? undefined : MAU_LA[id]);
 
 // Đổi cụm mở đầu lặp khung ở câu vị trí. Giữ ý có điều kiện, chọn theo nội dung câu nên mỗi câu luôn ra một kiểu.
@@ -410,11 +507,11 @@ const KHUNG_MO = [
 ];
 function doiKhung(cau){
   if(!KHUNG.bat || !cau) return cau;
-  return cau.split(/(?<=[.?])\s+/).map(c => {
+  return tachCau(cau).map(c => {
     for(const [mau, kieu] of KHUNG_MO){
       const m = c.match(mau);
       if(!m) continue;
-      let h = 0; for(const ky of c) h = (h * 31 + ky.codePointAt(0)) >>> 0;
+      let h = 0; for(const ky of traChuCu(c)) h = (h * 31 + ky.codePointAt(0)) >>> 0;
       for(let j = 0; j < kieu.length; j++){
         const k = kieu[(h + j) % kieu.length];
         if(k.includes("$ không") && /(^| )(không|chưa)( |$)/.test(m[1])) continue;
@@ -657,7 +754,7 @@ function tongHop(kieu, la, chuDeChon = "tongQuan", cauHoi = "", truoc = []){
     const cap = NGUOC_HUONG.flatMap(([p,q]) => [[p,q],[q,p]]).find(([p,q]) => a.nhan.includes(p) && b.nhan.includes(q));
     if(cap && !noi.some(m => m.cap === cap2(a, b))) them("doiLap", `${goiLa(a)} kéo về phía ${CHU_DE_NHAN[cap[0]]}. ${goiLa(b)} kéo về phía ${CHU_DE_NHAN[cap[1]]}. ` + ck(["Bạn chưa cần chọn bên nào.","Mình để hai hướng cạnh nhau, chưa phân thắng thua.","Cả hai đều đáng nghe.","Hai điều này có lẽ cần được cân."], 8),
       `Ô ${a.vi.toLowerCase()} nghiêng về ${CHU_DE_NHAN[cap[0]]}. Ô ${b.vi.toLowerCase()} nghiêng về ${CHU_DE_NHAN[cap[1]]}. Hai việc cần cân, không lá nào thắng lá nào.`,
-      `${oVi(a)}. ${oVi(b)}. Nhãn nghĩa do trang đặt.`, false, false, cap2(a, b)), noi.at(-1).nhan = true;
+      `${oVi(a)}. ${oVi(b)}. Nhãn nghĩa do trang đặt.`, false, false, cap2(a, b)), Object.assign(noi[noi.length - 1], {nhan:true, keo:[[a.i, CHU_DE_NHAN[cap[0]]], [b.i, CHU_DE_NHAN[cap[1]]]]});
   });
   Object.keys(CHU_DE_NHAN).map(m => [m, ds.filter(x => x.nhan.includes(m))]).filter(e => e[1].length > 1)
     .sort((a,b) => b[1].length - a[1].length).slice(0, n > 5 ? 2 : 1).forEach(([m,nhom]) => {
@@ -672,12 +769,12 @@ function tongHop(kieu, la, chuDeChon = "tongQuan", cauHoi = "", truoc = []){
   const dong = ({ba:["daQua","hienTai","huongDi"], nam:["goc","hienTai","huongDi"], celtic:["daQua","hienTai","sapToi"]}[kieu] || []).map(tim);
   let dien = null;
   if(dong.length){
-    const a = dong[0].tinhChat, b = dong.at(-1).tinhChat, giua = dong.slice(1,-1).some(x => x.tinhChat === "k");
+    const a = dong[0].tinhChat, b = dong[dong.length - 1].tinhChat, giua = dong.slice(1,-1).some(x => x.tinhChat === "k");
     const e = giua && a !== "k" && b !== "k" ? ["Lá ở đầu và lá ở cuối khá nhẹ, còn lá ở giữa nặng hơn. Chỗ giữa là chỗ bạn có thể để ý kỹ.","Ô đầu và ô cuối không thuộc nhóm nặng, ô giữa thuộc nhóm nặng."]
       : b === "h" ? ["Lá phía trước có hai mặt, nên mình để ngỏ việc nó nghiêng về phía nào.","Ô cuối mang tính hai mặt."]
       : a === "k" && b === "t" ? ["Lá đầu mang giọng nặng, lá cuối nhẹ hơn. Đó là cách các lá nằm cạnh nhau, chưa phải lời hứa chuyện sẽ nhẹ đi.","Ô đầu thuộc nhóm nặng, ô cuối thuộc nhóm nhẹ."]
       : a === "t" && b === "k" ? ["Lá đầu nhẹ, lá phía trước nặng hơn. Mình xem đó là điều để chuẩn bị, không phải điều chắc sẽ tới.","Ô đầu thuộc nhóm nhẹ, ô cuối thuộc nhóm nặng."]
-      : b === "k" ? ["Lá phía trước mang giọng nặng. Mình xem đó là điều để chuẩn bị, không phải điều chắc sẽ tới.","Cả ô đầu và ô cuối thuộc nhóm nặng."]
+      : b === "k" ? ["Lá phía trước mang giọng nặng. Mình xem đó là điều để chuẩn bị, không phải điều chắc sẽ tới.",a === "k" ? "Cả ô đầu và ô cuối thuộc nhóm nặng." : "Ô đầu có hai mặt, ô cuối thuộc nhóm nặng."]
       : ["Giọng chung của các lá khá nhẹ, nhưng nhẹ không có nghĩa là mọi việc sẽ êm.","Cả ô đầu và ô cuối thuộc nhóm nhẹ hoặc hai mặt."];
     dien = {loai: giua && a !== "k" && b !== "k" ? "giua" : b === "h" ? "h" : a === "k" && b === "t" ? "nhe-dan" : b === "k" ? "k" : "", cau:e[0], nhin:e[1], sau:"Đây là cách trang xếp loại từng lá, không phải kết luận về tương lai."};
   }
@@ -714,7 +811,7 @@ function tongHop(kieu, la, chuDeChon = "tongQuan", cauHoi = "", truoc = []){
 
   const tom = mach.tom ? [`Trọng tâm: ${mach.tom}.`] : [];
 
-  return {phienBan:3, ban:"D2", khungGon:true, dung, ket, mach, chuDe, tom, tomLa:ds.map(x => [x.vi, goiLa(x), cach[x.i]?.ma === "chua" ? "còn nhiều hướng đọc" : x.y]), viecTom:chon.viec, easy, deep, truyen:easy, noi:moiNoi.map(m => m.kind), cach,
+  return {phienBan:3, ban:"D2", banChu:BAN_CHU, khungGon:true, dung, ket, mach, chuDe, tom, tomLa:ds.map(x => [x.vi, goiLa(x), cach[x.i]?.ma === "chua" ? "còn nhiều hướng đọc" : x.y]), viecTom:chon.viec, easy, deep, truyen:easy, noi:moiNoi.map(m => m.kind), cach,
     cauHoi:{lech:hc.lech, mo:hc.mo, rong:hc.rong, gioiHan:hc.gioiHan, tt:tt ? tt[0] : ""},
     chung:[], lienKet:[], mauThuan:[], canCu:{}, goiY:[`Lấy gợi ý từ ${oVi(chon)}.`, chon.viec, chon.hoi].filter(Boolean)};
 }
@@ -837,6 +934,10 @@ function themHaiCheDo(muc, d, i, kieu, chuDe, t){
     sau.append(dongNhan("", "Tranh", l.bieuTuong), dongNhan("", "Nguyên tố", l.nguyenTo || "Không gắn theo bốn chất."), the("p", "phu", chua));
   }
   muc.append(de, sau);
+  if(!t?.banChu){   // lượt lưu trước lần sửa chữ
+    const duyet = document.createTreeWalker(muc, NodeFilter.SHOW_TEXT);
+    while(duyet.nextNode()){ const n = duyet.currentNode, cu = traChuCu(n.data); if(cu !== n.data) n.data = cu; }
+  }
 }
 
 function veThongDiep(chung, t){
@@ -971,8 +1072,10 @@ function anhLa(l, nguoc){
 function hienKetQua(luot, daLuu){
   const kieu = KIEU[luot.kieu], hop = $("ketQua"), t = luot.tongHop;
   const dau = the("div", "dau");
-  dau.append(the("h2", "", kieu.ten + " · " + CHU_DE[luot.chuDe]),
-    the("p", "phu", new Date(luot.luc).toLocaleString("vi-VN", {dateStyle:"long", timeStyle:"short"})));
+  const tieuDe = the("h2", "", kieu.ten + " · " + CHU_DE[luot.chuDe]);
+  tieuDe.id = "ketQuaTieuDe"; tieuDe.tabIndex = -1;
+  dau.append(tieuDe,
+    the("p", "phu", chuLuc(luot, true)));
   if(luot.cauHoi) dau.append(the("p", "cau-hoi", luot.cauHoi));
   if(LUU_Y[luot.chuDe]) dau.append(the("p", "luu-y", LUU_Y[luot.chuDe]));
   if(!daLuu) dau.append(the("p", "luu-y", "Trình duyệt không cho lưu. Tải lại trang là mất kết quả này."));
@@ -1038,7 +1141,7 @@ function veLuotGanDay(){
   const ds = docKho().luot.filter(l => l.kieu !== "ngay" && KIEU[l.kieu]).slice(-5).reverse();
   $("ganDay").hidden = !ds.length;
   $("dsGanDay").replaceChildren(...ds.map(l => {
-    const li = the("li"), a = the("a", "", `${new Date(l.luc).toLocaleString("vi-VN",{dateStyle:"short",timeStyle:"short"})} · ${KIEU[l.kieu].ten} · ${CHU_DE[l.chuDe]}${l.cauHoi ? " · " + l.cauHoi : ""}`);
+    const li = the("li"), a = the("a", "", `${chuLuc(l)} · ${KIEU[l.kieu].ten} · ${CHU_DE[l.chuDe]}${l.cauHoi ? " · " + l.cauHoi : ""}`);
     a.href = "#luot/" + l.id;
     li.append(a);
     return li;
@@ -1058,13 +1161,14 @@ function hienTrai(id){
   let luot = id && (docKho().luot.find(l => l.id === id) || (luotChuaLuu?.id === id ? luotChuaLuu : null));
   if(luot && luot.kieu !== "ngay" && !KIEU[luot.kieu]) luot = null;
   dongChonLa();
+  if($("matLuot")) $("matLuot").hidden = !id || !!luot;   // trang chủ cũ trong bộ nhớ đệm chưa có dòng này
   $("formTrai").hidden = !!luot;
   $("ketQua").hidden = !luot;
   $("traiMoi").hidden = !luot;
   if(luot){
     // Lá hôm nay được xem lại như một lượt một lá.
     const xem = luot.kieu === "ngay"
-      ? {...luot, kieu:"mot", chuDe:"tongQuan", luc:thoiDiem(luot), tongHop:tongHop("mot", luot.la, "tongQuan", "")}
+      ? {...luot, kieu:"mot", chuDe:"tongQuan", tongHop:tongHop("mot", luot.la, "tongQuan", "")}
       : duLoi(luot.tongHop) ? luot : {...luot, tongHop:tongHop(luot.kieu, luot.la, luot.chuDe, luot.cauHoi || "")};
     hienKetQua(xem, luot !== luotChuaLuu);
     if(luot !== luotChuaLuu) $("ketQua").append(ghiKemLuot(luot.id));
@@ -1074,6 +1178,7 @@ function hienTrai(id){
     cuoi.append(moi);
     $("ketQua").append(cuoi);
     $("ketQua").classList.toggle("vua-lat", luot.id === vuaLat);   // chỉ lật hoạt cảnh ngay sau khi rút
+    if(luot.id === vuaLat) $("ketQuaTieuDe").focus({preventScroll:true});   // bàn phím và trình đọc màn hình đi tiếp từ kết quả
     vuaLat = null;
   }
   veLuotGanDay();
@@ -1134,6 +1239,7 @@ function khoiDongTraiBai(){
   $("quayLai").onclick = () => { hienTrai(); $("formTrai").querySelector("[type=submit]").focus(); };
   $("xaoLai").onclick = () => moChonLa(dangChon);
   $("latBai").onclick = () => {
+    $("latBai").disabled = true;   // bấm hai lần liền không lưu thành hai lượt
     const {kieu, chuDe, cauHoi, bo, chon} = dangChon;
     const luot = traiBai(kieu, chuDe, cauHoi, chon.map(i => bo[i]));
     vuaLat = luot.id;
@@ -1151,14 +1257,19 @@ const NHOM_LA = [["", "Tất cả"], ["major", "Ẩn chính"], ["wands", "Gậy"
 let nhomDangChon = "";
 const SO_CHU = {mot:"at", 1:"at", hai:2, ba:3, bon:4, nam:5, sau:6, bay:7, tam:8, chin:9, muoi:10};
 
+// Tên khác hay gặp của vài lá, để gõ cách nào cũng tìm ra.
+const TEN_KHAC = {"major-00":"ke kho, thang kho", "major-01":"phap su, ao thuat gia", "major-10":"banh xe so phan, banh xe van menh, vong quay van menh",
+  "major-12":"nguoi bi treo, ke treo nguoc", "major-13":"tu than, than chet", "major-14":"dieu do, su tiet che", "major-15":"quy du, con quy", "major-16":"ngon thap"};
+
 const boDau = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d");
 
-function nutYeuThich(loai, id){
+// Danh sách dài thì truyền sẵn trạng thái, để không đọc lại cả kho cho từng dòng.
+function nutYeuThich(loai, id, daThich = dsYeuThich(loai).includes(id)){
   const b = the("button", "nut-phu");
   const ve = co => { b.textContent = co ? "✦ Đã yêu thích" : "✧ Yêu thích"; b.setAttribute("aria-pressed", co); };
   b.type = "button";
   b.onclick = () => ve(doiYeuThich(loai, id));
-  ve(dsYeuThich(loai).includes(id));
+  ve(daThich);
   return b;
 }
 
@@ -1176,11 +1287,20 @@ function oThuVien(l){
   return a;
 }
 
+// Bỏ chữ thừa và đưa các cách gõ quen tay về tên lá: "lá ngôi sao", "gậy 3", "ách cốc", "10 of wands".
+const SO_ANH = ["", "ace", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+function gonTuTim(tu){
+  return tu.replace(/^(la|bo)\s+(?=\S)/, "").replace(/^ach(?=\s|$)/, "at")
+    .replace(/^(gay|coc|kiem|tien)\s+(\S+)$/, "$2 $1")
+    .replace(/^(10|[1-9])\s+(?:of\s+)?(?=(wand|cup|sword|pentacle))/, (_, s) => SO_ANH[s] + " of ")
+    .replace(/^(ace|two|three|four|five|six|seven|eight|nine|ten|page|knight|queen|king)\s+(?=(wand|cup|sword|pentacle))/, "$1 of ");
+}
+
 function locThuVien(){
-  const tu = boDau($("timLa").value.trim());
+  const tu = gonTuTim(boDau($("timLa").value.trim().replace(/\s+/g, " ")));
   // Gõ số bằng chữ cũng tìm được: "mười gậy" thành "10 gay", "một cốc" thành "at coc".
   const tuSo = tu.replace(/^(mot|hai|ba|bon|nam|sau|bay|tam|chin|muoi|1)(?=\s+(gay|coc|kiem|tien))/, s => SO_CHU[s]);
-  const ds = BAI.filter(l => (!nhomDangChon || l.id.startsWith(nhomDangChon + "-")) && (!tu || [tu, tuSo].some(q => boDau(l.ten + " " + l.en).includes(q))));
+  const ds = BAI.filter(l => (!nhomDangChon || l.id.startsWith(nhomDangChon + "-")) && (!tu || [tu, tuSo].some(q => (boDau(l.ten + " " + l.en) + ", " + (TEN_KHAC[l.id] || "")).includes(q))));
   $("luoiLa").replaceChildren(...ds.map(oThuVien));
   $("soLa").textContent = ds.length ? ds.length + " lá" : "Không tìm thấy lá nào.";
 }
@@ -1266,7 +1386,7 @@ function hienTrangChu(){
   $("anhRieng").hidden = !rieng;
   $("tinHomNay").textContent = rieng ? rieng.ten + (d.nguoc ? " · ngược" : "") : "Bạn chưa rút lá";
   $("loiRieng").textContent = rieng
-    ? rieng.tongQuan[d.nguoc ? "nguoc" : "xuoi"].split(/(?<=[.?])\s+/)[0]
+    ? cauDau(rieng.tongQuan[d.nguoc ? "nguoc" : "xuoi"])
     : "Hít một hơi, nghĩ về ngày hôm nay rồi lật lá của bạn.";
   $("nutNgay").textContent = rieng ? "Xem lời đọc của bạn" : "Rút lá của bạn";
   if(rieng) datAnh($("anhRieng"), rieng, d.nguoc);
@@ -1278,7 +1398,7 @@ function hienTrangChu(){
   const noi = chon[so % chon.length];
   $("tenNoiBat").textContent = noi.ten;
   $("enNoiBat").textContent = noi.en;
-  $("loiNoiBat").textContent = noi.tongQuan.xuoi.split(/(?<=[.?])\s+/)[0];
+  $("loiNoiBat").textContent = cauDau(noi.tongQuan.xuoi);
   $("nutNoiBat").href = "#la/" + noi.id;
   datAnh($("khungNoiBat"), noi, false);
 }
@@ -1291,9 +1411,8 @@ let chiYeuThich = false;
 const gioGhi = d => isNaN(d) ? "không rõ giờ" : d.toLocaleString("vi-VN", {dateStyle:"short", timeStyle:"short"});
 
 function tenLuot(l){
-  const ngay = l.luc ? gioGhi(thoiDiem(l)) : thoiDiem(l).toLocaleDateString("vi-VN");
   const ten = l.kieu === "ngay" ? "Lá hôm nay" : KIEU[l.kieu].ten + " · " + CHU_DE[l.chuDe];
-  return ngay + " · " + ten + (l.cauHoi ? " · " + l.cauHoi : "");
+  return chuLuc(l) + " · " + ten + (l.cauHoi ? " · " + l.cauHoi : "");
 }
 const laTrongLuot = l => l.la.map(d => BAI.find(b => b.id === d.id).ten + (d.nguoc ? " ngược" : "")).join(", ");
 const luotDocDuoc = () => docKho().luot.filter(l => (l.kieu === "ngay" || KIEU[l.kieu]) && l.la.every(d => BAI.some(b => b.id === d.id)));
@@ -1314,7 +1433,7 @@ function hienLichSu(){
   $("dsLichSu").replaceChildren(...ds.map(l => {
     const li = the("li", "muc");
     const hang = the("div", "hang");
-    hang.append(nutYeuThich("luot", l.id), nutXoa("Xóa", "Xóa lượt này? Không lấy lại được.", () => { xoaLuot(l.id); hienLichSu(); }));
+    hang.append(nutYeuThich("luot", l.id, yt.includes(l.id)), nutXoa("Xóa", "Xóa lượt này? Không lấy lại được.", () => { xoaLuot(l.id); hienLichSu(); }));
     li.append(lienKet("#luot/" + l.id, tenLuot(l)), the("p", "phu", laTrongLuot(l)), hang);
     return li;
   }));
@@ -1325,40 +1444,55 @@ function hienLichSu(){
   if(!la.length) $("laYeuThich").append(the("p", "phu", "Chưa có lá yêu thích. Bạn đánh dấu trong thư viện."));
 }
 
+// Vẽ lại danh sách ghi chép. Mục đang sửa dở thì giữ nguyên để không mất chữ đang gõ.
+function veDsNhatKy(ul, ds, veLai){
+  const dangSua = new Map([...ul.children].filter(li => li.querySelector("textarea")).map(li => [li.dataset.ghi, li]));
+  const luot = new Map(luotDocDuoc().map(l => [l.id, l]));   // đọc kho một lần cho cả danh sách
+  ul.replaceChildren(...ds.map(g => dangSua.get(g.id) || mucNhatKy(g, veLai, luot)));
+}
+
 // Một ghi chép kèm nút sửa và xóa.
-function mucNhatKy(g, veLai){
+function mucNhatKy(g, veLai, luot){
   const li = the("li", "muc");
-  const l = g.luotId && luotDocDuoc().find(x => x.id === g.luotId);
+  li.dataset.ghi = g.id;
+  const l = g.luotId && luot.get(g.luotId), khoa = "sua:" + g.id;
   li.append(the("small", "phu", "Ghi lúc " + gioGhi(new Date(g.luc))));
   if(l) li.append(the("br"), lienKet("#luot/" + l.id, tenLuot(l)));
   const chu = the("p", "ghi-chep", g.noiDung);
   const hang = the("div", "hang");
   const sua = the("button", "nut-phu", "Sửa");
   sua.type = "button";
-  sua.onclick = () => {
-    const o = the("textarea"); o.value = g.noiDung; o.rows = 4; o.maxLength = 4000;
+  const moSua = () => {
+    const o = the("textarea"); o.value = chuNhap[khoa] || g.noiDung; o.rows = 4; o.maxLength = 4000;
     o.setAttribute("aria-label", "Sửa ghi chép");
+    o.oninput = () => giuNhap(khoa, o.value);
     const luu = the("button", "nut-phu", "Lưu");
     luu.type = "button";
     luu.onclick = () => {
       if(!o.value.trim()) return;
-      if(luuNhatKy(o.value.trim(), null, g.id)) veLai(); else alert("Trình duyệt không cho lưu.");
+      if(luuNhatKy(o.value.trim(), null, g.id)){ giuNhap(khoa); li.remove(); veLai(); } else alert(CHUA_LUU);
     };
     chu.replaceWith(o);
     hang.replaceChildren(luu);
-    o.focus();
+    return o;
   };
+  sua.onclick = () => moSua().focus();
   hang.append(sua, nutXoa("Xóa", "Xóa ghi chép này? Không lấy lại được.", () => { xoaNhatKy(g.id); veLai(); }));
   li.append(chu, hang);
+  if(chuNhap[khoa]) moSua();   // lần trước đang sửa dở
   return li;
 }
 
+const CHUA_LUU = "Chưa lưu được vì trình duyệt chặn hoặc hết chỗ. Bạn chép chữ này ra chỗ khác trước khi đóng trang.";
+
 // Ô viết nhật ký, dùng ở trang Nhật ký và dưới mỗi kết quả trải bài.
 function oViet(luotId, veLai){
-  const form = the("form", "o-viet");
+  const form = the("form", "o-viet"), khoa = "moi:" + (luotId || "");
   const o = the("textarea"); o.rows = 4; o.maxLength = 4000; o.required = true;
   o.setAttribute("aria-label", "Ghi chép mới");
   o.placeholder = "Lá bài gợi cho bạn điều gì?";
+  o.value = chuNhap[khoa] || "";
+  o.oninput = () => giuNhap(khoa, o.value);
   const bao = the("p", "phu");
   bao.setAttribute("role", "status");
   const nut = the("button", "nut", "Lưu ghi chép");
@@ -1367,20 +1501,20 @@ function oViet(luotId, veLai){
     e.preventDefault();
     if(!o.value.trim()) return;
     if(luuNhatKy(o.value.trim(), luotId)){
-      o.value = ""; veLai();
-      // Trang Nhật ký vẽ lại cả ô viết, trang kết quả thì giữ ô cũ.
-      const noi = form.isConnected ? bao : document.querySelector("#vietMoi [role=status]");
-      if(noi) noi.textContent = "Đã lưu ghi chép.";
+      o.value = ""; giuNhap(khoa); veLai();
+      bao.textContent = "Đã lưu ghi chép.";
     }
-    else bao.textContent = "Trình duyệt không cho lưu.";
+    else bao.textContent = CHUA_LUU;
   };
   return form;
 }
 
 function hienNhatKy(){
   const ds = dsNhatKy().slice().reverse();
-  $("vietMoi").replaceChildren(oViet(null, hienNhatKy));
-  $("dsNhatKy").replaceChildren(...ds.map(g => mucNhatKy(g, hienNhatKy)));
+  // Ô viết chỉ dựng một lần, để chữ đang gõ còn nguyên khi danh sách vẽ lại.
+  if($("vietMoi").firstChild) $("vietMoi").querySelector("[role=status]").textContent = "";
+  else $("vietMoi").append(oViet(null, hienNhatKy));
+  veDsNhatKy($("dsNhatKy"), ds, hienNhatKy);
   if(!ds.length) $("dsNhatKy").append(the("li", "phu", "Chưa có ghi chép nào."));
 }
 
@@ -1388,7 +1522,7 @@ function hienNhatKy(){
 function ghiKemLuot(luotId){
   const hop = the("div", "ghi-kem");
   const ds = the("ul", "ds-muc");
-  const ve = () => ds.replaceChildren(...dsNhatKy().filter(g => g.luotId === luotId).map(g => mucNhatKy(g, ve)));
+  const ve = () => veDsNhatKy(ds, dsNhatKy().filter(g => g.luotId === luotId), ve);
   hop.append(nutYeuThich("luot", luotId), the("h3", "", "Nhật ký cho lượt này"), oViet(luotId, ve), ds);
   ve();
   return hop;
@@ -1402,7 +1536,7 @@ function khoiDongSoTay(){
     a.href = URL.createObjectURL(new Blob([JSON.stringify(docKho(), null, 1)], {type:"application/json"}));
     a.download = "tarote-sao-luu-" + maNgay(new Date()) + ".json";
     a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);   // máy chậm cần thời gian mới bắt đầu tải
   };
   $("nhap").onchange = async e => {
     const tep = e.target.files[0];
@@ -1470,7 +1604,7 @@ const TIEU_DE = {trangNgay:"Lá hôm nay", trangTrai:"Trải bài", trangThuVien
 
 function dieuHuong(){
   const [ten, id] = location.hash.slice(1).split("/");
-  const trang = TRANG[ten] || "trangChu";
+  const trang = co(TRANG, ten) ? TRANG[ten] : "trangChu";
   for(const t of new Set(Object.values(TRANG))) $(t).hidden = t !== trang;
   document.querySelectorAll("nav a").forEach(a =>
     a.toggleAttribute("aria-current", a.dataset.trang.split(" ").includes(trang)));
@@ -1482,9 +1616,18 @@ function dieuHuong(){
   if(trang === "trangLichSu") hienLichSu();
   if(trang === "trangNhatKy") hienNhatKy();
   document.body.dataset.trang = trang;
-  document.title = TIEU_DE[trang] ? TIEU_DE[trang] + " · TAROTÉ" : "TAROTÉ – A little universe within you";
+  const la = trang === "trangLa" && BAI.find(l => l.id === id);
+  document.title = la ? la.ten + " · TAROTÉ" : TIEU_DE[trang] ? TIEU_DE[trang] + " · TAROTÉ" : "TAROTÉ – A little universe within you";
   window.scrollTo(0,0);
+  // Chỗ vừa bấm đã ẩn thì đưa con trỏ tới tiêu đề trang, để bàn phím và trình đọc màn hình đi tiếp từ đó.
+  const dang = document.activeElement;
+  if(daMo && (!dang || dang === document.body || !dang.getClientRects().length)){
+    const dau = $(trang).querySelector("h1, h2");
+    if(dau){ dau.tabIndex = -1; dau.focus({preventScroll:true}); }
+  }
+  daMo = true;
 }
+let daMo = false;
 
 function moMenu(mo){
   document.querySelector(".dau-trang").classList.toggle("mo", mo);
@@ -1495,7 +1638,11 @@ function moMenu(mo){
 function khoiDong(){
   $("nutMenu").onclick = () => moMenu($("nutMenu").getAttribute("aria-expanded") !== "true");
   $("menu").addEventListener("click", e => { if(e.target.closest("a")) moMenu(false); });
-  document.addEventListener("keydown", e => { if(e.key === "Escape") moMenu(false); });
+  document.addEventListener("keydown", e => { if(e.key !== "Escape") return;
+    const trongMenu = $("menu").contains(document.activeElement) && $("nutMenu").getAttribute("aria-expanded") === "true";
+    moMenu(false);
+    if(trongMenu) $("nutMenu").focus();
+  });
   window.addEventListener("hashchange", () => moMenu(false));
   khoiDongTraiBai();
   khoiDongThuVien();

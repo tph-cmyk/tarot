@@ -20,7 +20,7 @@ BAI.push({
   },
   "bieuTuong": "Chàng trai đứng sát mép vực, mắt ngước lên trời. Tay cầm hoa hồng trắng, vai mang chiếc túi nhỏ. Chú chó nhảy bên chân như vừa vui vừa nhắc chừng. Mặt trời sáng sau lưng gợi một ngày còn mới.",
   "tongQuan": {
-    "xuoi": "Một khởi đầu mới đang mở ra trước bạn. Bạn chưa cần biết hết đường đi để bước bước đầu. Sự hồn nhiên giúp bạn thấy cửa mà người khác bỏ qua. Mang theo ít hành lý, nhưng vẫn nhìn bước chân mình.",
+    "xuoi": "Một khởi đầu mới đang mở ra trước bạn. Bạn chưa cần biết hết đường đi để bắt đầu. Sự hồn nhiên giúp bạn thấy cửa mà người khác bỏ qua. Mang theo ít hành lý, nhưng vẫn nhìn bước chân mình.",
     "nguoc": "Bạn đang muốn nhảy ngay khi chưa nhìn dưới chân. Dừng lại kiểm tra một điều quan trọng nhất. Tự do không đồng nghĩa với bỏ mặc hậu quả. Hỏi xem ai sẽ chịu phần rủi ro cùng bạn."
   },
   "linhVuc": {
@@ -79,7 +79,7 @@ BAI.push({
       "nguoc": "Đừng nhận lời khi chưa chắc làm được. Hỏi rõ phạm vi và hạn trước. Nói thật phần bạn chưa làm được để nhận trợ giúp sớm."
     },
     "taiChinh": {
-      "xuoi": "Kỹ năng sẵn có có thể mang thêm thu nhập. Thử liệt kê việc người khác hay nhờ bạn. Xem lại thời gian của bạn đang đáng giá bao nhiêu.",
+      "xuoi": "Kỹ năng đang có cũng có thể mang thêm thu nhập. Thử liệt kê việc người khác hay nhờ bạn. Xem lại thời gian của bạn đang đáng giá bao nhiêu.",
       "nguoc": "Cẩn thận với lời mời lãi cao và nhanh. Đọc kỹ điều kiện trước khi chuyển tiền. Nếu ai giục chuyển ngay, hãy dừng và xác minh."
     },
     "sucKhoe": {
@@ -4085,7 +4085,7 @@ const MAU_LA = {
       hoi:"Điều gì trong lời mời này chạm tới bạn?"},
   n: {loai:"Mất cân bằng giữa cảm xúc và hành động",
       de:"Lời nói đẹp có thể chưa đi cùng việc làm. Bạn cũng có thể đang quyết theo cảm hứng.",
-      vd:"Ví dụ: một dự định được kể rất hay mà chưa có bước nào.",
+      vd:"Ví dụ: một dự định được kể thật hay mà chưa có bước nào.",
       sau:"Cốc vẫn được nâng nhưng khó biết bên trong. Waite cảnh báo mánh khóe. Hãy xem bằng chứng trước khi tin hay ngờ.",
       viec:"Hỏi rõ bước tiếp theo là gì và ai làm.", vs:"Ngựa chưa đi tới đâu thì lời mời còn là lời.",
       hoi:"Phần nào là điều đã thấy, phần nào là điều đang mong?"},
@@ -4187,7 +4187,7 @@ const MAU_LA = {
 },
 "pents-14": {
   hinh: [["Ngai chạm đầu bò","Sức bền gắn với đất"],["Áo thêu chùm nho","Thành quả đã chín"],["Đồng tiền và quyền trượng","Của cải đi cùng trách nhiệm"],["Lâu đài và vườn","Nền được dựng qua thời gian"]],
-  waite: {x:"Dũng khí, trí tuệ làm nên việc, năng lực kinh doanh, đôi khi giỏi tính toán. Thành công ở các đường đó.", n:"Thói xấu, yếu đuối, xấu xí, lệch lạc, tha hóa, hiểm nguy.", ghi:"Waite đọc lá ngược rất nặng. Ngày nay thường đọc là quá chuộng vật chất hoặc tham công."},
+  waite: {x:"Dũng khí, trí tuệ làm nên việc, năng lực kinh doanh, đôi khi giỏi tính toán. Thành công ở các đường đó.", n:"Thói xấu, yếu đuối, xấu xí, lệch lạc, tha hóa, hiểm nguy.", ghi:"Waite đọc lá ngược nặng nề. Ngày nay thường đọc là quá chuộng vật chất hoặc tham công."},
   so: "Vua là bậc cao nhất của hoàng gia, thường đọc là điều hành chất của mình ra bên ngoài. Tiền thuộc Đất.",
   viSao: "Người ngồi giữa vườn nho và thành trì đã dựng. Vì vậy lá gắn với sự vững vàng và biết làm ra giá trị.",
   x: {de:"Bạn có thể đang có nền vững và đủ sức quản lý việc, tiền hoặc nguồn lực.",
@@ -4651,7 +4651,7 @@ const CHU_DE_LA = {
    "Một lời mời hợp tác có thể xuất hiện, nên hỏi rõ điều kiện."],
   taiChinh:["một lời đề nghị liên quan đến tiền",
    "Một lời rủ trước đây đã kéo theo một khoản.",
-   "Bạn có thể đang nghe một đề nghị nghe rất đẹp.",
+   "Bạn có thể đang nghe một đề nghị có vẻ quá đẹp.",
    "Bên dưới là mong dùng tiền cho điều mình mến.",
    "Cảm tình với người rủ có thể làm bạn xem nhẹ điều khoản.",
    "Hỏi rõ số tiền, rủi ro và cách rút trước khi gật.",
@@ -5393,7 +5393,7 @@ const CAU_V31 = [
 
 // 4. Câu chung theo ô (dùng cho tổng quan, sức khỏe và các ô điều mong, bạn, xung quanh).
 const VAI_V31 = [
- ["pents-04",1,{hienTai:"Cách bạn giữ điều đang có có thể đang đổi.",daQua:"Có thể cách bạn giữ gìn đã từng đổi.",goc:"Bên dưới có thể là chưa yên tâm.",canTro:"Có thể sự lưỡng lự đang làm bạn chững.",khuyen:"Tự hỏi mình muốn giữ gì và thả gì.",huongDi:"Cách giữ có thể còn đổi, tùy điều bạn chọn.",mong:"Có thể bạn mong được nhẹ tay mà vẫn yên.",ban:"Bạn có thể chưa rõ mình đang giữ hay đang thả.",ngoai:"Quanh bạn có thể đang có điều kiện thay đổi."}],
+ ["pents-04",1,{hienTai:"Cách bạn giữ những gì mình có dường như đang đổi.",daQua:"Có thể cách bạn giữ gìn đã từng đổi.",goc:"Bên dưới có thể là chưa yên tâm.",canTro:"Có thể sự lưỡng lự đang làm bạn chững.",khuyen:"Tự hỏi mình muốn giữ gì và thả gì.",huongDi:"Cách giữ có thể còn đổi, tùy điều bạn chọn.",mong:"Có thể bạn mong được nhẹ tay mà vẫn yên.",ban:"Bạn có thể chưa rõ mình đang giữ hay đang thả.",ngoai:"Quanh bạn có thể đang có điều kiện thay đổi."}],
  ["swords-08",1,{hienTai:"Thế kẹt có thể đang nới ra, dù chưa yên hẳn.",daQua:"Có thể bạn đã từng bắt đầu gỡ một thế kẹt.",goc:"Bên dưới có thể là mong được tự quyết.",canTro:"Có thể sự bất an đang làm bạn chậm.",khuyen:"Đi từng bước nhỏ và nhờ đỡ khi cần.",huongDi:"Lối đi có thể rộng ra, hoặc còn gập ghềnh.",mong:"Có thể bạn mong được tự do hẳn.",ban:"Bạn có thể đang vừa muốn bước vừa còn ngại.",ngoai:"Quanh bạn, các giới hạn có thể đang đổi."}],
  ["wands-13",1,{hienTai:"Bạn có thể đang chưa vững niềm tin vào mình.",daQua:"Có thể một lần bị so sánh còn làm bạn rụt lại.",goc:"Bên dưới có thể là mong được công nhận.",canTro:"Có thể sự ngại mình chưa đủ đang chặn lời bạn.",khuyen:"Quay về việc của mình, làm trọn một điều nhỏ.",huongDi:"Sự tự tin có thể về dần qua việc làm.",mong:"Có thể bạn mong thấy yên với chính mình.",ban:"Bạn có thể đang khắt khe với mình.",ngoai:"Quanh bạn có thể đang có sự so sánh, dù không ai cố ý."}],
  ["major-16",1,{ngoai:"Quanh bạn có thể có áp lực khiến khó nói thẳng."}],
@@ -5451,7 +5451,7 @@ for(const l of BAI) for(const [cu,moi] of MOC_V31){
 const KE = {
 "major-00":{
  x:{
-  tinhYeu:["Mình thấy một điều gì đó còn rất mới đang gõ cửa lòng bạn. Bạn chưa biết nó đi đâu, và điều đó không sao.",
+  tinhYeu:["Mình thấy một điều gì đó còn mới đang gõ cửa lòng bạn. Bạn chưa biết nó đi đâu, và điều đó không sao.",
    "Có lẽ bạn từng một lần mở lòng mà không tính trước nhiều.","Phía trước có chỗ cho một bước đầu nhẹ nhàng, nếu bạn muốn bước."],
   congViec:["Bạn có vẻ đang đứng trước một việc chưa quen. Vừa háo hức, vừa chưa biết hết đường.",
    "Câu chuyện có lẽ bắt đầu từ một lần bạn dám nhận điều lạ.","Đoạn tới có thể mở ra một hướng làm mới, bắt đầu từ bản nhỏ."],
@@ -5637,7 +5637,7 @@ const KE = {
    "Có lẽ một tin chuyển vội đã làm việc rối.","Bạn có thể phải nói lại cho đúng, nếu giữ nhịp gấp này."],
   taiChinh:["Có nhiều tin đang vo ve quanh chuyện tiền của bạn.",
    "Có lẽ một lần nghe sao làm vậy đã để lại bài học.","Có thể phải chỉnh lại nếu quyết khi tin còn mờ."],
-  banThan:["Bạn đang soi rất kỹ, có khi soi cả mình đến đau.",
+  banThan:["Bạn đang soi thật kỹ, có khi soi cả mình đến đau.",
    "Có lẽ một lần lỡ lời vẫn làm bạn tự trách.","Sự yên có thể khó tới nếu đầu cứ căng."]}},
 "pents-04":{
  x:{
@@ -6002,7 +6002,7 @@ const NET_DOI = {
     congViec:"Thử điều mới trên một phần nhỏ thì chưa cần buông phần chính.",
     taiChinh:"Tách số dùng để thử khỏi số cần giữ, rồi mới tính tiếp.",
     banThan:"Điều đáng cân là an toàn đến đâu thì bắt đầu thành đứng yên."},
-  "voi|kiem":{tinhYeu:"Trước khi tin vào điều mình đoán, một câu hỏi thẳng rất đáng.",
+  "voi|kiem":{tinhYeu:"Trước khi tin vào điều mình đoán, nên hỏi thẳng một câu.",
     congViec:"Chậm một nhịp để kiểm dữ kiện thường đỡ nhiều lần sửa.",
     taiChinh:"Đọc điều khoản trước khi trả tiền là bước không nên bỏ.",
     banThan:"Nghĩ nhanh không sai, nhưng điều chưa kiểm vẫn chỉ là đoán."},
@@ -6423,7 +6423,7 @@ THE("pents-05",{
  khac:["Waite ghi thêm tình yêu và người thân. Có thể đọc là cùng nhau chịu khó.","Waite ghi hỗn loạn và đổ nát. Chọn hướng này khi người hỏi nói tình hình đang xấu đi."],
  cot:["lúc thiếu thốn mà chỗ giúp chưa được thấy","chuyện thiếu đang đổi, chưa chắc theo hướng tốt"],
  gh:["Lá không báo trước bạn sẽ mất tiền hay ốm đau.","Lá không hứa khó khăn đã qua."],
- huong:["nhìn lên xem chỗ nào có thể xin giúp","nhận một sự giúp và gỡ từng khoản"],
+ huong:["nhìn lên xem chỗ nào có thể xin giúp","nhận một sự giúp đỡ và gỡ từng khoản"],
  x:{loi:"Lúc thiếu và lạnh, thấy mình đứng ngoài. Chỗ giúp có thể ở gần mà chưa được nhìn tới.",
   vd:"bạn kẹt tiền nhưng ngại hỏi người thân.",
   sau:"Ô cửa sáng là chi tiết quyết định. Waite đọc nặng về túng thiếu, tranh cho thấy chỗ ấm không xa.",
@@ -6443,7 +6443,7 @@ THE("pents-05",{
   tinhYeu:["mối quan hệ sau một quãng lạnh","Trước đó, có thể hai người vừa qua một đoạn khó.","Bạn có vẻ đang dò xem hơi ấm đã về chưa.","Bên dưới có thể là vết tủi còn lại.","Trách nhau về quãng cũ có thể làm lạnh lại.","Làm một việc ấm cụ thể cho nhau.","Phía trước, mối này có thể ấm dần hoặc còn lộn xộn.","Điều gì cho thấy hai người đang gần lại?","k","Sau quãng lạnh, việc nhỏ đều đặn đáng giá hơn lời lớn."],
   congViec:["công việc đang qua khúc khó","Ở đoạn trước, có thể bạn vừa trải một đợt bấp bênh.","Bạn có vẻ đang tìm lại chỗ đứng trong việc.","Bên dưới có thể là sợ lặp lại quãng cũ.","Nhận đại việc đầu tiên có thể dẫn tới rối mới.","Chọn một lối vào và kiểm điều kiện của nó.","Việc có thể mở lại, nhưng cần sắp xếp kỹ.","Lối nào đang mở mà bạn chưa kiểm?","c","Nhận việc sau lúc khó vẫn nên đọc kỹ điều kiện."],
   taiChinh:["tiền bạc đang được sắp lại sau thiếu","Trước đó, có thể một khoản thiếu đã được gỡ một phần.","Bạn có vẻ đang dọn lại chuyện tiền.","Bên dưới có thể là lo cái khó trở lại.","Chi bù cho quãng khổ có thể làm rối thêm.","Ghi sổ đều trong vài tuần trước khi nới tay.","Tiền có thể ổn dần hoặc còn lộn xộn nếu phung phí.","Khoản nào đang đỡ và khoản nào đang phình?","c","Vừa thở được thì nên giữ nhịp chi thêm một thời gian."],
-  banThan:["việc ra khỏi cảm giác đứng ngoài","Trước đây, có thể bạn đã bắt đầu nhận sự giúp.","Bạn có vẻ đang dần cho người khác đến gần.","Bên dưới có thể là vẫn ngại mang ơn.","Tự ti cũ có thể kéo bạn ra ngoài lại.","Giữ một mối liên lạc đang đỡ bạn.","Bạn có thể thấy thuộc về hơn, nếu giữ nhịp gặp gỡ.","Ai đã đỡ bạn mà bạn muốn giữ?","n","Giữ một người hỏi thăm mình đều là đủ để bắt đầu."]}
+  banThan:["việc ra khỏi cảm giác đứng ngoài","Trước đây, có thể bạn đã bắt đầu nhận sự giúp đỡ.","Bạn có vẻ đang dần cho người khác đến gần.","Bên dưới có thể là vẫn ngại mang ơn.","Tự ti cũ có thể kéo bạn ra ngoài lại.","Giữ một mối liên lạc đang đỡ bạn.","Bạn có thể thấy thuộc về hơn, nếu giữ nhịp gặp gỡ.","Ai đã đỡ bạn mà bạn muốn giữ?","n","Giữ một người hỏi thăm mình đều là đủ để bắt đầu."]}
 });
 
 THE("major-14",{
@@ -6565,7 +6565,7 @@ THE("major-03",{
   sau:"Cách đọc cạn sức là của sách hiện đại và TAROTÉ. Waite lại ghi sáng tỏ và vui chung.",
   viec:"Trả lại cho mình một bữa ăn hoặc một giấc ngủ tử tế.", vs:"Đồng không được tưới thì không chín.", hoi:"Ai đang chăm người chăm là bạn?",
   net:"", du:false, dd:["","Waite ghi sáng tỏ, gỡ rối. Trái với cách đọc cạn sức."],
-  vai:["Bạn có thể đang cho đi nhiều hơn nạp lại.","Trước đó, có thể bạn đã lo cho ai đó đến mệt.","Bên dưới có thể là cảm giác chỉ đáng giá khi giúp được người.","Ôm hết phần chăm có thể làm bạn cạn.","Nhận lại một sự giúp thay vì tự làm hết.","Nếu nhịp này còn, sự mệt có thể dồn lên.","Có thể bạn mong có người nhận ra công bạn.","Bạn có thể đang thấy mình không được phép mệt.","Quanh bạn có thể nhiều người đang dựa vào bạn."],
+  vai:["Bạn có thể đang cho đi nhiều hơn nạp lại.","Trước đó, có thể bạn đã lo cho ai đó đến mệt.","Bên dưới có thể là cảm giác chỉ đáng giá khi giúp được người.","Ôm hết phần chăm có thể làm bạn cạn.","Nhận lại một sự giúp đỡ thay vì tự làm hết.","Nếu nhịp này còn, sự mệt có thể dồn lên.","Có thể bạn mong có người nhận ra công bạn.","Bạn có thể đang thấy mình không được phép mệt.","Quanh bạn có thể nhiều người đang dựa vào bạn."],
   tinhYeu:["việc cho đi lệch với phần nhận lại","Trước đó, có thể bạn đã làm thay quá nhiều.","Bạn có vẻ đang lo cho người ấy hơn lo cho mình.","Bên dưới có thể là sợ không còn được cần.","Chăm quá mức có thể thành kiểm soát.","Để người kia tự làm một phần của họ.","Phía trước, bạn có thể cần đòi lại chỗ cho mình.","Bạn đang chăm hay đang giữ người ấy?","k","Lùi một bước là cho cả hai được thở."],
   congViec:["sức sáng tạo đang cạn","Ở đoạn trước, có thể bạn đã gánh phần chăm lo cho nhóm.","Bạn có vẻ đang khó ra ý mới.","Bên dưới có thể là lâu chưa được nghỉ đúng nghĩa.","Đỡ việc cho mọi người có thể làm việc mình dở dang.","Chặn một khoảng giờ không ai được xen.","Ý tưởng có thể còn khô nếu không được nghỉ.","Việc nào bạn đang làm hộ người khác?","c","Giữ giờ cho việc mình là cách chăm cả nhóm lâu dài."],
   taiChinh:["tiền chảy ra theo việc lo cho người","Trước đó, có thể bạn đã chi nhiều cho người thân.","Bạn có vẻ đang để khoản của mình xếp sau cùng.","Bên dưới có thể là khó nói không với người nhà.","Lo hết cho mọi người có thể khiến bạn hụt.","Đặt một khoản chỉ dành cho mình.","Tiền có thể còn mỏng nếu không có hạn mức giúp.","Khoản nào cho mình bạn đã cắt mất?","c","Giúp trong hạn mức giữ được cả tình và tiền."],
@@ -6820,8 +6820,8 @@ THE("major-11",{
  so:"Số 11 nằm giữa dãy Ẩn chính và hay được đọc là điểm cân.",
  he:"Ẩn chính số 11 theo bộ Rider Waite Smith.",
  viSao:"Cân và kiếm cùng một người. Vì vậy lá nói về xét cho đều rồi quyết.",
- hd:["Công bằng, rõ ràng, chịu trách nhiệm.","Thiên lệch, né phần mình, hoặc xét quá khắt."],
- chon:["TAROTÉ chọn công bằng và rõ, khớp chữ ngay thẳng của Waite.","TAROTÉ chọn lệch và khắt, giữ chữ thiên lệch của Waite."],
+ hd:["Công bằng, rõ ràng, chịu trách nhiệm.","Thiên lệch, né phần mình, hoặc xét quá khắt khe."],
+ chon:["TAROTÉ chọn công bằng và rõ, khớp chữ ngay thẳng của Waite.","TAROTÉ chọn lệch và khắt khe, giữ chữ thiên lệch của Waite."],
  khac:["Waite gắn với pháp lý. Hợp khi câu hỏi có hợp đồng hay kiện tụng.","Có thể là bạn đang xét chính mình quá nặng."],
  cot:["xét cho đều rồi quyết và nhận phần mình","cán cân đang nghiêng hoặc bị xét quá gắt"],
  gh:["Lá không dự đoán kết quả pháp lý.","Lá không nói ai có lỗi."],
@@ -6835,7 +6835,7 @@ THE("major-11",{
   tinhYeu:["sự công bằng giữa hai người","Trước đó, có thể một lời hứa cần được giữ.","Bạn có vẻ đang xem cho và nhận có đều không.","Bên dưới có thể là nhu cầu được đối xử đúng.","Đếm từng chút có thể làm lạnh tình.","Nói rõ điều bạn thấy chưa đều.","Mối này có thể cân lại khi cả hai cùng nhìn thật.","Ai đang gánh nhiều hơn?","n","Công bằng trong tình cảm là cả hai cùng được nói."],
   congViec:["quyết định cần minh bạch ở chỗ làm","Ở đoạn trước, có thể bạn đã chịu kết quả một lựa chọn.","Bạn có vẻ đang cần phân xử hoặc làm cho đúng quy định.","Bên dưới có thể là mong công sức được đánh giá đúng.","Cứng theo chữ có thể quên tình huống thật.","Lưu bằng chứng và đọc lại điều khoản.","Công việc có thể rõ hơn khi trách nhiệm được ghi.","Điều gì đã được thỏa thuận bằng văn bản?","c","Ghi bằng chữ giúp công bằng cho cả hai phía."],
   taiChinh:["sự sòng phẳng về tiền","Trước đó, có thể một khoản đã được phân chia.","Bạn có vẻ đang xét một thỏa thuận tiền.","Bên dưới có thể là muốn không ai thiệt.","Tin lời miệng có thể khiến khó đòi lại.","Đọc kỹ hợp đồng trước khi ký.","Khoản chung có thể rõ khi giấy tờ đủ.","Con số nào cần được ghi thành văn bản?","c","Sòng phẳng từ đầu giữ được cả quan hệ."],
-  banThan:["việc nhìn thật về phần mình","Trước đây, có thể bạn đã nhận một bài học từ lựa chọn cũ.","Bạn có vẻ đang tự xét mình.","Bên dưới có thể là mong sống đúng với lẽ phải.","Khắt với mình quá có thể thành tự phạt.","Ghi một điều mình đúng và một điều cần sửa.","Lòng có thể yên hơn khi nhận đúng phần của mình.","Phần nào là của bạn, phần nào không?","n","Nhận đúng phần mình, không nhận thay phần người."]},
+  banThan:["việc nhìn thật về phần mình","Trước đây, có thể bạn đã nhận một bài học từ lựa chọn cũ.","Bạn có vẻ đang tự xét mình.","Bên dưới có thể là mong sống đúng với lẽ phải.","Khắt khe với mình quá có thể thành tự phạt.","Ghi một điều mình đúng và một điều cần sửa.","Lòng có thể yên hơn khi nhận đúng phần của mình.","Phần nào là của bạn, phần nào không?","n","Nhận đúng phần mình, không nhận thay phần người."]},
  n:{loi:"Cán cân nghiêng. Có thể thiên lệch, né phần mình hoặc xét quá gắt.",
   loai:"Sự công bằng bị lệch", vd:"một bên được nghe còn bên kia thì không.",
   sau:"Waite ghi rắc rối pháp lý, cố chấp, thiên lệch và khắt khe quá mức.",
@@ -7297,7 +7297,7 @@ THE("wands-06",{
  hd:["Thắng, được ghi nhận, tin vui.","Thiếu công nhận, tự mãn, hoặc sợ bị phản."],
  chon:["TAROTÉ chọn được ghi nhận, khớp Waite.","TAROTÉ chọn chờ hoài không tới, giữ chữ trì hoãn của Waite."],
  khac:["Waite ghi tin lớn. Hợp khi người hỏi chờ kết quả thi hay xét.","Waite ghi phản bội. Không suy ra người cụ thể."],
- cot:["công sức được thấy và được mừng","sự công nhận chậm hoặc lòng tin bị lung"],
+ cot:["công sức được thấy và được mừng","sự công nhận chậm hoặc lòng tin bị lung lay"],
  gh:["Lá không bảo đảm bạn sẽ thắng.","Lá không nói ai phản bội bạn."],
  huong:["nhận lời khen và chia công","tự ghi nhận trước và xem lại nguồn tin"],
  x:{loi:"Thắng và được thấy. Công sức có người biết và có tin đáng mừng.",
@@ -7309,14 +7309,14 @@ THE("wands-06",{
   tinhYeu:["niềm hãnh diện và được đáp lại","Trước đó, có thể bạn đã chinh phục được lòng nhau.","Bạn có vẻ đang thấy mối này được công nhận.","Bên dưới có thể là muốn được chọn công khai.","Khoe cho đẹp có thể quên lòng người ấy.","Nói lời ghi nhận việc người ấy đã làm.","Mối này có thể được nhiều người ủng hộ.","Bạn muốn được thấy hay được hiểu?","n","Được khen trước người khác ấm, được hiểu bền hơn."],
   congViec:["thành tích và sự ghi nhận","Ở đoạn trước, có thể bạn đã đạt một chỉ tiêu.","Bạn có vẻ đang ở thế được đánh giá tốt.","Bên dưới có thể là muốn thăng tiến.","Tự mãn có thể làm mất người giúp.","Gửi bản tóm tắt kết quả cho cấp trên.","Uy tín có thể lên sau kết quả này.","Ai đã đỡ bạn tới đây?","c","Chia công đúng người làm uy tín lâu hơn."],
   taiChinh:["kết quả tài chính đáng mừng","Trước đó, có thể một khoản thưởng đã đến.","Bạn có vẻ đang thấy công được trả.","Bên dưới có thể là muốn được trả xứng.","Thắng một lần rồi mạnh tay có thể mất.","Để dành một phần khoản thắng.","Thu nhập có thể khá nếu kết quả giữ được.","Bạn sẽ giữ bao nhiêu trước khi khao?","c","Cất phần giữ trước rồi mới ăn mừng."],
-  banThan:["việc công nhận chính mình","Trước đây, có thể bạn đã vượt một mốc khó.","Bạn có vẻ đang tự tin hơn.","Bên dưới có thể là cần được thấy.","Dựa hết vào tiếng vỗ tay có thể chông.","Ghi ba việc đã làm được tháng này.","Bạn có thể vững hơn khi tự ghi nhận.","Nếu không ai khen, bạn vẫn tự hào điều gì?","n","Tự ghi công cũng là một thói quen tốt."]},
- n:{loi:"Công nhận đến chậm hoặc không đến. Có e ngại, có khi lòng tin bị lung.",
+  banThan:["việc công nhận chính mình","Trước đây, có thể bạn đã vượt một mốc khó.","Bạn có vẻ đang tự tin hơn.","Bên dưới có thể là cần được thấy.","Dựa hết vào tiếng vỗ tay có thể làm bạn chông chênh.","Ghi ba việc đã làm được tháng này.","Bạn có thể vững hơn khi tự ghi nhận.","Nếu không ai khen, bạn vẫn tự hào điều gì?","n","Tự ghi công cũng là một thói quen tốt."]},
+ n:{loi:"Công nhận đến chậm hoặc không đến. Có e ngại, có khi lòng tin bị lung lay.",
   loai:"Thắng lợi bị hoãn hoặc niềm tin bị tổn", vd:"kết quả xét tuyển lùi lần thứ hai.",
   sau:"Waite ghi sợ hãi, phản bội và trì hoãn vô hạn. Đọc tự mãn là của sách hiện đại.",
   viec:"Ghi lại công việc đã làm kèm ngày.", vs:"Chưa ai tung hô thì cứ giữ lại chứng cứ.", hoi:"Bạn đang chờ ai công nhận?",
   net:"dung", du:true, dd:["","Waite ghi trì hoãn vô hạn cho lá ngược."],
   vai:["Bạn có thể đang chờ một sự ghi nhận chưa tới.","Trước đó, có thể công của bạn đã bị bỏ qua.","Bên dưới có thể là sợ mình không đủ.","Đòi được khen ngay có thể phản tác dụng.","Tự ghi công và hỏi phản hồi rõ.","Việc công nhận có thể còn lâu.","Có thể bạn mong được chứng minh.","Bạn có thể đang thấy mình bị lãng quên.","Quanh bạn có thể có sự ganh hoặc thiếu trung thực."],
-  tinhYeu:["cảm giác không được trân trọng","Trước đó, có thể lòng tin đã bị lung.","Bạn có vẻ đang chờ người ấy đáp lại.","Bên dưới có thể là sợ bị thay thế.","Thử lòng nhau có thể làm mất thêm.","Nói rõ điều bạn cần được ghi nhận.","Phía trước, lời đáp có thể còn chậm.","Bạn đang chờ lời nào từ người ấy?","k","Nói thẳng điều mình cần đỡ hơn chờ đoán."],
+  tinhYeu:["cảm giác không được trân trọng","Trước đó, có thể lòng tin đã bị lung lay.","Bạn có vẻ đang chờ người ấy đáp lại.","Bên dưới có thể là sợ bị thay thế.","Thử lòng nhau có thể làm mất thêm.","Nói rõ điều bạn cần được ghi nhận.","Phía trước, lời đáp có thể còn chậm.","Bạn đang chờ lời nào từ người ấy?","k","Nói thẳng điều mình cần đỡ hơn chờ đoán."],
   congViec:["công chưa được ghi hoặc kết quả hoãn","Ở đoạn trước, có thể người khác nhận công của bạn.","Bạn có vẻ đang chờ xét lâu.","Bên dưới có thể là tiêu chí không rõ.","Chán mà buông có thể mất phần sắp tới.","Xin lịch đánh giá và tiêu chí cụ thể.","Việc xét có thể còn lùi.","Bạn có bằng chứng gì về phần mình làm?","c","Lưu lại việc mình làm để khi cần có mà đưa."],
   taiChinh:["khoản thưởng hoặc khoản hứa bị hoãn","Trước đó, có thể một lời hứa tiền đã không giữ.","Bạn có vẻ đang đợi khoản chưa biết ngày.","Bên dưới có thể là đã trông quá nhiều.","Chi trước theo lời hứa dễ hụt.","Xin ngày trả bằng văn bản.","Khoản ấy có thể còn kéo dài.","Nếu khoản đó không đến thì bạn làm sao?","c","Đừng xếp khoản chưa có ngày vào kế hoạch."],
   banThan:["sự nghi mình vì không ai ghi nhận","Trước đây, có thể bạn đã cố mà ít được khen.","Bạn có vẻ đang đo mình bằng mắt người khác.","Bên dưới có thể là nỗi sợ bị quên.","Gồng để được chú ý có thể kiệt.","Làm một việc chỉ vì mình thích.","Sự tự tin có thể về chậm mà chắc.","Công của bạn có cần ai ký mới thật?","n","Việc đã làm vẫn là thật dù chưa ai nhắc."]}
@@ -7397,7 +7397,7 @@ THE("wands-08",{
   viec:"Soạn tin rồi để một giờ mới gửi.", vs:"Gậy bay ngược thì dễ trúng người nhà.", hoi:"Lời nào bạn đã nói quá nhanh?",
   net:"tranh", du:true, dd:["","Waite ghi cãi vã và ghen cho lá ngược."],
   vai:["Bạn có thể đang vướng lời qua tiếng lại.","Trước đó, có thể một tin vội đã gây hiểu lầm.","Bên dưới có thể là ghen hoặc ấm ức.","Đáp ngay lúc nóng có thể lan rộng.","Chậm một nhịp và hỏi lại cho đúng.","Va chạm có thể dồn nếu cứ vội.","Có thể bạn mong người kia trả lời ngay.","Bạn có thể đang thấy mình bị cuốn.","Quanh bạn có thể nhiều tin đồn hoặc cãi vã."],
-  tinhYeu:["ghen và cãi vì lời vội","Trước đó, có thể hai người đã cãi qua tin nhắn.","Bạn có vẻ đang nóng ruột và dễ nghi.","Bên dưới có thể là sợ có người khác.","Kiểm điện thoại nhau có thể làm mất tin.","Nói trực tiếp khi cả hai đã dịu.","Hiểu lầm có thể lặp nếu còn nhắn lúc giận.","Bạn thấy được điều gì, hay đang đoán?","k","Gọi một cuộc thường hơn mười tin nhắn."],
+  tinhYeu:["ghen và cãi vì lời vội","Trước đó, có thể hai người đã cãi qua tin nhắn.","Bạn có vẻ đang nóng ruột và dễ nghi ngờ.","Bên dưới có thể là sợ có người khác.","Kiểm điện thoại nhau có thể làm mất tin.","Nói trực tiếp khi cả hai đã dịu.","Hiểu lầm có thể lặp nếu còn nhắn lúc giận.","Bạn thấy được điều gì, hay đang đoán?","k","Gọi một cuộc thường hơn mười tin nhắn."],
   congViec:["rối vì vội hoặc bất đồng nội bộ","Ở đoạn trước, có thể một lỗi gửi vội đã xảy ra.","Bạn có vẻ đang thấy nhóm lục đục hoặc việc trễ.","Bên dưới có thể là mỗi người một lịch.","Đổ lỗi giữa lúc gấp có thể vỡ nhóm.","Chốt một kênh và một người điều phối.","Tiến độ có thể lệch nếu không chỉnh.","Thông tin đang đi qua mấy nơi?","c","Một kênh chung đỡ được nhiều hiểu lầm."],
   taiChinh:["quyết vội hoặc tranh cãi trong nhà về tiền","Trước đó, có thể một lần mua vội đã gây cãi.","Bạn có vẻ đang căng vì khoản đến hạn dồn.","Bên dưới có thể là người nhà chưa thống nhất.","Chi lúc giận có thể hối.","Đợi qua ngày rồi bàn chung.","Tiền có thể rối nếu còn quyết gấp.","Khoản nào đang làm cả nhà căng?","c","Bàn lúc bình tĩnh thì con số dễ nghe hơn."],
   banThan:["sự day dứt và nóng ruột","Trước đây, có thể bạn đã làm vội rồi hối.","Bạn có vẻ đang bồn chồn khó yên.","Bên dưới có thể là lời mình chưa nói cho phải.","Tự trách dồn dập có thể mất ngủ.","Viết lời xin lỗi hoặc tha lỗi cho mình.","Lòng có thể dịu khi nhịp chậm lại.","Điều gì cứ quay lại trong đầu bạn?","n","Sửa được thì sửa, còn lại thì học."]}
@@ -7430,7 +7430,7 @@ THE("wands-09",{
   congViec:["việc gắng nốt khi đã đuối","Ở đoạn trước, có thể bạn đã qua nhiều đợt sửa.","Bạn có vẻ đang giữ tiến độ bằng sức cuối.","Bên dưới có thể là không muốn bỏ công đã làm.","Ôm hết vì không tin ai có thể kiệt.","Giao bớt một phần và giữ phần then chốt.","Việc có thể xong nếu còn giữ được sức.","Ai có thể đỡ bạn đoạn này?","c","Nhờ đúng một người đỡ được cả chặng."],
   taiChinh:["việc giữ phần dự phòng sau một lần hụt","Trước đó, có thể bạn đã qua lúc túng.","Bạn có vẻ đang giữ tiền kỹ.","Bên dưới có thể là sợ lại thiếu.","Phòng quá có thể không dám chi việc cần.","Định mức dự phòng rồi cho phần dư được dùng.","Tiền có thể vững nếu bạn giữ nhịp.","Bao nhiêu thì bạn thấy đủ phòng?","c","Có con số đủ thì bớt lo mỗi lần chi."],
   banThan:["sự bền bỉ của người đã mệt","Trước đây, có thể bạn đã đứng dậy nhiều lần.","Bạn có vẻ đang cảnh giác dù mệt.","Bên dưới có thể là lòng không muốn thua.","Không chịu nghỉ có thể sập.","Nghỉ một buổi trước khi đi tiếp.","Bạn có thể qua được nếu chia sức.","Vết nào bạn còn đang băng?","n","Bền không có nghĩa là không được nghỉ."]},
- n:{loi:"Đuối sức và gặp thêm vật cản. Có khi phòng thủ đến mức chặn luôn sự giúp.",
+ n:{loi:"Đuối sức và gặp thêm vật cản. Có khi phòng thủ đến mức chặn luôn sự giúp đỡ.",
   loai:"Sức chống đỡ bị mòn", vd:"thêm một yêu cầu nhỏ cũng làm bạn muốn bỏ.",
   sau:"Waite ghi trở ngại, nghịch cảnh và tai họa. Đọc kiệt sức là mức nhẹ TAROTÉ chọn.",
   viec:"Nhờ một người làm giúp một việc cụ thể.", vs:"Rào kín thì người giúp cũng không vào.", hoi:"Vật cản nào gỡ được trước?",
@@ -7456,7 +7456,7 @@ THE("wands-11",{
  hd:["Tò mò, tin vui, muốn thử.","Cả thèm chóng chán, ngại thử, tin không hay."],
  chon:["TAROTÉ chọn tò mò và tin mới, khớp chữ sứ giả của Waite.","TAROTÉ chọn do dự và thất thường, khớp Waite."],
  khac:["Có thể là một người trẻ nhiệt tình trong đời bạn.","Waite ghi tin xấu. Đừng vội suy ra tin gì."],
- cot:["sự tò mò và một tin mới","hứng thất thường hoặc tin làm chùn"],
+ cot:["sự tò mò và một tin mới","hứng thất thường hoặc tin làm chùn lại"],
  gh:["Lá không nói người nào đang đến.","Lá không cho biết nội dung tin."],
  huong:["thử một lần và hỏi nhiều","chọn một điều để theo cho hết"],
  x:{loi:"Tò mò và muốn thử. Có tin hoặc ý mới đang gọi.",
@@ -7475,7 +7475,7 @@ THE("wands-11",{
   viec:"Chọn một trong các ý và hẹn làm ba lần.", vs:"Gậy đảo thì tin cũng nên kiểm.", hoi:"Điều gì làm bạn bỏ giữa chừng?",
   net:"", du:false, dd:["","Waite ghi do dự, tin xấu. Không khớp nét."],
   vai:["Bạn có thể đang hăng rồi nguội.","Trước đó, có thể một tin đã làm bạn chùn.","Bên dưới có thể là sợ làm không giỏi.","Đổi ý liên tục có thể mất lòng tin.","Giữ một cam kết ngắn cho xong.","Chuyện có thể còn lưng chừng.","Có thể bạn mong tin khác đi.","Bạn có thể đang thấy mình thiếu chín.","Quanh bạn có thể có chuyện bàn ra tán vào."],
-  tinhYeu:["sự thất thường hoặc tin không vui","Trước đó, có thể một lời đồn đã làm lung.","Bạn có vẻ đang lúc nóng lúc lạnh.","Bên dưới có thể là chưa sẵn gắn bó.","Hứa khi hứng có thể khó giữ.","Nói thật mức mình muốn.","Phía trước, chuyện có thể còn chập chờn.","Bạn muốn gì khi hết hứng ban đầu?","n","Nói thật sớm đỡ đau hơn hứa rồi lặng."],
+  tinhYeu:["sự thất thường hoặc tin không vui","Trước đó, có thể một lời đồn đã làm lòng tin lung lay.","Bạn có vẻ đang lúc nóng lúc lạnh.","Bên dưới có thể là chưa sẵn gắn bó.","Hứa khi hứng có thể khó giữ.","Nói thật mức mình muốn.","Phía trước, chuyện có thể còn chập chờn.","Bạn muốn gì khi hết hứng ban đầu?","n","Nói thật sớm đỡ đau hơn hứa rồi lặng."],
   congViec:["việc bỏ giữa hoặc tin không thuận","Ở đoạn trước, có thể một ý đã bị bỏ dở.","Bạn có vẻ đang khó tập trung vào một việc.","Bên dưới có thể là việc thiếu ý nghĩa.","Nhận thêm khi chưa xong có thể rối.","Đóng một việc trước khi mở việc mới.","Việc có thể còn dang dở.","Đầu việc nào đang chờ bạn đóng?","c","Làm xong một việc nhỏ lấy lại được uy tín."],
   taiChinh:["chuyện chi theo hứng và tin chưa chắc","Trước đó, có thể bạn đã mua theo hứng.","Bạn có vẻ đang dao động chuyện tiền.","Bên dưới có thể là chán nên muốn mua.","Nghe mách vội có thể hụt.","Để món muốn mua trong giỏ ba ngày.","Tiền có thể rơi vào khoản bỏ dở.","Khoản đăng ký nào bạn đã bỏ không dùng?","c","Hủy thứ không dùng là khoản tiết kiệm dễ nhất."],
   banThan:["sự chao đảo của hứng thú","Trước đây, có thể bạn đã nhiều lần bỏ cuộc sớm.","Bạn có vẻ đang ngại thử vì sợ chán.","Bên dưới có thể là tiếng chê cũ.","Gọi mình là cả thèm có thể thành tin thật.","Thử mười phút, không hứa gì thêm.","Sự đều đặn có thể về từng chút.","Điều gì bạn từng theo được lâu nhất?","n","Mười phút đều đặn hơn một đợt bùng."]}
@@ -7507,7 +7507,7 @@ THE("wands-12",{
   tinhYeu:["sự theo đuổi nồng nhiệt","Trước đó, có thể một cuộc tình đến bùng.","Bạn có vẻ đang hăng và muốn tiến nhanh.","Bên dưới có thể là thích chinh phục.","Nhiệt rồi vắng có thể làm người kia đau.","Hăng được, miễn giữ lời đã hứa.","Mối này có thể sôi, chưa chắc bền.","Bạn còn ở đó khi hết hồi hộp không?","n","Đều đặn mới là thứ người ta nhớ."],
   congViec:["sự xông xáo hoặc đổi việc","Ở đoạn trước, có thể bạn đã nhảy sang dự án mới.","Bạn có vẻ đang muốn đi nhanh và đổi gió.","Bên dưới có thể là chỗ hiện tại chật.","Bỏ ngang có thể để lại nợ việc.","Bàn giao gọn trước khi nhảy.","Cơ hội đi xa hơn có thể đến.","Bạn chạy tới điều mới hay chạy khỏi điều cũ?","c","Rời đi gọn gàng mở được cửa sau này."],
   taiChinh:["quyết định tiền nhanh tay","Trước đó, có thể bạn đã đầu tư mau.","Bạn có vẻ đang muốn đổ tiền cho một ý.","Bên dưới có thể là sợ lỡ.","Đánh lớn theo hứng có thể mất.","Đặt mức trần trước khi quyết.","Tiền có thể đi nhanh, cần giữ phanh.","Nếu mất khoản này thì bạn còn gì?","c","Mức trần là phanh cho lúc đang hăng."],
-  banThan:["khát khao thay đổi","Trước đây, có thể bạn đã dám đi một mình.","Bạn có vẻ đang bồn chồn muốn làm mới đời.","Bên dưới có thể là chán.","Đổi mọi thứ cùng lúc có thể chênh.","Đổi một thứ trước.","Bạn có thể sống động hơn khi chịu đi.","Điều gì đang làm bạn ngứa chân?","n","Đi một bước thật hơn mơ mười chuyến."]},
+  banThan:["khát khao thay đổi","Trước đây, có thể bạn đã dám đi một mình.","Bạn có vẻ đang bồn chồn muốn làm mới đời.","Bên dưới có thể là chán.","Đổi mọi thứ cùng lúc có thể làm bạn chông chênh.","Đổi một thứ trước.","Bạn có thể sống động hơn khi chịu đi.","Điều gì đang làm bạn ngứa chân?","n","Đi một bước thật hơn mơ mười chuyến."]},
  n:{loi:"Đứt đoạn hoặc bất hòa. Vội quá rồi bỏ dở, hoặc va với người cùng đi.",
   loai:"Đà đi bị gãy", vd:"chuyến đi hủy vì cả nhóm cãi nhau.",
   sau:"Waite ghi đổ vỡ, chia rẽ, gián đoạn và bất hòa.",
@@ -7627,7 +7627,7 @@ THE("cups-02",{
   tinhYeu:["sự đồng điệu giữa hai người","Trước đó, có thể hai người từng hợp.","Bạn có vẻ đang ở gần một kết nối hai chiều.","Bên dưới có thể là mong được đáp lại.","Lý tưởng hóa sự hợp có thể né khác biệt.","Dành một buổi chỉ để nghe nhau.","Tình cảm có thể ấm và cân hơn.","Hai bạn đang cho nhau điều gì?","n","Cho và nhận đều thì mới bền."],
   congViec:["sự hợp tác ăn ý","Ở đoạn trước, có thể bạn đã có một cộng sự tốt.","Bạn có vẻ đang cần hoặc đang có đối tác.","Bên dưới có thể là mong làm việc ngang hàng.","Nể nhau quá có thể không ai phản biện.","Chốt vai và cách chia kết quả.","Hợp tác có thể sinh quả nếu rõ ràng.","Người làm cùng mạnh điều bạn thiếu không?","c","Hợp nhau vẫn nên ghi phần ai làm."],
   taiChinh:["việc chung tiền hoặc thỏa thuận hai bên","Trước đó, có thể bạn đã hùn với ai đó.","Bạn có vẻ đang tính một khoản chung.","Bên dưới có thể là tin nhau.","Tin mà không ghi có thể khó xử.","Viết ra phần góp và phần nhận.","Thỏa thuận có thể êm khi cân.","Nếu lỡ, khoản này chia thế nào?","c","Ghi ra từ đầu giữ được tình bạn."],
-  banThan:["sự hòa giữa mình và mình","Trước đây, có thể một người bạn đã giúp bạn hiểu mình.","Bạn có vẻ đang muốn được thấu hiểu.","Bên dưới có thể là cần kết nối.","Dựa hết vào một người có thể chông.","Gọi một người bạn lâu chưa gặp.","Bạn có thể ấm hơn khi để người khác bước vào.","Bạn đang cho mình điều mà bạn cho người khác không?","n","Một cuộc trò chuyện thật đỡ được nhiều."]},
+  banThan:["sự hòa giữa mình và mình","Trước đây, có thể một người bạn đã giúp bạn hiểu mình.","Bạn có vẻ đang muốn được thấu hiểu.","Bên dưới có thể là cần kết nối.","Dựa hết vào một người có thể làm bạn chông chênh.","Gọi một người bạn lâu chưa gặp.","Bạn có thể ấm hơn khi để người khác bước vào.","Bạn đang cho mình điều mà bạn cho người khác không?","n","Một cuộc trò chuyện thật đỡ được nhiều."]},
  n:{loi:"Lệch pha. Một bên nhiều hơn, hoặc nóng mà chưa hiểu nhau.",
   loai:"Trao đổi bị lệch", vd:"một người nhắn mãi, người kia trả lời cho có.",
   sau:"Waite chỉ bổ sung chữ đam mê. Đọc lệch pha và rạn là của sách hiện đại và TAROTÉ.",
@@ -7781,7 +7781,7 @@ THE("cups-07",{
   net:"dung", du:false, dd:["Đứng nhìn, chưa chọn.","Waite ghi mơ mộng. Không nói chờ."],
   vai:["Bạn có thể đang có nhiều ý mà chưa chọn.","Trước đó, có thể bạn đã mải tưởng tượng.","Bên dưới có thể là khát một đời khác.","Mơ mãi có thể không bắt đầu gì.","Gắn mỗi ý với một phép thử.","Bức tranh có thể rõ khi bớt lựa chọn.","Có thể bạn mong được tất cả.","Bạn có thể đang thấy mình phân vân.","Quanh bạn có thể nhiều lời hứa đẹp."],
   tinhYeu:["mơ tưởng trong chuyện tình cảm","Trước đó, có thể bạn đã yêu hình ảnh mình vẽ.","Bạn có vẻ đang phân vân hoặc mộng nhiều.","Bên dưới có thể là mong một tình yêu như phim.","So người thật với người tưởng có thể hụt.","Xem người ấy làm gì, đừng chỉ nghe.","Chuyện có thể rõ khi bạn đòi điều thật.","Bạn yêu người đó hay điều mình tưởng?","n","Người thật có chỗ chưa đẹp mà vẫn đáng."],
-  congViec:["nhiều hướng nghề đang lượn","Ở đoạn trước, có thể bạn đã có nhiều ý mà ít làm.","Bạn có vẻ đang khó chọn đầu việc.","Bên dưới có thể là sợ chọn sai.","Ôm mọi ý có thể không ý nào xong.","Viết tiêu chí rồi loại bớt.","Hướng việc có thể rõ sau vài thử nhỏ.","Ý nào làm được trong một tuần?","c","Một ý làm xong hơn bảy ý trên giấy."],
+  congViec:["nhiều hướng nghề cùng mở ra","Ở đoạn trước, có thể bạn đã có nhiều ý mà ít làm.","Bạn có vẻ đang khó chọn đầu việc.","Bên dưới có thể là sợ chọn sai.","Ôm mọi ý có thể không ý nào xong.","Viết tiêu chí rồi loại bớt.","Hướng việc có thể rõ sau vài thử nhỏ.","Ý nào làm được trong một tuần?","c","Một ý làm xong hơn bảy ý trên giấy."],
   taiChinh:["cơ hội nghe đẹp mà chưa chắc","Trước đó, có thể bạn đã tin lời hứa lời cao.","Bạn có vẻ đang ngắm nhiều cách kiếm tiền.","Bên dưới có thể là mong giàu nhanh.","Theo cái lung linh có thể mất vốn.","Đòi con số, điều kiện và rủi ro bằng văn bản.","Phần thật có thể ít hơn hình quảng cáo.","Cái nào chứng minh được bằng giấy?","c","Lãi nghe quá đẹp thì càng phải nghi."],
   banThan:["sự rối giữa nhiều ước muốn","Trước đây, có thể bạn đã trốn vào mơ.","Bạn có vẻ đang muốn nhiều thứ cùng lúc.","Bên dưới có thể là chưa thấy mình ở đâu.","Sống trong đầu lâu có thể xa thực tế.","Làm một việc tay chân trong hôm nay.","Bạn có thể rõ hơn khi bắt tay làm.","Ước muốn nào thật là của bạn?","n","Làm thử là cách nhanh nhất để biết mình muốn."]},
  n:{loi:"Gom ý lại. Ý muốn thành quyết tâm và một kế hoạch.",
@@ -7823,7 +7823,7 @@ THE("cups-08",{
   net:"doi", du:true, dd:["Người quay lưng rời đi.","Waite ghi rời bỏ trong phần tả tranh."],
   vai:["Bạn có thể đang muốn rời một điều từng quý.","Trước đó, có thể bạn đã bỏ lại một chặng.","Bên dưới có thể là khát ý nghĩa.","Đi trong im có thể để lại chuyện dở.","Nói rõ lý do và thu xếp trước khi đi.","Một đường khác có thể mở khi bạn rời.","Có thể bạn vừa muốn đi vừa tiếc.","Bạn có thể đang thấy mình đã lớn khỏi chỗ cũ.","Quanh bạn có thể có thứ đủ mà không đầy."],
   tinhYeu:["việc muốn rời một chuyện không còn đủ","Trước đó, có thể bạn đã lặng lẽ rút.","Bạn có vẻ đang xa dần trong lòng.","Bên dưới có thể là thiếu điều sâu hơn.","Đi không lời có thể làm cả hai đau.","Nói điều mình đang thiếu trước khi quyết.","Mối này có thể đi tới ngã rẽ.","Bạn thiếu điều gì mà chưa từng nói?","n","Nói ra trước khi rời cho cả hai một cơ hội."],
-  congViec:["ý muốn rời việc hoặc đổi hướng","Ở đoạn trước, có thể bạn đã bỏ một vị trí.","Bạn có vẻ đang chán dù mọi thứ vẫn chạy.","Bên dưới có thể là không thấy nghĩa.","Nghỉ ngang lúc bực có thể khó.","Lập đường lui và tìm hướng mới.","Đường nghề có thể rẽ.","Nếu đi, bạn đi tới đâu?","c","Có chỗ đến trước khi rời thì đỡ chông."],
+  congViec:["ý muốn rời việc hoặc đổi hướng","Ở đoạn trước, có thể bạn đã bỏ một vị trí.","Bạn có vẻ đang chán dù mọi thứ vẫn chạy.","Bên dưới có thể là không thấy nghĩa.","Nghỉ ngang lúc bực có thể khó.","Lập đường lui và tìm hướng mới.","Đường nghề có thể rẽ.","Nếu đi, bạn đi tới đâu?","c","Có chỗ đến trước khi rời thì đỡ chông chênh."],
   taiChinh:["việc bỏ một cách giữ tiền không còn hợp","Trước đó, có thể bạn đã dứt một khoản.","Bạn có vẻ đang muốn đổi cách xử lý tiền.","Bên dưới có thể là mệt vì giữ mãi.","Bỏ ngang khoản đang lời có thể phí.","Tính được mất trước khi rút.","Có thể bạn sẽ chuyển tiền sang hướng khác.","Rút ra thì mất phí gì?","c","Đọc điều kiện rút trước khi rút."],
   banThan:["hành trình đi tìm nghĩa","Trước đây, có thể bạn đã bỏ lại một phiên bản cũ.","Bạn có vẻ đang thấy thiếu dù đủ.","Bên dưới có thể là câu hỏi mình sống để làm gì.","Trốn hết mọi thứ có thể thành cô lập.","Dành một ngày để hỏi điều mình thiếu.","Bạn có thể tìm thấy điều sâu hơn khi chịu đi.","Điều gì đã đủ mà vẫn chưa đầy?","n","Rời một thứ cũng là chọn một thứ."]},
  n:{loi:"Lưỡng lự hoặc quay lại. Waite thì đọc là niềm vui lớn trở về.",
@@ -7832,7 +7832,7 @@ THE("cups-08",{
   viec:"Viết ra một điều đang vui và một điều đang sợ mất.", vs:"Người quay lại thì cốc còn đó.", hoi:"Bạn ở lại vì vui hay vì quen?",
   net:"", du:false, dd:["","Waite ghi vui lớn. Trái đọc lưỡng lự."],
   vai:["Bạn có thể đang lưng chừng giữa đi và ở.","Trước đó, có thể bạn đã quay lại một chỗ.","Bên dưới có thể là còn thương điều cũ.","Ở vì sợ có thể mỏi dần.","Thử ở lại có hạn và xem.","Niềm vui có thể về, hoặc sự lưỡng lự còn.","Có thể bạn mong chỗ cũ đổi.","Bạn có thể đang thấy mình chưa dứt.","Quanh bạn có thể có điều níu."],
-  tinhYeu:["việc quay lại hoặc chưa dứt","Trước đó, có thể hai người đã xa rồi gần.","Bạn có vẻ đang muốn thử ở lại.","Bên dưới có thể là còn thương.","Ở vì sợ lẻ có thể mệt cả hai.","Đặt một hạn để cùng xem lại.","Mối này có thể ấm lại hoặc còn chênh.","Điều gì đã khác so với trước?","n","Quay lại được khi có điều thật đã đổi."],
+  tinhYeu:["việc quay lại hoặc chưa dứt","Trước đó, có thể hai người đã xa rồi gần.","Bạn có vẻ đang muốn thử ở lại.","Bên dưới có thể là còn thương.","Ở vì sợ lẻ có thể mệt cả hai.","Đặt một hạn để cùng xem lại.","Mối này có thể ấm lại hoặc còn chông chênh.","Điều gì đã khác so với trước?","n","Quay lại được khi có điều thật đã đổi."],
   congViec:["sự chần chừ rời việc","Ở đoạn trước, có thể bạn đã rút đơn xin nghỉ.","Bạn có vẻ đang ở lại vì an toàn.","Bên dưới có thể là sợ không có gì hơn.","Chán mà không đổi có thể làm giảm sức.","Đổi một phần việc trước khi nói đi.","Chỗ này có thể vẫn cho bạn niềm vui.","Phần nào ở đây bạn sẽ nhớ?","c","Thử đổi trong chỗ cũ trước cũng là cách."],
   taiChinh:["chưa dứt được một khoản","Trước đó, có thể bạn đã giữ lại vì tiếc.","Bạn có vẻ đang đắn đo rút hay giữ.","Bên dưới có thể là tiếc công đã bỏ.","Giữ vì tiếc có thể lỗ thêm.","Định điều kiện rút rõ ràng.","Khoản này có thể khá lên hoặc vẫn đọng.","Mức nào thì bạn rút?","c","Đặt sẵn mức rút đỡ quyết theo tiếc."],
   banThan:["sự níu giữ cái quen","Trước đây, có thể bạn đã trở về thói cũ.","Bạn có vẻ đang chưa sẵn đổi.","Bên dưới có thể là vùng an toàn.","Chờ mãi có thể thành cam chịu.","Đổi một thói quen nhỏ xem sao.","Niềm vui có thể tìm lại ngay chỗ đang đứng.","Cái quen này còn nuôi bạn không?","n","Ở lại cũng được nếu là do chọn."]}
@@ -7903,7 +7903,7 @@ THE("cups-10",{
   tinhYeu:["hạnh phúc gia đình và gắn bó lâu","Trước đó, có thể hai người đã xây một nhịp chung.","Bạn có vẻ đang thấy bình yên cùng người ấy.","Bên dưới có thể là mơ về một mái nhà.","Mơ tranh đẹp quá có thể hụt với đời thật.","Cùng nói về hình ảnh nhà mong muốn.","Mối này có thể ấm lên thành nhà.","Hạnh phúc với hai bạn trông ra sao?","n","Hạnh phúc được xây bằng ngày thường."],
   congViec:["môi trường làm việc hòa","Ở đoạn trước, có thể bạn đã làm ở đội như nhà.","Bạn có vẻ đang ở chỗ được quý.","Bên dưới có thể là muốn thuộc về.","Nể nhau quá có thể ngại góp ý.","Cảm ơn và cũng góp ý thật.","Đội có thể giữ được hòa khí.","Điều gì làm chỗ này dễ chịu?","c","Hòa khí thật chịu được góp ý."],
   taiChinh:["tiền phục vụ sự yên của nhà","Trước đó, có thể cả nhà đã cùng tích.","Bạn có vẻ đang đủ để lo người thân.","Bên dưới có thể là muốn gia đình không lo.","Gánh hết cho cả nhà có thể hụt.","Cùng nhau đặt mục tiêu chung.","Khoản chung có thể vững khi cùng góp.","Cả nhà đang muốn tiền làm gì?","c","Bàn chung thì không ai gánh một mình."],
-  banThan:["cảm giác thuộc về","Trước đây, có thể bạn đã lớn trong sự thương.","Bạn có vẻ đang thấy được yêu.","Bên dưới có thể là khát được đón.","Dựa hết vào người khác để vui có thể chông.","Gọi về nhà hoặc cho người mình coi là nhà.","Lòng có thể an hơn.","Ai là gia đình bạn chọn?","n","Nhà là nơi mình được là mình."]},
+  banThan:["cảm giác thuộc về","Trước đây, có thể bạn đã lớn trong sự thương.","Bạn có vẻ đang thấy được yêu.","Bên dưới có thể là khát được đón.","Dựa hết vào người khác để vui có thể làm bạn chông chênh.","Gọi về nhà hoặc cho người mình coi là nhà.","Lòng có thể an hơn.","Ai là gia đình bạn chọn?","n","Nhà là nơi mình được là mình."]},
  n:{loi:"Bất hòa hoặc yên giả. Kỳ vọng lệch nhau sinh giận.",
   loai:"Sự hòa thuận bị vỡ hoặc chỉ ở bề ngoài", vd:"ảnh gia đình đẹp mà bữa tối im lặng.",
   sau:"Waite ghi lòng giả được yên, phẫn nộ và bạo lực. Nếu có bạo lực thật, cần người hỗ trợ ngay.",
@@ -8033,7 +8033,7 @@ THE("swords-01",{
   tinhYeu:["lời sắc làm đau nhau","Trước đó, có thể hai người đã nói quá.","Bạn có vẻ đang tranh đúng sai.","Bên dưới có thể là sợ bị coi thường.","Nhắc lỗi cũ có thể cắt thêm.","Nói cảm giác trước lý lẽ.","Vết cãi có thể còn nếu không xin lỗi.","Bạn muốn đúng hay muốn hiểu nhau?","k","Rút một câu lại được nhiều hơn thắng."],
   congViec:["sự rối hoặc tranh cãi gắt","Ở đoạn trước, có thể một phản hồi gắt đã gây căng.","Bạn có vẻ đang khó nghĩ rõ.","Bên dưới có thể là áp lực phải đúng.","Gửi thư lúc bực có thể khó rút.","Lưu nháp và gửi sau một giờ.","Hiểu lầm có thể lan nếu viết gắt.","Câu nào trong thư có thể bị đọc sai?","c","Một giờ chờ rẻ hơn một lời xin lỗi."],
   taiChinh:["quyết định tiền khi đầu đang rối","Trước đó, có thể bạn đã cãi vì một điều khoản.","Bạn có vẻ đang quá tải vì con số.","Bên dưới có thể là sợ bị lừa.","Ép người khác theo lý mình có thể vỡ thỏa thuận.","Chia từng khoản và xem từng cái.","Sổ có thể rối thêm nếu quyết vội.","Phần nào bạn thật sự chưa hiểu?","c","Chưa hiểu thì hỏi, chưa ký."],
-  banThan:["sự tự công kích bằng lời","Trước đây, có thể bạn đã nghe nhiều lời chê.","Bạn có vẻ đang nghĩ không dứt.","Bên dưới có thể là giọng khắt trong đầu.","Tranh cãi với mình suốt đêm có thể kiệt.","Đi bộ rồi mới nghĩ tiếp.","Đầu có thể lắng khi bớt ép câu trả lời.","Giọng trong đầu nói bằng tiếng ai?","n","Ý nghĩ sắc không phải lúc nào cũng đúng."]}
+  banThan:["sự tự công kích bằng lời","Trước đây, có thể bạn đã nghe nhiều lời chê.","Bạn có vẻ đang nghĩ không dứt.","Bên dưới có thể là giọng khắt khe trong đầu.","Tranh cãi với mình suốt đêm có thể kiệt.","Đi bộ rồi mới nghĩ tiếp.","Đầu có thể lắng khi bớt ép câu trả lời.","Giọng trong đầu nói bằng tiếng ai?","n","Ý nghĩ sắc không phải lúc nào cũng đúng."]}
 });
 
 THE("swords-02",{
@@ -8267,10 +8267,10 @@ THE("swords-09",{
   viec:"Kể một phần cho người không phán xét.", vs:"Nói ra là mở được một khe.", hoi:"Điều gì bạn ngại kể?",
   net:"nang", du:true, dd:["","Waite ghi giam cầm và xấu hổ cho lá ngược."],
   vai:["Bạn có thể đang bị nỗi ngại giữ lại.","Trước đó, có thể bạn đã giấu một nỗi lo.","Bên dưới có thể là sợ bị phán xét.","Nghi mọi người có thể cô lập mình.","Kiểm xem nỗi sợ có bằng chứng.","Sự bó buộc có thể còn nếu không kể.","Có thể bạn mong không ai biết.","Bạn có thể đang thấy mình tệ.","Quanh bạn có thể có điều khiến bạn dè."],
-  tinhYeu:["sự nghi và ngại nói","Trước đó, có thể bạn đã giữ một điều đáng xấu hổ.","Bạn có vẻ đang nghi người ấy hoặc nghi mình.","Bên dưới có thể là vết từng bị làm bẽ mặt.","Kiểm soát vì nghi có thể phá tin.","Nói điều ngại nhất một cách ngắn.","Khoảng cách có thể còn nếu cứ giấu.","Bạn đang xấu hổ về điều gì?","n","Người đáng tin nghe được điều khó."],
+  tinhYeu:["sự nghi ngờ và ngại nói","Trước đó, có thể bạn đã giữ một điều đáng xấu hổ.","Bạn có vẻ đang nghi người ấy hoặc nghi mình.","Bên dưới có thể là vết từng bị làm bẽ mặt.","Kiểm soát vì nghi có thể phá tin.","Nói điều ngại nhất một cách ngắn.","Khoảng cách có thể còn nếu cứ giấu.","Bạn đang xấu hổ về điều gì?","n","Người đáng tin nghe được điều khó."],
   congViec:["sự ngại nhận khó ở chỗ làm","Ở đoạn trước, có thể một lỗi đã bị giấu.","Bạn có vẻ đang sợ bị lộ chỗ yếu.","Bên dưới có thể là văn hóa hay trách.","Giấu lỗi có thể thành việc lớn.","Báo sớm kèm cách sửa.","Áp lực có thể giảm sau khi nói.","Lỗi nào bạn đang một mình canh?","c","Báo lỗi kèm cách sửa thường được tha."],
   taiChinh:["sự xấu hổ về tiền","Trước đó, có thể bạn đã giấu khoản vay.","Bạn có vẻ đang ngại mở sổ cho ai.","Bên dưới có thể là sợ bị coi thường.","Vay giấu để trả có thể sâu hơn.","Nói với một người có thể giúp tính.","Sự bí có thể còn nếu chỉ mình biết.","Ai đáng tin để xem sổ cùng?","c","Nợ kể ra thì có đường gỡ."],
-  banThan:["sự tự nhốt","Trước đây, có thể bạn đã tránh người vì xấu hổ.","Bạn có vẻ đang khép và nghi.","Bên dưới có thể là niềm tin mình hỏng.","Tự cô lập có thể làm nặng.","Gặp một người hỗ trợ tin cậy.","Cửa có thể mở dần khi được đón.","Nếu nặng quá, ai giúp được bạn ngay?","n","Cần giúp thì tìm ngay, không cần chờ."]}
+  banThan:["sự tự nhốt","Trước đây, có thể bạn đã tránh người vì xấu hổ.","Bạn có vẻ đang khép lòng và nghi ngờ.","Bên dưới có thể là niềm tin mình hỏng.","Tự cô lập có thể làm nặng.","Gặp một người hỗ trợ tin cậy.","Cửa có thể mở dần khi được đón.","Nếu nặng quá, ai giúp được bạn ngay?","n","Cần giúp thì tìm ngay, không cần chờ."]}
 });
 
 THE("swords-10",{
@@ -8363,9 +8363,9 @@ THE("swords-13",{
  he:"Kiếm thuộc Khí, lý trí được giữ từ bên trong.",
  viSao:"Người ngồi thẳng cầm kiếm, mặt đã lắng. Vì vậy lá nói về tỉnh táo và thẳng thắn.",
  hd:["Tỉnh táo, thẳng, độc lập.","Lạnh, khắt khe, mưu mẹo."],
- chon:["TAROTÉ chọn tỉnh và thẳng, theo tranh và sách hiện đại. Waite nhấn mất mát.","TAROTÉ chọn khắt và cố chấp, khớp Waite."],
+ chon:["TAROTÉ chọn tỉnh và thẳng, theo tranh và sách hiện đại. Waite nhấn mất mát.","TAROTÉ chọn khắt khe và cố chấp, khớp Waite."],
  khac:["Waite nhấn chia cách và tang buồn. Hợp khi người hỏi đang một mình.","Có thể là một người thẳng quanh bạn."],
- cot:["tỉnh táo nói thật, sau những điều đã trải","sự tỉnh thành lạnh, khắt hoặc cố chấp"],
+ cot:["tỉnh táo nói thật, sau những điều đã trải","sự tỉnh thành lạnh, khắt khe hoặc cố chấp"],
  gh:["Lá không báo tang hay ly thân.","Lá không nói ai đang mưu hại bạn."],
  huong:["nói thật và đặt ranh giới","mềm lại một chút và kiểm định kiến"],
  x:{loi:"Tỉnh và thẳng. Nhìn rõ sau khi đã trải, giữ ranh giới bằng lời rõ.",
@@ -8378,16 +8378,16 @@ THE("swords-13",{
   congViec:["đầu óc sáng và phản hồi thẳng","Ở đoạn trước, có thể bạn đã tự lo phần mình.","Bạn có vẻ đang đánh giá tỉnh.","Bên dưới có thể là muốn chuẩn mực rõ.","Thẳng thiếu mềm có thể làm người khác co.","Góp ý vào việc, không vào người.","Uy tín có thể tăng nhờ công tâm.","Góp ý nào cần được nói ra?","c","Nói vào việc thì lời thẳng dễ nghe."],
   taiChinh:["cái nhìn tỉnh về tiền","Trước đó, có thể bạn đã học tự lo tiền.","Bạn có vẻ đang xét tiền kỹ.","Bên dưới có thể là muốn độc lập.","Dè tin quá có thể lỡ dịp.","Đọc từng điều khoản và hỏi thẳng.","Tiền có thể vững nhờ quyết tỉnh.","Điều nào bạn chưa hỏi vì ngại?","c","Hỏi thẳng là quyền của người trả tiền."],
   banThan:["sự độc lập","Trước đây, có thể bạn đã tự đứng sau nỗi buồn.","Bạn có vẻ đang rõ mình chịu được gì.","Bên dưới có thể là lòng tự trọng.","Khép hẳn có thể thành cô đơn.","Cho một người thấy phần yếu mềm của mình.","Bạn có thể vững mà không cần cứng.","Vết nào đã làm bạn sắc hơn?","n","Đã trải không buộc phải lạnh."]},
- n:{loi:"Tỉnh thành lạnh. Khắt, cố chấp, hoặc dùng lời khéo để làm đau.",
+ n:{loi:"Tỉnh thành lạnh. Khắt khe, cố chấp, hoặc dùng lời khéo để làm đau.",
   loai:"Lý trí bị cứng hoặc bị dùng sai", vd:"bạn bắt bẻ từng chữ của người đang buồn.",
   sau:"Waite ghi ác ý, cố chấp, mưu mẹo, câu nệ và lừa dối.",
   viec:"Hỏi người kia ý họ trước khi đáp.", vs:"Kiếm đảo dễ thành lời cạnh khóe.", hoi:"Bạn đang đúng hay đang cay?",
   net:"tranh", du:false, dd:["","Waite ghi ác ý, cố chấp. Không nói va chạm."],
-  vai:["Bạn có thể đang khắt hơn cần.","Trước đó, có thể một lời cay đã để lại.","Bên dưới có thể là vết chưa lành.","Cố đúng có thể mất người thương.","Bớt một lời mỉa, hỏi một câu.","Khoảng cách có thể lớn nếu còn cay.","Có thể bạn mong ai đó phải trả giá.","Bạn có thể đang thấy đời bất công.","Quanh bạn có thể có lời khéo mà độc."],
+  vai:["Bạn có thể đang khắt khe hơn cần.","Trước đó, có thể một lời cay đã để lại.","Bên dưới có thể là vết chưa lành.","Cố đúng có thể mất người thương.","Bớt một lời mỉa, hỏi một câu.","Khoảng cách có thể lớn nếu còn cay.","Có thể bạn mong ai đó phải trả giá.","Bạn có thể đang thấy đời bất công.","Quanh bạn có thể có lời khéo mà độc."],
   tinhYeu:["sự lạnh và xét nét","Trước đó, có thể lời mỉa đã làm xa.","Bạn có vẻ đang khó tha.","Bên dưới có thể là sợ lại bị lừa.","Lạnh để phạt có thể mất nhau.","Nói điều làm bạn đau, không mỉa.","Phía trước, lòng có thể đóng thêm.","Bạn đang trừng phạt ai?","k","Nói đau thật hơn là mỉa."],
   congViec:["sự khắt khe hoặc mưu nhỏ","Ở đoạn trước, có thể ai đó đã nói sau lưng.","Bạn có vẻ đang gắt với đồng nghiệp.","Bên dưới có thể là thấy không được coi.","Đáp trả bằng mẹo có thể phản.","Trao đổi thẳng, có người chứng.","Không khí có thể còn gờm.","Chuẩn bạn đòi có công bằng không?","c","Giữ sổ sách việc sẽ tự bảo vệ mình."],
   taiChinh:["sự ép hoặc câu chữ bất lợi","Trước đó, có thể bạn đã bị bắt bẻ điều khoản.","Bạn có vẻ đang giữ tiền gắt.","Bên dưới có thể là sợ bị lợi dụng.","Ép nhau tới cùng có thể vỡ.","Đọc lại điều khoản với người am hiểu.","Tranh cãi chữ nghĩa có thể kéo dài.","Câu nào trong giấy có hai cách hiểu?","c","Chữ mơ hồ thì sửa trước khi ký."],
-  banThan:["giọng khắt với mọi thứ","Trước đây, có thể bạn đã học phải cứng.","Bạn có vẻ đang khó chịu với chính mình.","Bên dưới có thể là buồn chưa được khóc.","Chê mình mãi có thể cạn.","Ghi một điều bạn làm được.","Sự mềm có thể trở lại dần.","Nếu bạn mình buồn, bạn có nói thế không?","n","Tử tế với mình không làm yếu đi."]}
+  banThan:["giọng khắt khe với mọi thứ","Trước đây, có thể bạn đã học phải cứng.","Bạn có vẻ đang khó chịu với chính mình.","Bên dưới có thể là buồn chưa được khóc.","Chê mình mãi có thể cạn.","Ghi một điều bạn làm được.","Sự mềm có thể trở lại dần.","Nếu bạn mình buồn, bạn có nói thế không?","n","Tử tế với mình không làm yếu đi."]}
 });
 
 THE("swords-14",{
@@ -8444,7 +8444,7 @@ THE("pents-01",{
  he:"Tiền thuộc Đất, nói về việc và của.",
  viSao:"Đồng tiền trao từ mây xuống vườn. Vì vậy lá nói về cơ hội thật.",
  hd:["Cơ hội cụ thể, nền móng.","Lỡ dịp, thiếu tính, hoặc của cải thành gánh."],
- chon:["TAROTÉ chọn cơ hội thật, theo tranh và sách hiện đại.","TAROTÉ chọn mặt trái của của cải, khớp Waite."],
+ chon:["TAROTÉ chọn cơ hội thật, theo tranh và sách hiện đại.","TAROTÉ chọn mặt trái của sự giàu có, khớp Waite."],
  khac:["Waite nhấn niềm vui hơn là tiền.","Lỡ dịp là cách đọc hiện đại."],
  cot:["một cơ hội cụ thể để gây nền","cơ hội bị lỡ hoặc của cải thành gánh"],
  gh:["Lá không hứa bạn sẽ giàu.","Lá không nói bạn đã mất dịp mãi."],
@@ -8565,13 +8565,13 @@ THE("pents-06",{
  khac:["Bạn có thể là người cho hoặc người nhận.","Giúp kèm điều kiện là cách đọc hiện đại."],
  cot:["việc cho và nhận đang diễn ra","cho nhận bị lệch bởi ham hoặc ganh"],
  gh:["Lá không nói ai sẽ cho bạn tiền.","Lá không kết luận người giúp có ý xấu."],
- huong:["cho và nhận cho đàng hoàng","xem điều kiện đi kèm sự giúp"],
+ huong:["cho và nhận cho đàng hoàng","xem điều kiện đi kèm sự giúp đỡ"],
  x:{loi:"Cho và nhận. Có người có để chia, có người cần, và có một cái cân.",
   vd:"một đồng nghiệp bỏ giờ ra chỉ bạn phần mình chưa biết.",
   sau:"Người cho cầm cân. Waite ghi quà và cả sự để ý.",
   viec:"Ghi điều bạn đang cho và điều đang nhận.", vs:"Cái cân nhắc xem hai bên.", hoi:"Bạn đang đứng phía cho hay nhận?",
   net:"gan", du:false, dd:["Người cho và người nhận.","Waite ghi quà. Không nói gắn kết."],
-  vai:["Bạn có thể đang cho hoặc được giúp.","Trước đó, có thể một sự giúp đã đỡ bạn.","Bên dưới có thể là nhu cầu công bằng.","Nhận mãi mà không đáp có thể lệ.","Cho vừa sức, nhận với lời cảm ơn.","Dòng giúp có thể tiếp nếu đàng hoàng.","Có thể bạn mong ai đó đỡ.","Bạn có thể đang là người có để chia.","Quanh bạn có thể có người hào phóng."],
+  vai:["Bạn có thể đang cho hoặc được giúp.","Trước đó, có thể bạn đã được ai đó giúp.","Bên dưới có thể là nhu cầu công bằng.","Nhận mãi mà không đáp có thể lệ.","Cho vừa sức, nhận với lời cảm ơn.","Dòng giúp có thể tiếp nếu đàng hoàng.","Có thể bạn mong ai đó đỡ.","Bạn có thể đang là người có để chia.","Quanh bạn có thể có người hào phóng."],
   tinhYeu:["sự cho và nhận giữa hai người","Trước đó, có thể một bên đã lo nhiều hơn.","Bạn có vẻ đang cân mình cho bao nhiêu.","Bên dưới có thể là muốn được đáp.","Cho để nắm quyền có thể làm người ấy ngại.","Nhận sự chăm của người ấy, đừng gạt.","Mối này có thể cân hơn khi cả hai được cho.","Ai thường là người cho?","n","Cả hai cùng cho và cùng nhận thì bền."],
   congViec:["sự hỗ trợ, dẫn dắt hoặc đãi ngộ","Ở đoạn trước, có thể có người đã nâng đỡ bạn.","Bạn có vẻ đang được giúp hoặc đang chỉ người khác.","Bên dưới có thể là mong được đối đãi xứng.","Lệ vào một người đỡ có thể yếu.","Xin hỗ trợ cụ thể và đáp lại.","Cơ hội có thể đến từ người có thể giúp.","Ai sẵn lòng chỉ bạn phần này?","c","Xin rõ điều mình cần thì dễ được giúp."],
   taiChinh:["khoản giúp, vay mượn hoặc biếu tặng","Trước đó, có thể bạn đã được giúp lúc ngặt.","Bạn có vẻ đang cho vay hoặc nhận hỗ trợ.","Bên dưới có thể là lòng tốt cần giới hạn.","Cho quá tay có thể thiếu.","Ghi rõ là cho hay cho mượn.","Khoản này có thể êm nếu rõ từ đầu.","Đây là quà hay khoản vay?","c","Nói rõ cho hay mượn giữ được quan hệ."],
@@ -8579,7 +8579,7 @@ THE("pents-06",{
  n:{loi:"Cán cân lệch. Có ham, ganh hoặc ảo tưởng quanh chuyện cho nhận.",
   loai:"Cho nhận bị méo", vd:"một món giúp kèm yêu cầu khó từ chối.",
   sau:"Waite ghi ham muốn, tham, ganh, ghen, ảo tưởng.",
-  viec:"Hỏi rõ điều kiện trước khi nhận.", vs:"Cân lệch thì tiền rơi một phía.", hoi:"Sự giúp này kèm điều gì?",
+  viec:"Hỏi rõ điều kiện trước khi nhận.", vs:"Cân lệch thì tiền rơi một phía.", hoi:"Sự giúp đỡ này kèm điều gì?",
   net:"", du:false, dd:["","Waite ghi tham, ganh. Chưa đủ cho nét."],
   vai:["Bạn có thể đang thấy không công bằng.","Trước đó, có thể một khoản giúp đã kèm ràng.","Bên dưới có thể là ganh hoặc thiếu.","So phần mình với người có thể cay.","Đặt giới hạn cho điều cho và nhận.","Sự lệch có thể còn nếu không nói.","Có thể bạn mong được phần như họ.","Bạn có thể đang thấy mắc nợ.","Quanh bạn có thể có lợi ích giấu."],
   tinhYeu:["sự ganh hoặc đổi chác trong tình","Trước đó, có thể ghen đã chen.","Bạn có vẻ đang tính công nhau.","Bên dưới có thể là sợ không được đủ.","Quà để đổi vâng lời có thể phá tin.","Nói điều mình ghen mà không trách.","Lòng so đo có thể làm xa.","Bạn đang cho để được gì?","n","Cho không điều kiện mới là quà."],
@@ -8592,7 +8592,7 @@ THE("pents-07",{
  h:[["Người trẻ chống cán, nhìn đăm đăm bảy đồng tiền","Waite tả đúng","Đã làm và đang ngắm quả"],
     ["Đồng tiền bám trên bụi cây","Waite: như kho báu, lòng đặt ở đó","Công đã gửi vào"],
     ["Tay đặt trên cán dụng cụ","","Tạm dừng tay"],
-    ["Sáu đồng trên bụi cây, một đồng dưới chân","","Phần lớn việc còn đang lớn"]],
+    ["Sáu đồng trên bụi cây, một đồng dưới chân","Waite tả cả bảy đồng gắn trên bụi cây","Phần lớn việc còn đang lớn"]],
  ta:"Waite nói các nghĩa của lá này trái nhau.",
  w:["Tiền bạc, buôn bán, đổi chác. Có cách đọc là cãi vã, cách khác là ngây thơ, khéo.","Lo về khoản tiền định cho vay."],
  ghi:"Waite gọi lá này là mâu thuẫn.",
@@ -8858,7 +8858,7 @@ THE("pents-13",{
   viec:"Giao một việc và không kiểm giữa chừng.", vs:"Ôm quá chặt thì tay không còn làm.", hoi:"Bạn sợ điều gì nếu buông một phần?",
   net:"kiem", du:false, dd:["","Waite ghi nghi ngờ. Không nói hỏi cho rõ."],
   vai:["Bạn có thể đang lo và khó giao.","Trước đó, có thể một lần bị phụ đã làm bạn nghi.","Bên dưới có thể là sợ thiếu.","Gánh hết có thể gục.","Nhờ một người và tin từng phần.","Nỗi sợ có thể còn nếu không nói.","Có thể bạn mong mọi thứ chắc tuyệt đối.","Bạn có thể đang quên mình.","Quanh bạn có thể có sự ngờ."],
-  tinhYeu:["sự nghi và ôm trong tình","Trước đó, có thể lòng tin đã sứt.","Bạn có vẻ đang lo quá cho người ấy.","Bên dưới có thể là sợ bị bỏ.","Giám sát vì lo có thể làm ngạt.","Nói nỗi sợ thay vì kiểm tra.","Mối này có thể nặng nếu chỉ lo.","Bạn đang chăm hay đang giữ?","n","Tin từng chút thì mới thở được."],
+  tinhYeu:["sự nghi ngờ và ôm đồm trong tình cảm","Trước đó, có thể lòng tin đã sứt.","Bạn có vẻ đang lo quá cho người ấy.","Bên dưới có thể là sợ bị bỏ.","Giám sát vì lo có thể làm ngạt.","Nói nỗi sợ thay vì kiểm tra.","Mối này có thể nặng nếu chỉ lo.","Bạn đang chăm hay đang giữ?","n","Tin từng chút thì mới thở được."],
   congViec:["việc ôm đồm vì không tin","Ở đoạn trước, có thể một lần giao việc đã hỏng.","Bạn có vẻ đang làm thay mọi người.","Bên dưới có thể là sợ bị trách.","Không giao có thể nghẽn cả nhóm.","Giao một đầu việc kèm mốc kiểm.","Quá tải có thể kéo nếu không buông.","Ai làm được việc này nếu được chỉ?","c","Giao kèm mốc kiểm thì đỡ lo."],
   taiChinh:["nỗi sợ thiếu tiền","Trước đó, có thể bạn đã trải qua lúc ngặt.","Bạn có vẻ đang lo dù sổ chưa xấu.","Bên dưới có thể là ký ức thiếu.","Giữ chặt quá có thể bỏ việc cần.","Cộng quỹ và so với nỗi sợ.","Lo có thể dịu khi thấy số thật.","Nỗi sợ này khớp với sổ không?","c","So nỗi sợ với con số."],
   banThan:["sự quên mình","Trước đây, có thể bạn đã đặt mình sau cùng.","Bạn có vẻ đang mệt mà vẫn gánh.","Bên dưới có thể là sợ không ai cần.","Hy sinh mãi có thể oán.","Từ chối một việc tuần này.","Bạn có thể nhẹ khi được đỡ.","Không lo cho ai, bạn là ai?","n","Được cần chưa phải là được thương."]}
