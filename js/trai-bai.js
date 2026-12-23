@@ -21,7 +21,8 @@ function traiBai(kieu, chuDe, cauHoi, la){
   const luc = new Date();
   const luot = {id:luc.getTime().toString(36) + "-" + ngauNhien(1e6).toString(36), ngay:maNgay(luc), luc:luc.toISOString(),
     kieu, chuDe, cauHoi, la};
-  luot.tongHop = tongHop(kieu, la);   // lưu kèm để kết quả cũ không đổi khi quy tắc đổi
+  const gan = docKho().luot.slice(-4).map(l => l.tongHop?.dung).filter(Boolean);   // để Easy tránh lặp cách kể vừa dùng
+  luot.tongHop = tongHop(kieu, la, chuDe, cauHoi, gan);   // lưu kèm để kết quả cũ không đổi khi quy tắc đổi
   return luot;
 }
 
@@ -91,7 +92,7 @@ function anhLa(l, nguoc){
 }
 
 function hienKetQua(luot, daLuu){
-  const kieu = KIEU[luot.kieu], hop = $("ketQua");
+  const kieu = KIEU[luot.kieu], hop = $("ketQua"), t = luot.tongHop;
   const dau = the("div", "dau");
   dau.append(the("h2", "", kieu.ten + " · " + CHU_DE[luot.chuDe]),
     the("p", "phu", new Date(luot.luc).toLocaleString("vi-VN", {dateStyle:"long", timeStyle:"short"})));
@@ -107,30 +108,49 @@ function hienKetQua(luot, daLuu){
     const o = the("button", "o-la");
     o.style.gridColumn = v.o[0]; o.style.gridRow = v.o[1];
     if(typeof v.o[0] === "string") o.classList.add("giua");   // lá đứng giữa hai cột
+    o.style.setProperty("--i", i);
     o.append(anhLa(l, d.nguoc), the("small", "", (i+1) + ". " + v.ten));
     const muc = the("li", "hop");
     muc.tabIndex = -1;
     muc.append(the("strong", "", (i+1) + ". " + v.ten + ": " + v.hoi), the("p", "phu", v.y),
       the("h3", "", l.ten + (d.nguoc ? " · ngược" : " · xuôi")),
-      the("p", "phu", l.tuKhoa[chieu]), the("p", "", yCuaLa(l, luot.chuDe)[chieu]));
+      the("p", "phu tu-khoa", l.tuKhoa[chieu]), the("p", "y-cu", yCuaLa(l, (t.phienBan >= 3 && t.chuDe) || luot.chuDe)[chieu]));
     o.onclick = () => { muc.scrollIntoView({block:"center"}); muc.focus({preventScroll:true}); };
+    if(t.phienBan >= 2) themHaiCheDo(muc, d, i, luot.kieu, t.chuDe || luot.chuDe, t);
     ban.append(o); doc.append(muc);
   });
 
   const chung = the("div", "tong-hop");
-  chung.append(the("h2", "", luot.la.length > 1 ? "Thông điệp chung" : "Gợi ý"));
-  const t = luot.tongHop;
-  for(const [ten, cau] of [["Toàn cảnh", t.chung], ["Điểm liên kết", t.lienKet], ["Điểm kéo ngược nhau", t.mauThuan], ["Bạn có thể làm", t.goiY]]){
+  chung.append(the("h2", "", ["D1.2","D1.3","D2"].includes(t.ban) ? "Thông điệp xuyên suốt" : luot.la.length > 1 || t.phienBan >= 2 ? "Thông điệp chung" : "Gợi ý"));
+  if(t.phienBan >= 2) veThongDiep(chung, t);
+  else for(const [ten, cau] of [["Toàn cảnh", t.chung], ["Điểm liên kết", t.lienKet], ["Điểm kéo ngược nhau", t.mauThuan], ["Bạn có thể làm", t.goiY]]){
     if(!cau.length) continue;
     chung.append(the("h3", "", ten));
     const ul = the("ul");
     ul.append(...cau.map(c => the("li", "", c)));
     chung.append(ul);
   }
-  if(luot.la.length > 1 && !t.mauThuan.length) chung.append(the("p", "phu", "Lượt này không có cặp lá nào kéo ngược nhau rõ rệt."));
+  if(!t.phienBan && luot.la.length > 1 && !t.mauThuan.length) chung.append(the("p", "phu", "Lượt này không có cặp lá nào kéo ngược nhau rõ rệt."));
   chung.append(the("p", "phu", "Đây là gợi ý để suy ngẫm. Quyết định vẫn là của bạn."));
 
-  hop.replaceChildren(dau, ban, doc, chung);
+  chung.tabIndex = -1;
+
+  const phan = [dau, ban];
+  if(t.phienBan >= 2) phan.push(nutCheDo(hop));
+  if(luot.la.length > 1){
+    const tom = the("div", "tom-tat"), xem = the("button", "nut-phu", "Xem thông điệp chung");
+    xem.type = "button";
+    xem.onclick = () => { chung.scrollIntoView({block:"start"}); chung.focus({preventScroll:true}); };
+    tom.append(the("h3", "", "Tóm tắt"));
+    if(t.tom) tom.append(...t.tom.map(c => the("p", "", c)), xem);
+    else{
+      if(t.chung.length) tom.append(the("p", "", t.chung[0]));
+      else if(t.phienBan === 2) tom.append(the("p", "", t.truyen[0]));
+      tom.append(the("p", "", "Việc có thể làm: " + t.goiY[1]), xem);
+    }
+    phan.push(tom);
+  }
+  hop.replaceChildren(...phan, doc, chung);
 }
 
 function veLuotGanDay(){
@@ -146,6 +166,7 @@ function veLuotGanDay(){
   $("nhacNghi").hidden = homNay < 3;
 }
 
+let vuaLat = null;
 let luotChuaLuu = null;   // dùng khi trình duyệt chặn lưu trữ
 
 // id rỗng thì hiện ô chọn, có id thì hiện kết quả đã lưu.
@@ -159,9 +180,16 @@ function hienTrai(id){
   if(luot){
     // Lá hôm nay được xem lại như một lượt một lá.
     const xem = luot.kieu === "ngay"
-      ? {...luot, kieu:"mot", chuDe:"tongQuan", luc:thoiDiem(luot), tongHop:tongHop("mot", luot.la)} : luot;
+      ? {...luot, kieu:"mot", chuDe:"tongQuan", luc:thoiDiem(luot), tongHop:tongHop("mot", luot.la, "tongQuan", "")} : luot;
     hienKetQua(xem, luot !== luotChuaLuu);
     if(luot !== luotChuaLuu) $("ketQua").append(ghiKemLuot(luot.id));
+    const moi = the("a", "nut", "Trải lượt mới");
+    moi.href = "#trai-bai";
+    const cuoi = the("p", "giua-trang");
+    cuoi.append(moi);
+    $("ketQua").append(cuoi);
+    $("ketQua").classList.toggle("vua-lat", luot.id === vuaLat);   // chỉ lật hoạt cảnh ngay sau khi rút
+    vuaLat = null;
   }
   veLuotGanDay();
 }
@@ -193,7 +221,7 @@ function veCauHoi(){
           $("chuDe").value = ma;
           $("formTrai").elements.kieu.value = kieu;
           $("daChon").textContent = "Đã chọn sẵn kiểu " + KIEU[kieu].ten + " cho câu này. Bạn vẫn đổi được bên dưới.";
-          $("formTrai").querySelector("[type=submit]").scrollIntoView({block:"nearest", behavior:"smooth"});
+          $("formTrai").querySelector("[type=submit]").scrollIntoView({block:"center", behavior:"smooth"});
         };
         return b;
       }));
@@ -223,6 +251,7 @@ function khoiDongTraiBai(){
   $("latBai").onclick = () => {
     const {kieu, chuDe, cauHoi, bo, chon} = dangChon;
     const luot = traiBai(kieu, chuDe, cauHoi, chon.map(i => bo[i]));
+    vuaLat = luot.id;
     themLuot(luot);
     if(!docKho().luot.some(l => l.id === luot.id)) luotChuaLuu = luot;
     location.hash = "luot/" + luot.id;
