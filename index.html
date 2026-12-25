@@ -30,10 +30,11 @@
 :root{--nen:#f4f1fb;--the:#ffffffc7;--chu:#2e2755;--mo:#4b4470;--nhan:#5f4b9a;--vien:#d6cdef;--hong:#f6d3e4;--xanh:#d3e0f8;--bong:0 .8rem 2rem #5f4b9a26}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none !important}
-body{min-height:100vh;display:flex;flex-direction:column;color:var(--chu);font:16px/1.65 "Be Vietnam Pro",system-ui,sans-serif;
+body{min-height:100vh;display:flex;flex-direction:column;color:var(--chu);font:1rem/1.65 "Be Vietnam Pro",system-ui,sans-serif;
   background:radial-gradient(1.2px 1.2px at 20% 30%,#8f7cc866 50%,transparent 51%) 0 0/190px 170px,radial-gradient(1px 1px at 70% 60%,#8f7cc84d 50%,transparent 51%) 0 0/130px 230px,
   radial-gradient(60rem 36rem at 12% -4%,var(--hong),transparent 70%),radial-gradient(56rem 40rem at 92% 8%,var(--xanh),transparent 70%),radial-gradient(70rem 40rem at 50% 108%,#e2d8fb,transparent 70%),var(--nen)}
 main{width:min(100% - 2rem,56rem);margin:0 auto;padding:2rem 0;flex:1}
+h1,h2,.the-chu strong,.la-noi-bat h3,.bai-hoc summary{font-variant-numeric:lining-nums}
 h1,h2{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.15;text-wrap:balance}
 #ban{display:flex;flex-direction:column;align-items:center;gap:1.5rem}
 .la{width:min(15rem,60vw);aspect-ratio:300/520;perspective:1000px;border:0;background:none;padding:0;cursor:pointer}
@@ -76,6 +77,8 @@ fieldset{border:0;padding:0;display:grid;gap:.5rem}
 legend{font-weight:600;margin-bottom:.5rem}
 .chon-kieu{display:grid;grid-template-columns:auto 1fr;column-gap:.6rem;background:var(--the);border:1px solid var(--vien);border-radius:.6rem;padding:.6rem .9rem;cursor:pointer}
 .chon-kieu:has(:checked){border-color:var(--nhan)}
+.chon-kieu{align-content:start}
+.chon-kieu input{align-self:start;margin-top:.45rem}
 .chon-kieu span{grid-column:2}
 .chon-kieu input{accent-color:var(--nhan)}
 select,#cauHoi{font:inherit;color:var(--chu);background:var(--the);border:1px solid var(--vien);border-radius:.6rem;padding:.55rem .8rem;width:100%}
@@ -97,6 +100,12 @@ select,#cauHoi{font:inherit;color:var(--chu);background:var(--the);border:1px so
 .tong-hop ul,#ganDay ul{padding-left:1.2rem}
 .tong-hop li{margin-bottom:.35rem}
 #ganDay{margin-top:2rem;overflow-wrap:anywhere}
+#ganDay a{vertical-align:top}
+#formTrai:not([hidden])~#ganDay{max-width:34rem;margin-inline:auto}
+#baoChuDe:empty{display:none}
+.tiep-ngay{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;margin-top:1rem}
+.tiep-ngay a{min-height:1.6rem;font-weight:600}
+#ketQua .ghi-kem+.giua-trang{margin-top:1.25rem}
 @media (max-width:40rem){.ban-trai{gap:.4rem}.o-la small{font-size:.65rem}}
 
 /* Trang chủ, thư viện, lịch sử, nhật ký */
@@ -271,7 +280,7 @@ main>div:not([hidden]),#trangLa:not([hidden]),#loi:not([hidden]){animation:hien 
 h1:focus,h2:focus{outline:0}
 #boUp{overflow-x:auto;margin:.5rem 0 1rem}
 .cung{--rong:3.6rem;--vong:3.5rem;position:relative;min-width:40rem;height:calc(var(--rong) * 1.74 + var(--vong) + 2rem)}
-.la-up{position:absolute;width:var(--rong);aspect-ratio:300/520;top:calc(1.2rem + var(--t) * var(--t) * var(--vong));left:calc((100% - var(--rong) - 1.5rem) * (var(--t) + 1) / 2 + .75rem);rotate:calc(var(--t) * 17deg);translate:0 0;padding:.15rem .3rem;display:flex;align-items:flex-start;justify-content:flex-start;border:2px solid #fff;outline:1px solid #8e7cc3;border-radius:.4rem;cursor:pointer;color:#fff;font:700 .9rem "Be Vietnam Pro",system-ui,sans-serif;background:radial-gradient(circle at 30% 20%,#f6d3e4,transparent 55%),radial-gradient(circle at 80% 85%,#c5d6fa,transparent 55%),#b9a8e8;box-shadow:-.15rem 0 .4rem #2e275526;transition:translate .2s}
+.la-up{position:absolute;width:var(--rong);aspect-ratio:300/520;top:calc(1.2rem + var(--t) * var(--t) * var(--vong));left:calc((100% - var(--rong) - 2.4rem) * (var(--t) + 1) / 2 + 1.2rem);rotate:calc(var(--t) * 17deg);translate:0 0;padding:.15rem .3rem;display:flex;align-items:flex-start;justify-content:flex-start;border:2px solid #fff;outline:1px solid #8e7cc3;border-radius:.4rem;cursor:pointer;color:#fff;font:700 .9rem "Be Vietnam Pro",system-ui,sans-serif;background:radial-gradient(circle at 30% 20%,#f6d3e4,transparent 55%),radial-gradient(circle at 80% 85%,#c5d6fa,transparent 55%),#b9a8e8;box-shadow:-.15rem 0 .4rem #2e275526;transition:translate .2s}
 .la-up:hover,.la-up:focus-visible{translate:0 -.6rem}
 .la-up[aria-pressed=true]{translate:0 -1.1rem;background:var(--nhan);outline:2px solid var(--nhan)}
 @media (max-width:40rem){.cung{--rong:3.2rem;--vong:2.8rem}}
@@ -289,7 +298,7 @@ h1:focus,h2:focus{outline:0}
 .dau-muc h1{font-size:2.1rem;margin:0 0 .25rem;color:var(--chu)}
 .dau-muc p{color:var(--mo);margin:0}
 .luoi-la>p{grid-column:1/-1}
-#dsKieu{grid-template-columns:repeat(2,minmax(0,1fr))}
+#dsKieu{grid-template-columns:repeat(auto-fit,minmax(max(8rem,calc(50% - .6rem)),1fr))}
 #dsKieu legend{grid-column:1/-1}
 .tom-tat{background:var(--the);border:1px solid var(--vien);border-radius:1rem;padding:1rem 1.2rem;max-width:34rem;margin:0 auto 1.5rem}
 .tom-tat h3{margin:0 0 .4rem}
@@ -310,6 +319,9 @@ h1:focus,h2:focus{outline:0}
 /* Hai chế độ đọc */
 .chon-che-do{text-align:center;margin:0 0 1rem}
 .che-do-de .chi-sau,.che-do-sau .chi-de{display:none}
+.loi-lien{margin:.45rem 0 0}
+.loi-lien+.loi-lien{margin-top:.7rem}
+.chua-noi p+p{margin-top:.5rem}
 .chi-sau h4{margin:.8rem 0 .3rem}
 .chi-sau ul{padding-left:1.2rem}
 .can-cu{display:block;color:var(--mo);font-size:.85rem}
@@ -318,6 +330,14 @@ h1:focus,h2:focus{outline:0}
 .the-la-sau{margin:.6rem 0;padding:.6rem .8rem;border-left:3px solid var(--mo,#8a7fb0);background:rgba(255,255,255,.04);border-radius:0 .5rem .5rem 0}
 .the-la-sau p{margin:.25rem 0}
 .the-la-sau .tieu-de-the{font-weight:600;margin-top:0}
+.can-giup{border:2px solid var(--nhan);text-align:left}
+.can-giup ul{margin:.6rem 0 0;padding-left:1.2rem}
+.can-giup li{margin:.35rem 0}
+.can-giup a{font-weight:700;white-space:nowrap}
+.chon-kieu{overflow-wrap:anywhere}
+.la-up:focus-visible{outline:3px solid var(--chu);outline-offset:2px;z-index:3}
+.thanh-chon p,.thanh-chon .nut,.thanh-chon .nut-phu{font-size:min(1rem,5vw)}
+.so-giup a{display:inline-block;white-space:nowrap;padding:.2rem .3rem}
 </style>
 </head>
 <body>
@@ -421,6 +441,7 @@ h1:focus,h2:focus{outline:0}
       <p id="noidung" role="tabpanel"></p>
       <div class="hop"><strong>Một việc có thể làm hôm nay</strong><span id="viec"></span></div>
       <div class="hop"><strong>Câu hỏi để nghĩ thêm</strong><span id="hoi"></span></div>
+      <p class="tiep-ngay"><a id="ghiNgay">Viết vài dòng về lá này</a><a id="docNgay">Đọc kỹ lá này</a></p>
     </section>
   </div>
   </div>
@@ -440,8 +461,10 @@ h1:focus,h2:focus{outline:0}
       <label for="chuDe">Chủ đề</label>
       <select id="chuDe"></select>
       <label for="cauHoi">Câu hỏi của bạn, có thể để trống</label>
-      <input id="cauHoi" maxlength="200" autocomplete="off" placeholder="Mình nên chú ý gì trong công việc tuần này?">
+      <input id="cauHoi" maxlength="200" autocomplete="off" placeholder="Tuần này mình nên chú ý gì?">
+      <p class="phu" id="baoChuDe" role="status"></p>
       <p class="phu">Câu hỏi chỉ được lưu trên máy này.</p>
+      <p class="phu so-giup" id="soGiup">Nếu bạn đang nguy hiểm hoặc không muốn sống nữa, đừng chờ lá bài. Hãy gọi <a href="tel:115">115</a> hoặc <a href="tel:113">113</a>, và nói với một người bạn tin.</p>
       <p class="luu-y" id="nhacNghi" hidden>Hôm nay bạn đã trải vài lần. Nghỉ một lúc rồi nghĩ về điều đã đọc nhé.</p>
       <button class="nut" type="submit">Xáo bài và rút</button>
     </form>
@@ -449,6 +472,7 @@ h1:focus,h2:focus{outline:0}
       <h2 id="chonTieuDe" tabindex="-1"></h2>
       <p class="phu">Bộ bài đã xáo. Nghĩ về câu hỏi rồi chạm vào lá bạn thấy muốn chọn. Chạm lần nữa để bỏ.<span class="vuot"> Vuốt ngang để xem cả cung bài.</span></p>
       <div id="boUp"></div>
+      <p class="phu so-giup">Nếu bạn đang nguy hiểm hoặc không muốn sống nữa, đừng chờ lá bài. Hãy gọi <a href="tel:115">115</a> hoặc <a href="tel:113">113</a>, và nói với một người bạn tin.</p>
       <div class="thanh-chon">
         <p id="chonNhac" aria-live="polite"></p>
         <div class="hang giua-hang">
@@ -520,7 +544,7 @@ $("ngay").textContent = nay.toLocaleDateString("vi-VN",{weekday:"long",day:"nume
 
 function rut(){
   const so = crypto.getRandomValues(new Uint32Array(2));
-  const luot = {id:crypto.randomUUID?.() || String(Date.now()), ngay:khoaNgay, luc:new Date().toISOString(), kieu:"ngay",
+  const luot = {id:crypto.randomUUID?.() || String(Date.now()), ngay:khoaNgay, luc:new Date().toISOString(), kieu:"ngay", banChu:BAN_CHU,
     la:[{id:BAI[so[0] % BAI.length].id, nguoc:so[1] % 2 === 1}]};
   themLuot(luot);
   return luot;
@@ -564,6 +588,9 @@ function hien(luot){
   $("tu").textContent = l.tuKhoa[chieu];
   $("viec").textContent = l.viec[chieu];
   $("hoi").textContent = l.hoi;
+  $("docNgay").href = "#la/" + l.id;
+  $("ghiNgay").href = "#luot/" + luot.id;
+  $("ghiNgay").hidden = !dangHien;   // chưa lưu được thì không có chỗ ghi
 
   const muc = MUC.map(([ten,lay]) => [ten, lay(l)[chieu]]).filter(m => m[1]);
   const tabs = muc.map(([ten],i) => {
@@ -630,7 +657,7 @@ window.addEventListener("hashchange", () => { kiemNgay(); upLai(); });
   };
   const cham = setTimeout(() => bao("Mạng đang chậm. Lời giải của các lá vẫn đang tải, bạn chờ thêm chút nhé."), BAO_CHAM);
   // Đủ cả hai tệp mới chạy, để trang không khởi động khi thiếu một phần.
-  Promise.all([["https://cdn.jsdelivr.net/gh/tph-cmyk/tarot@6710d6ebffe1d156552ed0a174612708fbe52937/du-lieu.js","sha384-l4DwZbS91HfYw2r7jRT1bQwjCuPOXvcGE+HgfUkBw9c7TGk1i5w99xgBaZoOzEUS","du-lieu.js?v=2feec726"],["https://cdn.jsdelivr.net/gh/tph-cmyk/tarot@6710d6ebffe1d156552ed0a174612708fbe52937/ung-dung.js","sha384-Tz4cYuD7S2rVvmfUWmCvKHk3TlZbvm8B5QDaw6bkTJBj+2DrEyyk+95WDPO7Xq7O","ung-dung.js?v=72f92a37"]].map(nap)).then(ds => {
+  Promise.all([["https://cdn.jsdelivr.net/gh/tph-cmyk/tarot@fd515e6499d2f8b351188329a8aa6c133f445ff3/du-lieu.js","sha384-OxN2yAzpIYinNBospzPlxpSD07yXcBE+J5wnM4i8JbgVC6192uTkMwiCmFEJ/8bp","du-lieu.js?v=9b6fb918"],["https://cdn.jsdelivr.net/gh/tph-cmyk/tarot@fd515e6499d2f8b351188329a8aa6c133f445ff3/ung-dung.js","sha384-KqITqqhV5VwtjELDs/+f0RmLFnKf+4NKjSVqySwRYOwAJmIurAXkJnx0JAqLL24v","ung-dung.js?v=6df9d545"]].map(nap)).then(ds => {
     ds.forEach(chay);
     if(typeof BAI === "undefined" || typeof khoiDong !== "function") throw Error("Tệp mã không chạy được");
     chay(document.getElementById("maChinh").textContent);
